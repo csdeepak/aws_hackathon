@@ -1,0 +1,35 @@
+# Secrets — never commit these
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.aws/
+credentials.json
+
+# Claude Code personal settings (the shared .claude/settings.json IS committed)
+.claude/settings.local.json
+
+# Dependencies and builds
+node_modules/
+.next/
+dist/
+build/
+out/
+coverage/
+__pycache__/
+*.pyc
+.venv/
+venv/
+cdk.out/
+.aws-sam/
+.terraform/
+*.tfstate
+*.tfstate.*
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

@@ -1,0 +1,12 @@
+# Keep every text file LF on every OS. The win-hackathon workflow parses its own
+# markdown/JSON artifacts (frontmatter, tasks.md checkboxes, marker blocks), and
+# Windows CRLF conversion is the most common source of silent mismatches.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.zip binary

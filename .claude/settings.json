@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "enabledPlugins": {
+    "win-hackathon@win-hackathon": true,
+    "superpowers@claude-plugins-official": true
+  },
+  "extraKnownMarketplaces": {
+    "claude-plugins-official": {
+      "source": {
+        "source": "github",
+        "repo": "anthropics/claude-plugins-official"
+      }
+    },
+    "win-hackathon": {
+      "source": {
+        "source": "github",
+        "repo": "rogerjeasy/win-hackathon",
+        "ref": "b4c209d028f04885ba18e1f1f9af248179780b20"
+      }
+    }
+  }
+}

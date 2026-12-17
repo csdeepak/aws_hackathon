@@ -1,0 +1,57 @@
+{
+  "schema_version": 5,
+  "plugin_version": "1.0.0",
+  "hackathon": null,
+  "project": null,
+  "phases": {
+    "recon": {
+      "status": "not_started"
+    },
+    "brainstorm": {
+      "status": "not_started"
+    },
+    "describe": {
+      "status": "not_started"
+    },
+    "stack": {
+      "status": "not_started"
+    },
+    "architect": {
+      "status": "not_started"
+    },
+    "requirements": {
+      "status": "not_started"
+    },
+    "spec": {
+      "status": "not_started"
+    },
+    "build": {
+      "status": "not_started"
+    },
+    "ship": {
+      "status": "not_started"
+    },
+    "review": {
+      "status": "not_started"
+    },
+    "submit": {
+      "status": "not_started"
+    }
+  },
+  "mode": "solo",
+  "team": [],
+  "compliance": {
+    "last_checked": null,
+    "required_tech_verified": {}
+  },
+  "budget": {
+    "total_hours": null,
+    "spent_hours": 0,
+    "phase_budget": {},
+    "last_commit": null
+  },
+  "deliverables": {
+    "submission_requirements": [],
+    "bonus_content": []
+  }
+}
