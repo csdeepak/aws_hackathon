@@ -14,10 +14,14 @@ and the `superpowers` skills are available in this session.
 
 If either is missing, tell the user:
 
-> The workflow plugins aren't loaded yet. Run these in Claude Code, then restart the session:
-> `/plugin marketplace add rogerjeasy/win-hackathon`
+> The workflow plugins aren't loaded yet. Run these in Claude Code, then start a new session:
+> `/plugin marketplace add anthropics/claude-plugins-official`
+> `/plugin marketplace add rogerjeasy/win-hackathon#b4c209d028f04885ba18e1f1f9af248179780b20`
 > `/plugin install win-hackathon@win-hackathon`
 > `/plugin install superpowers@claude-plugins-official`
+>
+> (These match setup step 2 in `HACKATHON_WORKFLOW.md`. The win-hackathon commit is pinned
+> on purpose: the `v1.0.0` tag lacks `:review` and `:submit`.)
 
 Then stop. Don't try to imitate the plugin by hand.
 
