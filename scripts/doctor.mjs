@@ -28,8 +28,34 @@ major >= 20 ? ok(`Node.js ${process.versions.node}`) : fail(`Node.js ${process.v
 const git = which('git');
 git ? ok(git) : fail('git not found on PATH');
 
-const bash = which('bash', ['-c', 'echo bash-ok']);
-bash === 'bash-ok' ? ok('bash available (plugin hooks run through it)') : fail('bash not found: install Git for Windows so plugin hooks can run');
+// Plugin hooks run in bash. On Windows, Claude Code uses Git Bash, which Git for Windows
+// does NOT put on PATH by default, so look where Claude Code looks instead of on PATH.
+// (A bare `bash` on Windows PATH can also be WSL's System32\bash.exe, which is the wrong one.)
+function findBash() {
+  if (process.platform !== 'win32') {
+    return which('bash', ['-c', 'echo bash-ok']) === 'bash-ok' ? 'bash' : null;
+  }
+  const candidates = [];
+  if (process.env.CLAUDE_CODE_GIT_BASH_PATH) candidates.push(process.env.CLAUDE_CODE_GIT_BASH_PATH);
+  const execPath = which('git', ['--exec-path']); // e.g. C:/Program Files/Git/mingw64/libexec/git-core
+  if (execPath) {
+    const gitRoot = path.resolve(execPath, '..', '..', '..');
+    candidates.push(path.join(gitRoot, 'bin', 'bash.exe'), path.join(gitRoot, 'usr', 'bin', 'bash.exe'));
+  }
+  for (const base of [process.env.ProgramFiles, process.env['ProgramFiles(x86)'], process.env.LOCALAPPDATA && path.join(process.env.LOCALAPPDATA, 'Programs')]) {
+    if (base) candidates.push(path.join(base, 'Git', 'bin', 'bash.exe'));
+  }
+  for (const c of candidates) {
+    if (existsSync(c) && which(c, ['-c', 'echo bash-ok']) === 'bash-ok') return c;
+  }
+  return null;
+}
+const bashPath = findBash();
+bashPath
+  ? ok(`bash available (plugin hooks run through it)${process.platform === 'win32' ? `: ${bashPath}` : ''}`)
+  : fail(process.platform === 'win32'
+    ? 'Git Bash not found: install Git for Windows, or set CLAUDE_CODE_GIT_BASH_PATH to your bash.exe'
+    : 'bash not found on PATH');
 
 const statePath = path.join(root, '.hackathon', 'state.json');
 if (!existsSync(statePath)) {
