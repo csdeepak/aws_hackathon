@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-theme="guntur-chilli" data-scheme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#fff8ed" />
+    <meta name="description" content="MemReplit: record a family cook once, then replicate the recipe with her voice and her eyes guiding you through the camera." />
+    <title>MemReplit · Record her cooking once. Cook it with her, anytime.</title>
+    <script>
+      try {
+        var t = localStorage.getItem('memreplit.theme')
+        if (t) {
+          document.documentElement.setAttribute('data-theme', t)
+          var dark = ['haldi-dusk', 'brass-dusk', 'kokum-velvet', 'coastal-teal', 'banana-leaf-night']
+          document.documentElement.setAttribute('data-scheme', dark.indexOf(t) >= 0 ? 'dark' : 'light')
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
