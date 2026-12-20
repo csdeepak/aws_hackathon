@@ -1,5 +1,5 @@
 import { motion } from 'motion/react'
-import { ArrowRight, AudioLines, Camera, ChefHat, Clock, Eye, Layers, MessageSquareHeart, ScanEye, Sparkles, Video } from 'lucide-react'
+import { ArrowRight, AudioLines, Camera, ChefHat, Clock, Eye, Layers, MessageSquareHeart, Sparkles, Video } from 'lucide-react'
 import { Link } from 'react-router'
 import { Tilt } from '../components/Tilt'
 import { JarStage } from '../components/three/JarStage'
@@ -70,14 +70,14 @@ function RecentRecipes() {
 }
 
 const CREATE_STEPS = [
-  { icon: Camera, title: 'Record her cooking', body: 'Camera and microphone beside the stove. Tap Mark step, Wait or Now as she cooks.' },
-  { icon: AudioLines, title: 'Her words become cards', body: 'Amazon Transcribe hears Telugu and English with exact times; Amazon Bedrock drafts the steps, her secret and the important moments.' },
-  { icon: Layers, title: 'The family checks it', body: 'Fix what was misheard, confirm amounts only as she said them, and pick her Wait and Now moments.' },
+  { icon: Camera, title: 'Record her cooking', body: 'Camera and microphone beside the stove. Tap Mark step as she cooks.' },
+  { icon: AudioLines, title: 'Her words become cards', body: 'Amazon Transcribe hears Telugu and English with exact times; Amazon Bedrock watches the pan and joins what it sees with what she says.' },
+  { icon: Layers, title: 'The family checks it', body: 'Fix what was misheard, and confirm amounts only as she said them.' },
 ]
 const REPLICATE_STEPS = [
-  { icon: ChefHat, title: 'Set up like her', body: 'Tripod beside your stove, pan inside the outline. Camera and voice start together.' },
+  { icon: ChefHat, title: 'Set up like her', body: 'Put the screen where you can see it from the stove, with the volume up.' },
   { icon: MessageSquareHeart, title: 'Her voice guides you', body: 'Each step plays her own clip. Say “next”, “repeat”, “why” or “how much”.' },
-  { icon: ScanEye, title: 'The camera checks your pan', body: 'Say “check”: AWS Lambda asks Amazon Bedrock what it sees, our rule compares it with her Wait and Now.' },
+  { icon: Eye, title: 'You cook by her signs', body: 'No grams. Each step shows how she knew it was enough: “chaalu”, the colour changing, the smell, the crackle.' },
 ]
 
 export default function Home() {
@@ -132,7 +132,7 @@ export default function Home() {
           icon={ChefHat}
           kicker="Part 2"
           title="Replicate a recipe"
-          body="Pick a saved recipe and set up your tripod. Her voice guides each step, and the camera tells you when your pan looks like hers."
+          body="Pick a saved recipe. Her voice guides each step, and her signs tell you when it is enough."
           cta="Choose a recipe"
           tone="var(--accent)"
         />

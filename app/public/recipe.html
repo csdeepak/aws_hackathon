@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Andaaz Se · Recipe</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#cards">Skip to recipe cards</a>
+  <header class="bar">
+    <a class="brand" href="/">Andaaz Se<small>by feel</small></a>
+    <span class="spacer"></span>
+    <a id="evidence-link" class="btn secondary small" href="#">How AWS made this</a>
+    <a class="btn secondary small" href="/">Saved recipes</a>
+  </header>
+  <main id="main">
+    <h1 id="title">Loading recipe…</h1>
+    <div id="error"></div>
+    <div class="recipe-layout">
+      <div class="side">
+        <section class="panel" aria-label="Dadi's clip player">
+          <video id="player" controls playsinline preload="metadata"></video>
+          <p id="now-playing" class="now-playing" aria-live="polite"></p>
+        </section>
+        <section class="panel" aria-labelledby="ask-title">
+          <h2 id="ask-title">Ask Dadi</h2>
+          <p class="muted">Answers come only from what Dadi said in this recording.</p>
+          <div class="ask-row">
+            <button id="mic" class="btn mic" type="button" aria-pressed="false">🎤 Ask by voice</button>
+          </div>
+          <form id="ask-form" class="ask-row" style="margin-top:10px">
+            <label for="question" class="skip">Type your question</label>
+            <input id="question" type="text" placeholder="Or type your question…" maxlength="300" autocomplete="off">
+            <button class="btn secondary" type="submit">Send</button>
+          </form>
+          <div id="ask-out" aria-live="polite" style="margin-top:14px"></div>
+        </section>
+      </div>
+      <section id="cards" class="cards" aria-label="Recipe cards" tabindex="-1"></section>
+    </div>
+  </main>
+  <script type="module" src="recipe.js"></script>
+</body>
+</html>

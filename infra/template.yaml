@@ -1,0 +1,105 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  Andaaz Se - a cooking video becomes recipe cards with matching clips.
+  Amazon S3 (private media + recipe.json), Amazon Transcribe (Telugu + English),
+  Amazon Bedrock (drafts cards, answers from her words), AWS Lambda (checks).
+
+Parameters:
+  ModelId:
+    Type: String
+    Description: Bedrock model or inference profile ID, copied exactly from the Bedrock console
+
+Globals:
+  Function:
+    Runtime: nodejs24.x
+    Architectures: [arm64]
+    MemorySize: 512
+    Environment:
+      Variables:
+        BUCKET: !Ref MediaBucket
+        MODEL_ID: !Ref ModelId
+
+Resources:
+  # Private bucket: the cooking video, transcript, segments and recipe.json
+  MediaBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      VersioningConfiguration:
+        Status: Enabled
+      LifecycleConfiguration:
+        Rules:
+          - Id: tidy-up
+            Status: Enabled
+            NoncurrentVersionExpiration:
+              NoncurrentDays: 30
+            AbortIncompleteMultipartUpload:
+              DaysAfterInitiation: 1
+
+  # Ask Dadi: answers only from the recipe's own segments (read-only bucket access)
+  AskRecipeFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: ../lambdas/ask-recipe/
+      Handler: index.handler
+      Timeout: 30
+      Policies:
+        - S3ReadPolicy:
+            BucketName: !Ref MediaBucket
+        - Statement:
+            - Effect: Allow
+              Action: bedrock:InvokeModel
+              Resource:
+                - arn:aws:bedrock:*::foundation-model/*
+                - !Sub arn:aws:bedrock:*:${AWS::AccountId}:inference-profile/*
+
+  # Upload -> Transcribe (timed words) -> Bedrock drafts cards -> our checks -> recipe.json
+  ProcessRecordingFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: ../lambdas/process-recording/
+      Handler: index.handler
+      Timeout: 120
+      Policies:
+        - S3CrudPolicy:
+            BucketName: !Ref MediaBucket
+        - Statement:
+            - Effect: Allow
+              Action:
+                - transcribe:StartTranscriptionJob
+                - transcribe:GetTranscriptionJob
+              Resource: '*'
+            - Effect: Allow
+              Action: bedrock:InvokeModel
+              Resource:
+                - arn:aws:bedrock:*::foundation-model/*
+                - !Sub arn:aws:bedrock:*:${AWS::AccountId}:inference-profile/*
+
+  AskRecipeLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub /aws/lambda/${AskRecipeFunction}
+      RetentionInDays: 14
+
+  ProcessRecordingLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub /aws/lambda/${ProcessRecordingFunction}
+      RetentionInDays: 14
+
+Outputs:
+  BucketName:
+    Value: !Ref MediaBucket
+  AskRecipeFunctionName:
+    Value: !Ref AskRecipeFunction
+  ProcessRecordingFunctionName:
+    Value: !Ref ProcessRecordingFunction

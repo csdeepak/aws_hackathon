@@ -33,3 +33,13 @@ Thumbs.db
 .vscode/
 .idea/
 *.log
+
+# Family media and test files — never commit (the repo is public)
+media/
+test-media/
+*.mp4
+*.mov
+*.m4a
+*.webm
+*.wav
+*.mp3

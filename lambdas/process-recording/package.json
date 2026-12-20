@@ -1,0 +1,7 @@
+{
+  "name": "process-recording",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Lambda function. Uses the AWS SDK v3 that the Node.js Lambda runtime already includes."
+}

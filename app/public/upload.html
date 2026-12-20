@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Andaaz Se · New recipe</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="bar">
+    <a class="brand" href="/">Andaaz Se<small>by feel</small></a>
+    <span class="spacer"></span>
+    <a class="btn secondary small" href="/">Saved recipes</a>
+  </header>
+  <main id="main">
+    <h1>New recipe from a cooking video</h1>
+    <form id="form" class="form panel">
+      <label class="field">Recipe name
+        <input id="title" type="text" name="title" placeholder="Dadi's Avakaya" required maxlength="80" autocomplete="off">
+      </label>
+      <div class="field">
+        <strong>Cooking video</strong>
+        <div class="file-pick">
+          <label class="btn secondary" for="video">Choose video</label>
+          <input id="video" type="file" name="video" accept="video/mp4,video/quicktime,video/webm,.mp4,.mov,.webm,.m4v" required>
+          <span id="file-name" class="file-name muted">No file chosen</span>
+        </div>
+      </div>
+      <button id="submit" class="btn" type="submit">Submit</button>
+    </form>
+    <section id="progress" class="panel" hidden aria-live="polite">
+      <h2 id="progress-title">Processing</h2>
+      <progress id="bar" max="100" value="0" aria-label="Upload progress"></progress>
+      <ul class="steps" id="steps">
+        <li data-step="upload"><span class="dot"></span><span>Uploading the video to Amazon S3</span></li>
+        <li data-step="transcribe"><span class="dot"></span><span>Listening to Dadi… (Amazon Transcribe)</span></li>
+        <li data-step="cards"><span class="dot"></span><span>Making the recipe cards… (Amazon Bedrock)</span></li>
+        <li data-step="saved"><span class="dot"></span><span>Recipe saved</span></li>
+      </ul>
+      <p id="ack" class="answer"></p>
+      <div id="done"></div>
+      <div id="error"></div>
+    </section>
+  </main>
+  <script type="module" src="upload.js"></script>
+</body>
+</html>

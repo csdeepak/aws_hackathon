@@ -10,7 +10,7 @@
  *   timeline: {start, duration}
  * Recipe-level additions: markers[], attempts[], replies[]
  */
-import type { Attempt, Card, CardKind, Checkpoint, CheckpointRef, Clip, Gap, Marker, Quantity, Recipe, RecipeSummary, Reply } from './types'
+import type { Andaaz, Attempt, Card, CardKind, Checkpoint, CheckpointRef, Clip, Gap, Marker, Quantity, Recipe, RecipeSummary, Reply } from './types'
 
 type Obj = Record<string, unknown>
 const isObj = (v: unknown): v is Obj => typeof v === 'object' && v !== null && !Array.isArray(v)
@@ -103,6 +103,19 @@ export function checkpoint(v: unknown): Checkpoint | undefined {
 /** A short window of her video around a reference moment, for "show me her Wait/Now". */
 const around = (r?: CheckpointRef): Clip | undefined => (r ? { startSec: Math.max(0, r.atSec - 1.2), endSec: r.atSec + 1.2 } : undefined)
 
+function andaaz(v: unknown): Andaaz | undefined {
+  if (!isObj(v) || !str(v.cue)) return undefined
+  const said = v.from === 'said'
+  return {
+    cue: str(v.cue)!,
+    from: said ? 'said' : 'seen',
+    words: said ? str(v.words) : undefined,
+    wordsMeaning: said ? str(v.wordsMeaning) : undefined,
+    hand: str(v.hand),
+    clip: serverClip(v.clip),
+  }
+}
+
 export function fromServerCard(v: unknown, i: number, nextStart?: number, durationSec?: number): Card | null {
   if (!isObj(v) || !str(v.id) || !str(v.title)) return null
   const said = str(v.said) ?? ''
@@ -144,6 +157,10 @@ export function fromServerCard(v: unknown, i: number, nextStart?: number, durati
     herTime: start != null ? { startSec: start, durationSec: herDuration } : undefined,
     expect,
     checkpoint: cp,
+    ingredients: Array.isArray(v.ingredients)
+      ? v.ingredients.filter(isObj).flatMap((x) => (str(x.name) ? [{ name: str(x.name)!, native: str(x.native) }] : []))
+      : undefined,
+    andaaz: andaaz(v.andaaz),
   }
 }
 

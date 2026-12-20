@@ -1,0 +1,82 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  Andaaz Se v1_podi - the two functions of this branch, next to the main stack.
+  They use the main stack's private bucket and change nothing in that stack.
+
+Parameters:
+  ModelId:
+    Type: String
+    Default: global.amazon.nova-2-lite-v1:0
+    Description: Bedrock model that can watch video and call a tool
+  MediaBucketName:
+    Type: String
+    Description: BucketName output of the main stack (infra/template.yaml)
+
+Globals:
+  Function:
+    Runtime: nodejs24.x
+    Architectures: [arm64]
+    MemorySize: 512
+    Environment:
+      Variables:
+        BUCKET: !Ref MediaBucketName
+        MODEL_ID: !Ref ModelId
+
+Resources:
+  # Ask Dadi: answers only from the recipe's own segments (read-only bucket access)
+  AskRecipeFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: ../lambdas/ask-recipe/
+      Handler: index.handler
+      Timeout: 30
+      Policies:
+        - S3ReadPolicy:
+            BucketName: !Ref MediaBucketName
+        - Statement:
+            - Effect: Allow
+              Action: bedrock:InvokeModel
+              Resource:
+                - arn:aws:bedrock:*::foundation-model/*
+                - !Sub arn:aws:bedrock:*:${AWS::AccountId}:inference-profile/*
+
+  # Upload -> Transcribe (timed words) -> Bedrock watches the video -> joined with her words -> our checks -> recipe.json
+  ProcessRecordingFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: ../lambdas/process-recording/
+      Handler: index.handler
+      Timeout: 300
+      Policies:
+        - S3CrudPolicy:
+            BucketName: !Ref MediaBucketName
+        - Statement:
+            - Effect: Allow
+              Action:
+                - transcribe:StartTranscriptionJob
+                - transcribe:GetTranscriptionJob
+              Resource: '*'
+            - Effect: Allow
+              Action: bedrock:InvokeModel
+              Resource:
+                - arn:aws:bedrock:*::foundation-model/*
+                - !Sub arn:aws:bedrock:*:${AWS::AccountId}:inference-profile/*
+
+  AskRecipeLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub /aws/lambda/${AskRecipeFunction}
+      RetentionInDays: 14
+
+  ProcessRecordingLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub /aws/lambda/${ProcessRecordingFunction}
+      RetentionInDays: 14
+
+Outputs:
+  AskRecipeFunctionName:
+    Value: !Ref AskRecipeFunction
+  ProcessRecordingFunctionName:
+    Value: !Ref ProcessRecordingFunction

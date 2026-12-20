@@ -97,3 +97,24 @@ describe("mapping the team's recipe.json", () => {
     expect(clipFromPassage([])).toBeUndefined()
   })
 })
+
+describe('andaaz (v1_podi)', () => {
+  const server = {
+    id: 'podi', title: 'Podi', cards: [{
+      id: 'c1', order: 1, type: 'step', title: 'Add the oil', said: 'చాలు', meaning: 'Pour the oil.', segmentIds: ['s4'], clip: { start: 22.5, end: 26 },
+      timeline: { start: 23, duration: 3 }, ingredients: [{ name: 'oil', native: 'నూనె' }],
+      andaaz: { cue: 'Stop at a small pool.', from: 'said', words: 'చాలు', wordsMeaning: 'enough', hand: 'pours', look: 'pool', segmentIds: ['s4'], clip: { start: 21, end: 26 } },
+    }],
+  }
+  it('maps her sign, its clip and the ingredients', () => {
+    const c = fromServerRecipe(server).cards[0]
+    expect(c.andaaz).toMatchObject({ cue: 'Stop at a small pool.', from: 'said', words: 'చాలు', clip: { startSec: 21, endSec: 26 } })
+    expect(c.ingredients).toEqual([{ name: 'oil', native: 'నూనె' }])
+  })
+  it('a family save keeps the sign exactly as the server sent it', () => {
+    expect((toServerRecipe(fromServerRecipe(server)).cards as { andaaz: unknown }[])[0].andaaz).toEqual(server.cards[0].andaaz)
+  })
+  it('old cards have no sign', () => {
+    expect(fromServerRecipe({ id: 'a', cards: [{ id: 'c1', title: 'x' }] }).cards[0].andaaz).toBeUndefined()
+  })
+})
