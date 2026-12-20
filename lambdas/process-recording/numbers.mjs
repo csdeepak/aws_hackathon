@@ -7,12 +7,23 @@ const WORDS = {
   hundred: 100, half: 0.5, quarter: 0.25, a: null,
 };
 
+// Amazon Transcribe (te-IN) often writes English words in Telugu script ("వన్ కిలో" = "one kilo"),
+// and Dadi may say the number in Telugu ("ఒక కిలో"). Both count as spoken numbers.
+const TELUGU = {
+  'వన్': 1, 'టూ': 2, 'త్రీ': 3, 'ఫోర్': 4, 'ఫైవ్': 5, 'టెన్': 10, 'హాఫ్': 0.5,
+  'ఒక': 1, 'ఒకటి': 1, 'రెండు': 2, 'మూడు': 3, 'నాలుగు': 4, 'ఐదు': 5, 'పది': 10, 'అర': 0.5, 'పావు': 0.25,
+};
+
 export function numbersIn(text) {
   const found = new Set();
   const lower = String(text ?? '').toLowerCase();
   for (const m of lower.matchAll(/\d+(?:\.\d+)?/g)) found.add(Number(m[0]));
   for (const m of lower.matchAll(/[a-z]+/g)) {
     const v = WORDS[m[0]];
+    if (typeof v === 'number') found.add(v);
+  }
+  for (const m of lower.matchAll(/[\u0C00-\u0C7F]+/g)) {
+    const v = TELUGU[m[0]];
     if (typeof v === 'number') found.add(v);
   }
   return found;

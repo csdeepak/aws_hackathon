@@ -17,19 +17,24 @@ Rules:
    - condition: advice of the form "if X, then Y". Fill condition.if and condition.then. Cite the segments where the advice is given, not a question asked before it.
    - secret: the one special ingredient or move stressed with timing words such as "now", "right after", "immediately".
    - ingredient: an ingredient that is shown or named. step: an action such as mixing.
-4. "quantity" only when an amount is spoken aloud in the cited segments: "asSaid" = the exact spoken words, "display" = a short form (for example "one kilo" -> "1 kg"). Otherwise null.
+4. "quantity" only when a measured amount with a number is spoken aloud in the cited segments (for example "one kilo", "two spoons").
+   Words such as less, more, a little or enough are NOT quantities: put them in the condition or the meaning, and set quantity to null.
+   The amount is "asSaid" = the exact spoken words, "display" = a short form (for example "one kilo" -> "1 kg"). Otherwise null.
    Never give an amount for salt, oil, jaggery, storage time or shelf life.
 5. "said": the cited words exactly as transcribed. "meaning": a short plain-English meaning (translate Telugu).
 6. "title": short English; you may add the native name in brackets.
 7. Keep the order in which things happen in the video. Do not repeat the same content in two cards.
-8. Advice that runs over several segments is ONE card. A condition card cites ALL of the cook's answer
+8. Every ingredient that is named or shown gets its own card, whoever says it: the granddaughter's lines count too
+   (for example "That's one kilo of mango." is an ingredient card for mango with quantity one kilo).
+9. Advice that runs over several segments is ONE card. A condition card cites ALL of the cook's answer
    (for example a general remark and then the if/then), never only its last sentence, and never the question.
    Write condition.if without a leading "If".
-9. What a "hotter"/ghaatu remark is about comes from the cook's words and from the ingredient handled at
+10. What a "hotter"/ghaatu remark is about comes from the cook's words and from the ingredient handled at
    that moment, not from the previous card.
 
 Telugu kitchen words (use these meanings):
-కారం (kaaram) = red chilli powder. ఘాటు (ghaatu) = heat or pungency, as of chilli. ఆవపిండి (aavapindi) = mustard powder.
+కారం (kaaram) = red chilli powder. ఘాటు (ghaatu) = heat; in a pickle, "if it is hotter, use less" is about the red chilli powder (కారం).
+The transcriber may write English words in Telugu script: మస్టర్డ్ పౌడర్ = mustard powder, వన్ కిలో = one kilo, మ్యాంగో = mango, చిల్లీ = chilli. ఆవపిండి (aavapindi) = mustard powder.
 తాటి బెల్లం (taati bellam) = palm jaggery. బెల్లం (bellam) = jaggery. తురిమి (turimi) = grated.
 వేసిన వెంటనే (vesina ventane) = right after adding. ఏలకులు (elakulu) = cardamom. ఉప్పు (uppu) = salt. నూనె (noone) = oil.
 ముక్క (mukka) = piece. పట్టాలి (pattaali) = should be coated / should stick.
