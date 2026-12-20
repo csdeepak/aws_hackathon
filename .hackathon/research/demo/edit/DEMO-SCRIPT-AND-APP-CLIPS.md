@@ -20,6 +20,8 @@
 
 ## Part A · The full script
 
+Every replay's sound is the uploaded clip's own audio, exactly what the app's player plays. The assistant's answer is the one slot left for the real recording.
+
 `→` gives the English subtitle for a Telugu line. `/` is a caption break.
 
 ### 1 · The blank in the notebook · 0:00–0:40
@@ -50,22 +52,22 @@
 
 | Time | What we see | What we hear |
 |---|---|---|
-| 1:09–1:13 | The cooking video is selected and submitted, and the app acknowledges it. | App sound |
-| 1:13–1:16 | *After processing.* The saved recipe title; open it. | — |
-| 1:16–1:20 | The recipe cards in order: ingredients, chilli, clip controls. | — |
-| 1:20–1:24 | The mango card holds on **1 kg**, the weight G said aloud. | — |
-| 1:24–1:29 | Open the mustard card's clip. It replays in the app. | **Dadi (replay in the app):** "Idi aavapindi. Mustard powder." |
-| 1:29–1:37 | The secret step card, then its clip: the chilli stops and the jaggery falls. | **Dadi (replay in the app):** "Ippudu taati bellam. / Kaaram vesina ventane, turimi veyyaali." |
+| 1:09–1:13 | The cooking video is selected and submitted, and the app acknowledges it. | **Andrev:** "She uploads the cooking video to MemReplit." |
+| 1:13–1:16 | *After processing.* The saved recipe title; open it. | **Andrev:** "Amazon Transcribe hears the Telugu and the English." |
+| 1:16–1:20 | The recipe cards in order: ingredients, chilli, clip controls. | **Andrev:** "Amazon Bedrock turns her words into recipe cards." |
+| 1:20–1:24 | The mango card holds on **1 kg**, the weight G said aloud. | **Andrev:** "An amount appears only if someone said it." |
+| 1:24–1:29 | Open the mustard card's clip (**Andrev:** "Each card keeps her own clip."). It replays in the app. | **Dadi (replay in the app):** "Idi aavapindi. Mustard powder." |
+| 1:29–1:37 | The secret step card (**Andrev:** "Even her secret step."), then its clip: the chilli stops and the jaggery falls. | **Dadi (replay in the app):** "Ippudu taati bellam. / Kaaram vesina ventane, turimi veyyaali." |
 
 ### 4 · The decision in Mumbai · 1:37–2:18
 
 | Time | What we see | What we hear |
 |---|---|---|
 | 1:37–1:40 | **A few months later · Mumbai.** G's own kitchen, phone mounted, checking her chilli. | — |
-| 1:40–1:43 | *App:* G reopens the same saved recipe. | — |
+| 1:40–1:43 | *App:* G reopens the same saved recipe. | **Andrev:** "Months later, she opens the same recipe." |
 | 1:43–1:49 | *App:* she taps the voice button and asks. | **G:** "My chilli powder is stronger. / What did Dadi say about adjusting it?" |
 | 1:49–1:58 | *App:* the real wait and the real answer. | **The app's assistant:** its genuine answer, captioned word for word |
-| 1:58–2:06 | *App:* G goes to the chilli card and plays Dadi's clip. | **Dadi (replay in the app):** "Okko kampenidi okkolaa untundi. / Ghaatu ekkuvaite takkuva veyyi." |
+| 1:58–2:06 | *App:* G goes to the chilli card (**Andrev:** "Then she plays Dadi's own words.") and plays Dadi's clip. | **Dadi (replay in the app):** "Okko kampenidi okkolaa untundi. / Ghaatu ekkuvaite takkuva veyyi." |
 | 2:06–2:08 | G stops pouring early. Chilli is left in her cup. Music returns. | — |
 | 2:08–2:10 | Grated taati bellam falls straight onto the chilli. | — |
 | 2:10–2:13 | Dadi's spoon starts a turn and G's spoon finishes it: one movement across two kitchens. | One spoon sound across the cut |

@@ -142,6 +142,17 @@ LABELS = [
     (2328, 2400, "A few months later · Mumbai", "card"),
     (3192, 3240, "Later", "card"),
 ]
+# App replays: the player plays the uploaded input, so the replay sound is
+# that file's own audio. (film frame in, input second in, input second out)
+REPLAYS = [(2064, 4.0, 7.0), (2184, 16.0, 22.0), (2892, 9.5, 15.0)]
+# replay subtitles from the pack's cue sheet (film frames)
+REPLAY_CAPS = [
+    (2070, 2130, "This is aavapindi. Mustard powder."),
+    (2214, 2268, "Now, taati bellam: palm jaggery."),
+    (2268, 2322, "Grated, right after the chilli."),
+    (2904, 2952, "Every brand is different."),
+    (2952, 3012, "If yours is hotter, use less."),
+]
 # lines voiced inside the input file, or spoken into the real app later
 FROM_INPUT = set(INPUT_VOICES)
 
@@ -308,6 +319,12 @@ def build_rough(root: Path, input_file: Path) -> Path:
         w, h = text_png(png, cap, 44, pad=14)
         ovl.append((png, (W - w) // 2, H - h - 60, r["cue_in"], r["cue_out"]))
         srt.append((r["cue_in"], r["cue_out"], cap))
+    for k, (a, b, cap) in enumerate(REPLAY_CAPS):
+        png = tmp / f"rcap{k:02d}.png"
+        w, h = text_png(png, cap, 44, pad=14)
+        ovl.append((png, (W - w) // 2, H - h - 60, a, b))
+        srt.append((a, b, cap))
+    srt.sort()
     # Merge every overlay into one transparent track: one full-frame RGBA
     # image per interval where the set of visible overlays doesn't change.
     cuts = sorted({0, 3960, *[o[3] for o in ovl], *[o[4] for o in ovl]})
@@ -341,6 +358,10 @@ def build_rough(root: Path, input_file: Path) -> Path:
             continue
         ains += ["-i", str(root / "voices" / f"{r['id']}.wav")]
         af.append(f"[{k}:a]adelay={int(round(r['cue_in'] / FPS * 1000))}:all=1[a{k}]")
+        k += 1
+    for fin, a, b in REPLAYS:
+        ains += ["-i", str(input_file)]
+        af.append(f"[{k}:a]atrim={a}:{b},asetpts=PTS-STARTPTS,adelay={int(round(fin / FPS * 1000))}:all=1[a{k}]")
         k += 1
     for name in ("music", "room", "spoon"):
         wav = root / "sound" / f"{name}.wav"
