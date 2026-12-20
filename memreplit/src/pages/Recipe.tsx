@@ -5,10 +5,12 @@ import { Link, useParams } from 'react-router'
 import { AskPanel } from '../components/AskPanel'
 import { ClipPlayer, PlayerProvider, usePlayer, type ClipPlayerHandle } from '../components/ClipPlayer'
 import { QCard } from '../components/QCard'
+import type { SaveAmount } from '../components/ConfirmAmount'
+import { withAmount } from '../lib/confirmAmount'
 import { ErrorState, SkeletonCard } from '../components/States'
 import { useApi } from '../lib/api'
 import { DemoApiClient } from '../lib/api/demo'
-import type { Card, Recipe } from '../lib/api/types'
+import { ApiError, type Card, type Recipe } from '../lib/api/types'
 import { fmtDate, langName } from '../lib/format'
 import { useAsync, useFocusTrap, useMediaQuery } from '../lib/hooks'
 import { EASE, SPRING } from '../lib/motion'
@@ -65,7 +67,7 @@ export function Timeline({ cards, activeId, onJump }: { cards: Card[]; activeId?
 
 type PlayerWiring = { playerRef: React.RefObject<ClipPlayerHandle | null>; onState: (s: never) => void }
 
-function Body({ recipe, reload, wiring }: { recipe: Recipe; reload: () => void; wiring: PlayerWiring }) {
+function Body({ recipe, reload, setRecipe, wiring }: { recipe: Recipe; reload: () => void; setRecipe: (r: Recipe) => void; wiring: PlayerWiring }) {
   const { api } = useApi()
   const player = usePlayer()
   const [askOpen, setAskOpen] = useState(false)
@@ -73,6 +75,21 @@ function Body({ recipe, reload, wiring }: { recipe: Recipe; reload: () => void; 
   const drawer = useRef<HTMLDivElement>(null)
   useFocusTrap(askOpen, drawer, 'ask-open')
   const cards = [...recipe.cards].sort((a, b) => a.order - b.order)
+  // Tap to confirm: save one card's amount. If someone saved in between, apply it to their version once.
+  const latest = useRef(recipe)
+  latest.current = recipe
+  const saveAmount = useCallback<SaveAmount>(
+    async (card, quantity) => {
+      try {
+        setRecipe(await api.saveRecipe(withAmount(latest.current, card.id, quantity)))
+      } catch (e) {
+        if (!(e instanceof ApiError && e.code === 'conflict')) throw e
+        const fresh = await api.getRecipe(recipe.id)
+        setRecipe(await api.saveRecipe(withAmount(fresh, card.id, quantity)))
+      }
+    },
+    [api, recipe.id, setRecipe],
+  )
   const jump = useCallback((id: string) => document.getElementById(`card-${id}`)?.scrollIntoView({ behavior: 'smooth', block: isDesktop ? 'center' : 'start' }), [isDesktop])
   useEffect(() => {
     if (!askOpen) return
@@ -171,6 +188,7 @@ function Body({ recipe, reload, wiring }: { recipe: Recipe; reload: () => void; 
                 onPause={player.pause}
                 canPlay={player.hasVideo}
                 ask={{ recipe: recipe.title, cook: recipe.cookName }}
+                onAmount={saveAmount}
               />
             </li>
           ))}
@@ -257,7 +275,7 @@ export default function RecipePage() {
     )
   return (
     <PlayerProvider>
-      {(ref, onState) => <Body recipe={s.data} reload={s.reload} wiring={{ playerRef: ref, onState: onState as never }} />}
+      {(ref, onState) => <Body recipe={s.data} reload={s.reload} setRecipe={s.set} wiring={{ playerRef: ref, onState: onState as never }} />}
     </PlayerProvider>
   )
 }

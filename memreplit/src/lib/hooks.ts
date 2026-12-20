@@ -28,7 +28,9 @@ export function useAsync<T>(fn: (signal: AbortSignal) => Promise<T>, deps: Depen
   }, [...deps, nonce])
 
   const reload = useCallback(() => setNonce((n) => n + 1), [])
-  return { ...state, reload }
+  /** Replace the loaded data in place (after a save), without showing the loading state again. */
+  const set = useCallback((data: T) => setState({ status: 'success', data }), [])
+  return { ...state, reload, set }
 }
 
 /** Keep the screen awake while cooking, where supported. */

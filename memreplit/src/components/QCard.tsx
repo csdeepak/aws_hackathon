@@ -6,6 +6,7 @@ import { KIND_LABEL, fmtClip, langName, quantityLabel, quantityText } from '../l
 import { EASE } from '../lib/motion'
 import { AndaazPanel } from './AndaazPanel'
 import { AskDadiButton } from './AskDadiButton'
+import { ConfirmAmount, type SaveAmount } from './ConfirmAmount'
 
 /** Decorative ribbon colour per kind. */
 const KIND_TONE: Record<Card['kind'], string> = {
@@ -42,6 +43,8 @@ interface QCardProps {
   canPlay?: boolean
   /** Recipe title and cook, for the Ask on WhatsApp button. Without it the button is hidden. */
   ask?: { recipe: string; cook?: string }
+  /** Saves a tapped-to-confirm or typed amount. Without it the amount can't be changed here. */
+  onAmount?: SaveAmount
 }
 
 function ProgressRing({ value }: { value: number }) {
@@ -55,7 +58,7 @@ function ProgressRing({ value }: { value: number }) {
   )
 }
 
-export const QCard = forwardRef<HTMLElement, QCardProps>(function QCard({ card, index, active, playing, progress = 0, onPlay, onPause, compact, mini, canPlay = true, ask }, ref) {
+export const QCard = forwardRef<HTMLElement, QCardProps>(function QCard({ card, index, active, playing, progress = 0, onPlay, onPause, compact, mini, canPlay = true, ask, onAmount }, ref) {
   const reduce = useReducedMotion()
   const q = quantityLabel(card.quantity)
   const qText = quantityText(card.quantity)
@@ -127,14 +130,21 @@ export const QCard = forwardRef<HTMLElement, QCardProps>(function QCard({ card, 
       {card.quantity && (
         <div className="mt-4 flex flex-wrap items-center gap-3">
           {qText && <span className="font-display text-4xl leading-none tabular">{qText}</span>}
-          <span
+          <motion.span
+            key={q.label}
+            initial={reduce ? false : { scale: 0.85, opacity: 0.4 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={{ type: 'spring', stiffness: 380, damping: 18 }}
             className={`chip ${q.tone === 'success' ? 'text-success' : q.tone === 'warning' ? 'text-warning' : 'text-ink-muted'}`}
             title={card.quantity.note}
           >
             <span aria-hidden>{q.mark}</span> {q.label}
             {card.quantity.source === 'spoken' && q.tone === 'success' ? ` · said aloud${spokenBy ? ` by ${spokenBy}` : ''}` : ''}
-          </span>
+            {card.quantity.source === 'family' && q.tone === 'success' ? ' by the family' : ''}
+          </motion.span>
           {!mini && ask && !card.andaaz && <AskDadiButton card={card} recipe={ask.recipe} cook={ask.cook} className="!min-h-9 !px-3 !py-1.5 text-sm" />}
+          {/* Cards with a sign keep the control in the sign panel, so it stays put (and can undo) after saving. */}
+          {!mini && onAmount && !card.andaaz && <ConfirmAmount card={card} onSave={onAmount} />}
         </div>
       )}
 
@@ -161,7 +171,7 @@ export const QCard = forwardRef<HTMLElement, QCardProps>(function QCard({ card, 
       )}
 
       {!mini && card.andaaz && (
-        <AndaazPanel card={card} action={(card.andaaz.clip && onPlay) || ask ? (
+        <AndaazPanel card={card} action={(card.andaaz.clip && onPlay) || ask || onAmount ? (
           <div className="mt-3 flex flex-wrap gap-2">
             {card.andaaz.clip && onPlay && (
               <button className="btn btn-ghost" disabled={!canPlay} onClick={() => onPlay(card.andaaz!.clip!, card.id)} aria-label={`See the sign for ${card.title}, ${fmtClip(card.andaaz.clip)}`}>
@@ -169,6 +179,7 @@ export const QCard = forwardRef<HTMLElement, QCardProps>(function QCard({ card, 
               </button>
             )}
             {ask && <AskDadiButton card={card} recipe={ask.recipe} cook={ask.cook} />}
+            {onAmount && <ConfirmAmount card={card} onSave={onAmount} />}
           </div>
         ) : undefined} />
       )}
