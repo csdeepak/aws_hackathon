@@ -7,6 +7,7 @@ import { EASE } from '../lib/motion'
 import { AndaazPanel } from './AndaazPanel'
 import { AskDadiButton } from './AskDadiButton'
 import { ConfirmAmount, type SaveAmount } from './ConfirmAmount'
+import { SenseCues } from './SenseCues'
 
 /** Decorative ribbon colour per kind. */
 const KIND_TONE: Record<Card['kind'], string> = {
@@ -154,6 +155,9 @@ export const QCard = forwardRef<HTMLElement, QCardProps>(function QCard({ card, 
       ) : (
         card.body && <p className={`mt-3 leading-relaxed text-ink ${mini ? 'text-[0.98rem]' : 'text-[1.05rem]'}`}>{card.body}</p>
       )}
+
+      {/* Cards with a sign show their senses in the sign panel; others (like a taste rule) show them here. */}
+      {!mini && !card.andaaz && <SenseCues card={card} className="mt-3" />}
 
       {!mini && card.ingredients && card.ingredients.length > 0 && (
         <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Ingredients">

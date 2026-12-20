@@ -1,0 +1,9 @@
+/* Sense cue icons: a slow waft for smell, a pulse for sound. Still for reduced motion. */
+.sense-icon { display: inline-grid; place-items: center; flex: none; border-radius: 999px; }
+.sense-smell .sense-icon svg { animation: s-waft 2.6s ease-in-out infinite; }
+.sense-sound .sense-icon { animation: s-ring 1.8s ease-out infinite; }
+@keyframes s-waft { 0%, 100% { transform: translateY(1px) rotate(-4deg); opacity: .75 } 50% { transform: translateY(-2px) rotate(4deg); opacity: 1 } }
+@keyframes s-ring { 0% { box-shadow: 0 0 0 0 color-mix(in oklab, currentColor 35%, transparent) } 100% { box-shadow: 0 0 0 9px transparent } }
+@media (prefers-reduced-motion: reduce) {
+  .sense-smell .sense-icon svg, .sense-sound .sense-icon { animation: none; }
+}

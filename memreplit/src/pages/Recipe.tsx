@@ -5,6 +5,7 @@ import { Link, useParams } from 'react-router'
 import { AskPanel } from '../components/AskPanel'
 import { ClipPlayer, PlayerProvider, usePlayer, type ClipPlayerHandle } from '../components/ClipPlayer'
 import { QCard } from '../components/QCard'
+import { SenseSummary } from '../components/SenseCues'
 import type { SaveAmount } from '../components/ConfirmAmount'
 import { withAmount } from '../lib/confirmAmount'
 import { ErrorState, SkeletonCard } from '../components/States'
@@ -170,6 +171,8 @@ function Body({ recipe, reload, setRecipe, wiring }: { recipe: Recipe; reload: (
       <div className="mb-6">
         <Timeline cards={cards} activeId={player.activeCardId} onJump={jump} />
       </div>
+
+      <SenseSummary cards={cards} onJump={jump} />
 
       <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[42%_minmax(0,1fr)]">
         <div className="lg:sticky lg:top-24 lg:self-start">
