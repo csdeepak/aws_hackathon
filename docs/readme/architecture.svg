@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 560" width="1280" height="560" role="img" aria-labelledby="t">
+  <title id="t">Architecture: browser, local Express server, and AWS (S3, Lambda, Transcribe, Bedrock, CloudWatch, SAM)</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6E5549"/></marker>
+    <filter id="s" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#3B2116" flood-opacity=".12"/></filter>
+  </defs>
+  <rect width="1280" height="560" rx="24" fill="#FFF8ED"/>
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif">
+    <!-- browser -->
+    <g transform="translate(30 70)" filter="url(#s)">
+      <rect width="250" height="300" rx="20" fill="#FFFEFA" stroke="#2B1B16" stroke-opacity=".12"/>
+      <rect width="250" height="38" rx="20" fill="#2B1B16"/><rect y="20" width="250" height="18" fill="#2B1B16"/>
+      <circle cx="22" cy="19" r="5" fill="#E8664A"/><circle cx="38" cy="19" r="5" fill="#E9A23B"/><circle cx="54" cy="19" r="5" fill="#9BD29A"/>
+      <text x="125" y="72" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#2B1B16">Browser</text>
+      <text x="125" y="96" text-anchor="middle" font-size="13" fill="#6E5549">phone or laptop · no AWS keys</text>
+      <g font-size="15" fill="#2B1B16">
+        <text x="26" y="136">▸ Upload / Record</text>
+        <text x="26" y="164">▸ Library · Recipe cards</text>
+        <text x="26" y="192">▸ Ask Dadi (voice or text)</text>
+        <text x="26" y="220">▸ Evidence</text>
+        <text x="26" y="248" fill="#A62D1C" font-weight="700">▸ MemReplit (:5174)</text>
+        <text x="26" y="270" font-size="13" fill="#6E5549">Create · Replicate · Show Amma</text>
+      </g>
+    </g>
+    <!-- server -->
+    <g transform="translate(350 120)" filter="url(#s)">
+      <rect width="250" height="200" rx="20" fill="#2B1B16"/>
+      <text x="125" y="44" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#FFF8ED">Node.js server</text>
+      <text x="125" y="68" text-anchor="middle" font-size="13" fill="#E9C9A4">Express + ffmpeg · on the laptop</text>
+      <g font-size="14" fill="#FFF8ED">
+        <text x="24" y="104">• converts and uploads video</text>
+        <text x="24" y="128">• presigned playback links</text>
+        <text x="24" y="152">• start · poll · build</text>
+        <text x="24" y="176">• X-Request-ID on every reply</text>
+      </g>
+    </g>
+    <!-- arrows browser->server -->
+    <path d="M284 220h60" stroke="#6E5549" stroke-width="2.5" marker-end="url(#a)"/>
+    <text x="314" y="208" text-anchor="middle" font-size="12" fill="#6E5549">HTTP</text>
+
+    <!-- AWS cloud -->
+    <rect x="660" y="30" width="590" height="500" rx="24" fill="none" stroke="#FF9900" stroke-width="2" stroke-dasharray="8 6"/>
+    <rect x="680" y="18" width="190" height="26" rx="13" fill="#FF9900"/>
+    <text x="775" y="36" text-anchor="middle" font-size="14" font-weight="700" fill="#2B1B16">AWS · ap-south-1 · SAM</text>
+
+    <g font-size="14">
+      <!-- S3 -->
+      <g transform="translate(690 64)" filter="url(#s)">
+        <rect width="250" height="66" rx="16" fill="#FFFEFA" stroke="#3F8624" stroke-width="2"/>
+        <text x="18" y="28" font-weight="700" fill="#2B1B16">Amazon S3</text>
+        <text x="18" y="50" font-size="13" fill="#6E5549">private: video, transcript, recipe.json</text>
+      </g>
+      <!-- Lambda process -->
+      <g transform="translate(690 160)" filter="url(#s)">
+        <rect width="250" height="66" rx="16" fill="#FFFEFA" stroke="#ED7100" stroke-width="2"/>
+        <text x="18" y="28" font-weight="700" fill="#2B1B16">Lambda process-recording</text>
+        <text x="18" y="50" font-size="13" fill="#6E5549">start · status · build cards</text>
+      </g>
+      <!-- Lambda ask -->
+      <g transform="translate(690 256)" filter="url(#s)">
+        <rect width="250" height="66" rx="16" fill="#FFFEFA" stroke="#ED7100" stroke-width="2"/>
+        <text x="18" y="28" font-weight="700" fill="#2B1B16">Lambda ask-recipe</text>
+        <text x="18" y="50" font-size="13" fill="#6E5549">answers only from her words</text>
+      </g>
+      <!-- Lambda podi look -->
+      <g transform="translate(690 352)" filter="url(#s)">
+        <rect width="250" height="66" rx="16" fill="#FFFEFA" stroke="#ED7100" stroke-width="2"/>
+        <text x="18" y="28" font-weight="700" fill="#2B1B16">Lambdas (podi stack)</text>
+        <text x="18" y="50" font-size="13" fill="#6E5549">look at the video · signs on cards</text>
+      </g>
+      <!-- Transcribe -->
+      <g transform="translate(980 136)" filter="url(#s)">
+        <rect width="250" height="66" rx="16" fill="#FFFEFA" stroke="#01A88D" stroke-width="2"/>
+        <text x="18" y="28" font-weight="700" fill="#2B1B16">Amazon Transcribe</text>
+        <text x="18" y="50" font-size="13" fill="#6E5549">te-IN + en-IN · word timestamps</text>
+      </g>
+      <!-- Bedrock -->
+      <g transform="translate(980 232)" filter="url(#s)">
+        <rect width="250" height="66" rx="16" fill="#FFFEFA" stroke="#01A88D" stroke-width="2"/>
+        <text x="18" y="28" font-weight="700" fill="#2B1B16">Amazon Bedrock</text>
+        <text x="18" y="50" font-size="13" fill="#6E5549">Nova Lite · Nova 2 Lite (video)</text>
+      </g>
+      <!-- Streaming -->
+      <g transform="translate(980 328)" filter="url(#s)">
+        <rect width="250" height="66" rx="16" fill="#FFFEFA" stroke="#01A88D" stroke-width="2"/>
+        <text x="18" y="28" font-weight="700" fill="#2B1B16">Transcribe Streaming</text>
+        <text x="18" y="50" font-size="13" fill="#6E5549">the spoken question → text</text>
+      </g>
+      <!-- CloudWatch -->
+      <g transform="translate(690 448)" filter="url(#s)">
+        <rect width="540" height="56" rx="16" fill="#FFFEFA" stroke="#E7157B" stroke-width="2"/>
+        <text x="18" y="34" font-weight="700" fill="#2B1B16">Amazon CloudWatch Logs</text>
+        <text x="220" y="34" font-size="13" fill="#6E5549">one JSON line per call, with its request ID</text>
+      </g>
+    </g>
+    <!-- arrows server->aws -->
+    <g stroke="#6E5549" stroke-width="2.5" fill="none" marker-end="url(#a)">
+      <path d="M604 160C640 140 650 100 684 97"/>
+      <path d="M604 200C640 196 650 193 684 193"/>
+      <path d="M604 240C640 260 650 289 684 289"/>
+      <path d="M604 280C640 330 650 385 684 385"/>
+      <path d="M944 193h30"/><path d="M944 213C960 240 960 260 974 265"/>
+      <path d="M944 289h30"/><path d="M944 385C960 330 962 300 974 280"/>
+    </g>
+    <path d="M604 300C630 360 860 330 974 361" stroke="#6E5549" stroke-width="2" fill="none" stroke-dasharray="5 5" marker-end="url(#a)"/>
+    <!-- footer -->
+    <text x="30" y="430" font-family="Georgia, serif" font-size="22" font-style="italic" fill="#A62D1C">AI suggests, our code checks.</text>
+    <text x="30" y="458" font-size="14" fill="#6E5549"><tspan x="30">Clip times come from real timestamps, amounts only</tspan><tspan x="30" dy="20">from spoken words, answers must cite real segments.</tspan><tspan x="30" dy="20">IAM roles, no access keys; a private bucket.</tspan></text>
+  </g>
+</svg>
