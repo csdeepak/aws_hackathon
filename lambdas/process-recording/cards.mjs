@@ -23,9 +23,41 @@ Rules:
 6. "title": short English; you may add the native name in brackets.
 7. Keep the order in which things happen in the video. Do not repeat the same content in two cards.
 
-Reply with JSON only, no other text:
+Reply by calling the tool. If you cannot, reply with JSON only, no other text:
 {"cards":[{"type":"ingredient","title":"...","said":"...","meaning":"...","quantity":{"asSaid":"...","display":"..."},"terms":[{"term":"...","meaning":"..."}],"condition":{"if":"...","then":"..."},"segmentIds":["s1"]}]}
 Use null for quantity or condition when they do not apply, and [] for terms.`;
+
+const text = { type: 'string' };
+const pair = (a, b) => ({ type: ['object', 'null'], properties: { [a]: text, [b]: text } });
+
+// The shape Bedrock must return (structured output via a forced tool call).
+export const DRAFT_TOOL = {
+  name: 'save_recipe_cards',
+  description: 'Save the recipe cards drafted from the transcript.',
+  schema: {
+    type: 'object',
+    properties: {
+      cards: {
+        type: 'array',
+        items: {
+          type: 'object',
+          properties: {
+            type: { type: 'string', enum: ['ingredient', 'step', 'term', 'condition', 'secret'] },
+            title: text,
+            said: text,
+            meaning: text,
+            quantity: pair('asSaid', 'display'),
+            terms: { type: 'array', items: { type: 'object', properties: { term: text, meaning: text } } },
+            condition: pair('if', 'then'),
+            segmentIds: { type: 'array', items: text },
+          },
+          required: ['type', 'title', 'said', 'meaning', 'segmentIds'],
+        },
+      },
+    },
+    required: ['cards'],
+  },
+};
 
 export function draftUserMessage(segments) {
   const lines = segments.map((s) => `[${s.id} ${s.start.toFixed(2)}-${s.end.toFixed(2)} ${s.lang ?? '?'}] ${s.text}`);

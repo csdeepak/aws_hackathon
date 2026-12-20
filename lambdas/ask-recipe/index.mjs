@@ -2,8 +2,8 @@
 //   { recipeId, question } -> { answer, grounded, cardId, segmentIds, passage, clip }
 import { randomBytes } from 'node:crypto';
 import { S3Client, GetObjectCommand } from '@aws-sdk/client-s3';
-import { converse, extractJson } from './bedrock.mjs';
-import { ASK_SYSTEM, askUserMessage, cleanQuestion, checkAnswer, NOT_COVERED } from './grounding.mjs';
+import { converseJson } from './bedrock.mjs';
+import { ASK_SYSTEM, ASK_TOOL, askUserMessage, cleanQuestion, checkAnswer, NOT_COVERED } from './grounding.mjs';
 
 const s3 = new S3Client({});
 const BUCKET = process.env.BUCKET;
@@ -35,11 +35,12 @@ export const handler = async (event = {}) => {
 
     let reply;
     try {
-      reply = extractJson(await converse({
+      reply = await converseJson({
         system: ASK_SYSTEM,
         user: askUserMessage(question, recipe, segments),
-        maxTokens: 400,
-      }));
+        tool: ASK_TOOL,
+        maxTokens: 600,
+      });
     } catch (err) {
       return respond({ question, answer: NOT_COVERED, grounded: false, reason: `model_${err.message}`, segmentIds: [], cardId: null, passage: [] });
     }

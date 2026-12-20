@@ -9,8 +9,8 @@ import { randomBytes } from 'node:crypto';
 import { S3Client, GetObjectCommand, PutObjectCommand } from '@aws-sdk/client-s3';
 import { startJob, getJob, jobNameFor } from './transcribe.mjs';
 import { toSegments, languagesIn } from './segments.mjs';
-import { converse, extractJson } from './bedrock.mjs';
-import { DRAFT_SYSTEM, draftUserMessage, parseDraft, assembleCards } from './cards.mjs';
+import { converseJson } from './bedrock.mjs';
+import { DRAFT_SYSTEM, DRAFT_TOOL, draftUserMessage, parseDraft, assembleCards } from './cards.mjs';
 
 const s3 = new S3Client({});
 const BUCKET = process.env.BUCKET;
@@ -65,9 +65,11 @@ async function draftCards(segments) {
   let lastError;
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
-      return parseDraft(extractJson(await converse({ system: DRAFT_SYSTEM, user })));
+      return parseDraft(await converseJson({ system: DRAFT_SYSTEM, user, tool: DRAFT_TOOL, maxTokens: 4000 }));
     } catch (err) {
       lastError = err;
+      // Keep the model's raw reply in CloudWatch so a bad draft can be diagnosed.
+      console.log(JSON.stringify({ fn: 'process-recording', draftAttempt: attempt + 1, error: err.message, stopReason: err.stopReason, raw: err.raw }));
     }
   }
   throw new Error(`draft_${lastError.message}`);
