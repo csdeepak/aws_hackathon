@@ -35,7 +35,7 @@ Rules:
 Telugu kitchen words (use these meanings):
 కారం (kaaram) = red chilli powder. ఘాటు (ghaatu) = heat or a sharp smell; in a pickle, "if it is hotter, use less" is about the red chilli powder (కారం).
 Write a condition card only when the cook really says an if/then or "use less / use more". A joke about a sharp smell (ఘాటు) is not advice.
-ధనియాలు = coriander seeds. శనిగ బేడలు = chana dal. ఉద్ది బేడలు = urad dal. మిరపకాయలు = dried red chillies. చెక్క = cinnamon. మొగ్గ = clove. రాతి పువ్వు = stone flower. కొబ్బరి = coconut.
+ధనియాలు = coriander seeds. శనిగ బేడలు = chana dal. ఉద్ది బేడలు = urad dal. మిరపకాయలు = dried red chillies. చెక్క = cinnamon. మొగ్గ = mogga buds (not cloves). రాతి పువ్వు = stone flower. కొబ్బరి = coconut.
 The transcriber may write English words in Telugu script: మస్టర్డ్ పౌడర్ = mustard powder, వన్ కిలో = one kilo, మ్యాంగో = mango, చిల్లీ = chilli. ఆవపిండి (aavapindi) = mustard powder.
 తాటి బెల్లం (taati bellam) = palm jaggery. బెల్లం (bellam) = jaggery. తురిమి (turimi) = grated.
 వేసిన వెంటనే (vesina ventane) = right after adding. ఏలకులు (elakulu) = cardamom. ఉప్పు (uppu) = salt. నూనె (noone) = oil.

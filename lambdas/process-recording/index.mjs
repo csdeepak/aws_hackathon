@@ -11,7 +11,7 @@ import { startJob, getJob, jobNameFor } from './transcribe.mjs';
 import { toSegments, languagesIn } from './segments.mjs';
 import { converseJson } from './bedrock.mjs';
 import { DRAFT_SYSTEM, DRAFT_TOOL, draftUserMessage, parseDraft, assembleCards } from './cards.mjs';
-import { NAMES_SYSTEM, NAMES_TOOL, parseNames, LOOK_SYSTEM, lookTool, lookUserMessage, parseActions, agreedLook, stepsOf } from './look.mjs';
+import { NAMES_SYSTEM, NAMES_TOOL, parseNames, LOOK_SYSTEM, lookTool, lookUserMessage, parseActions, agreedLook, stepsOf, FEW_CARDS, fullerResult } from './look.mjs';
 import { JOIN_SYSTEM, JOIN_TOOL, joinUserMessage, isStep, assembleAndaazCards } from './andaaz-cards.mjs';
 
 const s3 = new S3Client({});
@@ -145,6 +145,7 @@ async function build({ recipeId }, requestId) {
     // With the look copies the cards come from what is seen and said. Without it (or if the Look step
     // fails) they come from the words alone, as before.
     let result = null;
+    let fromWords = null;
     const plan = await lookPlan(recipeId);
     if (plan) {
       result = await lookAndJoin(recipeId, plan, segments, durationSec).catch((err) => {
@@ -152,8 +153,17 @@ async function build({ recipeId }, requestId) {
         return null;
       });
     }
+    if (result && result.cards.length < FEW_CARDS) {
+      const words = await draftCards(segments).then((d) => assembleCards(d, segments, durationSec)).catch(() => null);
+      const best = fullerResult(result, words);
+      if (best !== result) {
+        console.log(JSON.stringify({ fn: 'process-recording', recipeId, usedWords: true, seenCards: result.cards.length, wordCards: best.cards.length }));
+        result = null;
+        fromWords = best;
+      }
+    }
     const looked = !!result;
-    const { cards, gaps } = result ?? assembleCards(await draftCards(segments), segments, durationSec);
+    const { cards, gaps } = result ?? fromWords ?? assembleCards(await draftCards(segments), segments, durationSec);
     if (cards.length === 0) throw new Error('no_cards');
 
     const ready = {

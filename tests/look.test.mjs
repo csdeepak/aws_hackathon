@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseNames, parseActions, agreedLook, stepsOf, isNamed } from '../lambdas/process-recording/look.mjs';
+import { parseNames, parseActions, agreedLook, stepsOf, isNamed, fullerResult } from '../lambdas/process-recording/look.mjs';
 import { assembleAndaazCards, speechByAction, joinUserMessage, signIn } from '../lambdas/process-recording/andaaz-cards.mjs';
 
 const segments = [
@@ -29,7 +29,7 @@ test('an ingredient she never names is dropped, and variants count once', () => 
 });
 
 test('a known spice she names is listed even if the model misses it', () => {
-  assert.deepEqual(parseNames({ ingredients: [] }, [{ id: 's1', start: 0, end: 2, text: 'చెక్క మొగ్గ వేయి' }]).map((x) => x.name), ['cinnamon', 'cloves']);
+  assert.deepEqual(parseNames({ ingredients: [] }, [{ id: 's1', start: 0, end: 2, text: 'చెక్క మొగ్గ వేయి' }]).map((x) => x.name), ['cinnamon', 'mogga buds']);
 });
 
 test('Telugu endings still match the ingredient name', () => {
@@ -63,9 +63,9 @@ test('a list of the whole pan adds only what no look sees going in by itself', (
 });
 
 test('spices named together in one sentence go in together; one named in another sentence does not', () => {
-  const spices = [{ name: 'cinnamon', native: 'చెక్క' }, { name: 'cloves', native: 'మొగ్గ' }, { name: 'coriander seeds', native: 'ధనియాలు' }];
+  const spices = [{ name: 'cinnamon', native: 'చెక్క' }, { name: 'mogga buds', native: 'మొగ్గ' }, { name: 'coriander seeds', native: 'ధనియాలు' }];
   const said = [{ id: 's1', start: 8, end: 9, text: 'ధనియాలు' }, { id: 's2', start: 10, end: 12, text: 'చెక్క మొగ్గ వేయి' }];
-  assert.deepEqual(stepsOf([act('', 5, 7, 'add', ['x']), act('', 11, 20, 'add', ['cinnamon'])], said, spices)[1].added, ['cinnamon', 'cloves']);
+  assert.deepEqual(stepsOf([act('', 5, 7, 'add', ['x']), act('', 11, 20, 'add', ['cinnamon'])], said, spices)[1].added, ['cinnamon', 'mogga buds']);
 });
 
 test('grinding and the finished powder are one last step', () => {
@@ -129,4 +129,26 @@ test('of three looks, the one the others agree with is kept', () => {
   const odd = [act('', 60, 80, 'add', ['oil']), act('', 80, 90, 'add', ['salt'])];
   assert.equal(agreedLook([missed, good, good]), good);
   assert.equal(agreedLook([odd, good, good]), good);
+});
+
+test('the grinding step is named after what is made: powder, paste or batter', () => {
+  const title = (look, said) => assembleAndaazCards(new Map(), names, [{ ...act('a1', 0, 10, 'grind', [], look), added: [] }],
+    [{ id: 's1', start: 1, end: 5, text: said }], 20).cards[0].title;
+  assert.equal(title('a green paste', ''), 'Grind to a paste');
+  assert.equal(title('food in the jar', 'కొబ్బరి చట్నీ'), 'Grind to a paste');
+  assert.equal(title('food in the jar', 'ఈ పొడి'), 'Grind to a powder');
+  assert.equal(title('food in the jar', ''), 'Grind it');
+});
+
+test('an ingredient she names in English counts too', () => {
+  const said = [{ id: 's1', start: 0, end: 2, text: "That's 1 kg of mango." }];
+  assert.deepEqual(parseNames({ ingredients: [{ name: 'mango', native: 'మామిడికాయ' }, { name: 'garlic', native: 'వెల్లుల్లి' }] }, said).map((x) => x.name), ['mango']);
+});
+
+test('when she explains more than she shows, the cards from her words are used', () => {
+  const seen = { cards: [1, 2] };
+  const words = { cards: [1, 2, 3, 4, 5] };
+  assert.equal(fullerResult(seen, words), words);
+  assert.equal(fullerResult(words, seen), words);
+  assert.equal(fullerResult(seen, null), seen);
 });

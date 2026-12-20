@@ -124,9 +124,21 @@ function onlySupported(meaning, words, others) {
   return (meaning.match(/[^.!?]+[.!?]*/g) ?? []).filter((x) => !unsaidSense(x, words) && !FILLER.test(x) && !listsPan(x)).join('').trim();
 }
 
-function titleOf(a) {
+// "Grind to a powder" only if it is a powder: a chutney is a paste, and some recipes have batter.
+function grindTitle(a, words) {
+  const seen = (a.look ?? '').toLowerCase();
+  if (/paste|chutney/.test(seen)) return 'Grind to a paste';
+  if (/batter/.test(seen)) return 'Grind to a batter';
+  if (/powder/.test(seen)) return 'Grind to a powder';
+  if (/పేస్ట్|చట్నీ|పచ్చడి|\b(paste|chutney)\b/i.test(words)) return 'Grind to a paste';
+  if (/పిండి రుబ్బ|\bbatter\b/i.test(words)) return 'Grind to a batter';
+  if (/పొడి|పౌడర్|\bpowder\b/i.test(words)) return 'Grind to a powder';
+  return 'Grind it';
+}
+
+function titleOf(a, words = '') {
   if (isIngredients(a)) return 'Ingredients';
-  if (a.kind === 'grind') return 'Grind to a powder';
+  if (a.kind === 'grind') return grindTitle(a, words);
   if (a.kind === 'result') return 'The finished dish';
   if (a.added.length) return `${{ add: 'Add', roast: 'Roast', mix: 'Mix in' }[a.kind]} the ${list(a.added)}`;
   return a.kind === 'roast' ? 'Keep roasting' : 'Mix everything together';
@@ -177,7 +189,7 @@ export function assembleAndaazCards(drafts, names, actions, segments, durationSe
     const isList = isIngredients(a);
     if (!isList && !isStep(a)) continue; // a later look at the plates is not a step
     const raw = drafts.get(a.id) ?? {};
-    const title = titleOf(a);
+    const title = titleOf(a, speech.get(a.id).map((id) => segById.get(id).text).join(' '));
     if (!isList && !raw.meaning) gaps.push({ card: title, code: 'step_not_described', detail: `${a.kind} at ${Math.round(a.start)} s` });
     const { start, end } = a;
     // Speech belongs to a step by time, not by the model's choice.

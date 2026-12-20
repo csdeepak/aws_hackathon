@@ -79,7 +79,7 @@ Needs Node.js 22+, AWS CLI v2 (signed in with `aws login`), AWS SAM CLI and ffmp
 
 ## Tests
 
-`npm test` runs 69 tests: steps and signs (andaaz), segment building, card checks (spoken amounts, forbidden amounts, unknown segments, clip padding and ordering) and answer grounding (invented doses refused, citations required).
+`npm test` runs 72 tests: steps and signs (andaaz), segment building, card checks (spoken amounts, forbidden amounts, unknown segments, clip padding and ordering) and answer grounding (invented doses refused, citations required).
 
 ## What is built, and what isn't yet
 
@@ -97,7 +97,8 @@ Needs Node.js 22+, AWS CLI v2 (signed in with `aws login`), AWS SAM CLI and ffmp
 - Only Telugu (te-IN) and Indian English (en-IN) are configured.
 - Quantities come only from what was said aloud. The app never measures anything from the video.
 - The Look step describes what is in the recording. It does not watch the learner's pan, and it never judges whether food is safe or done.
-- Looking is not perfect: rebuilding the same video three times gave the same steps except one small spice, missed once. The family should check the cards.
+- Tested on two dishes (Sambar Podi and Avakaya). If a cook explains more than she shows, the cards are made from her words alone, without signs.
+- Looking is not perfect: rebuilding the same video three times gave the same steps except one small spice, missed once; a later rebuild put it in the wrong place. The family should check the cards.
 - **Sambar Podi uses real footage:** [Anantapur2Beyond on YouTube](https://www.youtube.com/watch?v=3H3dC6OsD6I), CC BY, trimmed and cropped (no faces). The credit stays on the picture.
 - **The Avakaya demo's cooking footage and voices are AI-generated and labelled in the film.** The app really processed that file; every app and AWS screen in the film is a real recording.
 

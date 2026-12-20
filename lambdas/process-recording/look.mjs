@@ -12,7 +12,7 @@ const str = (v) => (typeof v === 'string' ? v.trim().slice(0, 200) : '');
 // Telugu kitchen words, so names and cues are translated the same way in every step.
 export const KITCHEN_WORDS = `Telugu kitchen words:
 ధనియాలు = coriander seeds. శనిగ బేడలు / శనగపప్పు = chana dal. ఉద్ది బేడలు / ఉద్ది బేలు / మినపప్పు = urad dal.
-మిరపకాయలు = dried red chillies. చెక్క = cinnamon (not wood). మొగ్గ / లవంగం = cloves (not bud). రాతి పువ్వు = stone flower.
+మిరపకాయలు = dried red chillies. చెక్క = cinnamon (not wood). మొగ్గ = mogga buds (a long dark spice bud; do not call it cloves). లవంగం = cloves. రాతి పువ్వు = stone flower.
 కొబ్బరి = coconut, ఒట్టి / ఎండు కొబ్బరి = dry coconut, పచ్చి కొబ్బరి = fresh coconut. మెంతులు = fenugreek seeds. జీలకర్ర = cumin seeds. ఆవాలు = mustard seeds. మిరియాలు = black pepper.
 కరివేపాకు / కరేపాకు = curry leaves. ఉప్పు = salt. నూనె = oil. పసుపు = turmeric. కారం = red chilli powder. ఆవపిండి = mustard powder. బెల్లం = jaggery.
 చాలు = enough. సరిపోతుంది = that is enough. సరిపడ = just enough for. అయిందా / అయినాయి = is it done / they are done.
@@ -54,6 +54,7 @@ const LOOKS = [
   [/mustard seed/, 'tiny round black or dark brown balls'],
   [/curry lea/, 'green leaves'],
   [/cinnamon/, 'reddish-brown pieces of bark'],
+  [/mogga/, 'long thin dark black-brown buds'],
   [/clove/, 'small dark brown sticks with a head'],
   [/stone flower/, 'grey-black crinkled flakes'],
   [/coconut/, 'white shreds or flakes'],
@@ -79,7 +80,7 @@ const plain = (name) => name.replace(/^(dry|dried|fresh|raw|grated|whole) /, '')
 
 // Words we can translate ourselves: if she says one, it is on the list even if the model missed it.
 const KNOWN = [
-  ['coriander seeds', 'ధనియాలు'], ['chana dal', 'శనగపప్పు'], ['urad dal', 'మినపప్పు'], ['cinnamon', 'చెక్క'], ['cloves', 'మొగ్గ'],
+  ['coriander seeds', 'ధనియాలు'], ['chana dal', 'శనగపప్పు'], ['urad dal', 'మినపప్పు'], ['cinnamon', 'చెక్క'], ['mogga buds', 'మొగ్గ'],
   ['cloves', 'లవంగాలు'], ['stone flower', 'రాతి పువ్వు'], ['coconut', 'కొబ్బరి'], ['fenugreek seeds', 'మెంతులు'], ['cumin seeds', 'జీలకర్ర'],
   ['mustard seeds', 'ఆవాలు'], ['black pepper', 'మిరియాలు'], ['curry leaves', 'కరివేపాకు'], ['salt', 'ఉప్పు'], ['oil', 'నూనె'], ['turmeric', 'పసుపు'],
 ].map(([name, native]) => ({ name, native, looks: '' }));
@@ -91,8 +92,13 @@ export function parseNames(json, segments) {
   return [...(Array.isArray(json?.ingredients) ? json.ingredients : []), ...KNOWN]
     .map((x) => ({ name: str(x?.name).toLowerCase(), native: str(x?.native), looks: str(x?.looks) }))
     .map((x) => ({ ...x, looks: LOOKS.find(([re]) => re.test(x.name))?.[1] ?? x.looks }))
-    .filter((x) => x.name && isNamed(x.native, all) && !seen.has(plain(x.name)) && seen.add(plain(x.name)));
+    .filter((x) => x.name && (isNamed(x.native, all) || isNamed(x.name, all)) && !seen.has(plain(x.name)) && seen.add(plain(x.name)));
 }
+
+// Some cooks explain more than they show. If only a few steps were seen and her words give more
+// cards (with advice such as "if it is hotter, use less"), the cards from her words are the better recipe.
+export const FEW_CARDS = 5;
+export const fullerResult = (seen, words) => (words && words.cards.length > seen.cards.length ? words : seen);
 
 // Step 2: watch the video.
 export const LOOK_SYSTEM = `You watch a home cooking video filmed looking at the pan. Report only what you can see.
