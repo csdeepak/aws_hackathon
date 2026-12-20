@@ -7,7 +7,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "test": "node --test",
+    "test": "node --test tests/*.test.mjs",
     "build": "sam build --template-file infra/template.yaml",
     "deploy": "sam deploy",
     "start": "node --env-file-if-exists=.env app/server/index.js"

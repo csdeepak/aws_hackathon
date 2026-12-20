@@ -1,7 +1,7 @@
 // Amazon S3: the recipe files and the cooking video. The bucket is private;
 // the browser only ever gets short-lived presigned links.
 import { createReadStream } from 'node:fs';
-import { S3Client, GetObjectCommand, ListObjectsV2Command } from '@aws-sdk/client-s3';
+import { S3Client, GetObjectCommand, PutObjectCommand, HeadBucketCommand, ListObjectsV2Command } from '@aws-sdk/client-s3';
 import { Upload } from '@aws-sdk/lib-storage';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
 import { config } from './config.js';
@@ -37,4 +37,16 @@ export async function uploadFile(key, path, contentType) {
 
 export function playbackLink(key) {
   return getSignedUrl(s3, new GetObjectCommand({ Bucket: config.bucket, Key: key }), { expiresIn: config.linkSeconds });
+}
+
+export async function putJson(key, value) {
+  await s3.send(new PutObjectCommand({
+    Bucket: config.bucket, Key: key, Body: JSON.stringify(value, null, 2), ContentType: 'application/json',
+  }));
+}
+
+// Cheap reachability check for /health: can this server see the bucket?
+export async function bucketReachable() {
+  await s3.send(new HeadBucketCommand({ Bucket: config.bucket }));
+  return true;
 }
