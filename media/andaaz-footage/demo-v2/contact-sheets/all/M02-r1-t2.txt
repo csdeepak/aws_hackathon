@@ -1,0 +1,1 @@
+M02-r1-t2: thumbs left-to-right, top-to-bottom = frames 0 12 24 36 48 60 72 84 96 108 120 132 144 156 168 180  | source: /d/Deepak_work/hackathon_aws/media/andaaz-footage/M02-r1-t2.mp4

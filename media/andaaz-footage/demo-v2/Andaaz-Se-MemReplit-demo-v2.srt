@@ -1,0 +1,165 @@
+1
+00:00:00,480 --> 00:00:03,900
+Dadi… no bottle I buy tastes like yours.
+
+2
+00:00:05,160 --> 00:00:07,900
+This time, teach me your recipe.
+
+3
+00:00:08,220 --> 00:00:09,730
+How much chilli?
+
+4
+00:00:09,930 --> 00:00:11,320
+Depends on how hot it is.
+
+5
+00:00:11,400 --> 00:00:13,150
+By feel, dear.
+
+6
+00:00:15,270 --> 00:00:17,820
+How do you write down a feeling?
+
+7
+00:00:18,000 --> 00:00:19,890
+What’s this, a film shoot?
+
+8
+00:00:19,930 --> 00:00:21,720
+Just keep talking, Dadi.
+
+9
+00:00:21,760 --> 00:00:23,670
+That’s one kilo of mango.
+
+10
+00:00:23,730 --> 00:00:25,120
+What if mine’s hotter?
+
+11
+00:00:25,320 --> 00:00:27,700
+So I recorded the whole conversation
+
+12
+00:00:27,700 --> 00:00:29,700
+and saved it in MemReplit.
+
+13
+00:00:30,090 --> 00:00:34,250
+It turns a cooking video into a recipe
+I can come back to.
+
+14
+00:00:35,290 --> 00:00:37,970
+It picked out the ingredients, the steps,
+
+15
+00:00:37,970 --> 00:00:41,000
+and the little things she explained along the way.
+
+16
+00:00:43,150 --> 00:00:44,950
+One kilo of mango.
+
+17
+00:00:44,950 --> 00:00:47,450
+That part was easy to write down.
+
+18
+00:00:47,970 --> 00:00:49,910
+But there was so much more.
+
+19
+00:00:50,280 --> 00:00:53,950
+I couldn’t even remember
+which one was aavapindi.
+
+20
+00:00:54,500 --> 00:00:57,240
+This is aavapindi. Mustard powder.
+
+21
+00:00:58,040 --> 00:00:59,200
+And her secret?
+
+22
+00:00:59,200 --> 00:01:01,140
+It mattered when you added it.
+
+23
+00:01:02,160 --> 00:01:03,720
+Now, palm jaggery.
+
+24
+00:01:03,720 --> 00:01:06,690
+Grate it in immediately after the chilli.
+
+25
+00:01:07,400 --> 00:01:10,980
+A few months later, I was making it on my own.
+
+26
+00:01:11,110 --> 00:01:13,920
+And my chilli powder was much hotter.
+
+27
+00:01:16,820 --> 00:01:19,020
+My chilli powder is stronger.
+
+28
+00:01:19,020 --> 00:01:21,400
+What did Dadi say I should do?
+
+29
+00:01:30,570 --> 00:01:32,000
+And there it was.
+
+30
+00:01:32,000 --> 00:01:33,850
+The part I’d forgotten.
+
+31
+00:01:37,000 --> 00:01:39,250
+Every brand is different.
+
+32
+00:01:39,250 --> 00:01:41,680
+If yours is hotter, use less.
+
+33
+00:01:45,050 --> 00:01:48,260
+Dadi’s video goes into Amazon S3.
+
+34
+00:01:48,320 --> 00:01:52,920
+Amazon Transcribe turns her words
+into text, with timestamps.
+
+35
+00:01:53,000 --> 00:01:55,770
+Amazon Bedrock drafts the recipe cards.
+
+36
+00:01:56,050 --> 00:01:59,950
+A Lambda function ties each card
+to the moment it came from.
+
+37
+00:02:01,000 --> 00:02:06,030
+When she asks, Bedrock answers
+from that recipe and transcript.
+
+38
+00:02:06,200 --> 00:02:09,440
+And one tap plays
+what Dadi actually said.
+
+39
+00:02:11,670 --> 00:02:14,050
+I never did fill in that blank.
+
+40
+00:02:14,590 --> 00:02:16,900
+But now I know when to stop.
