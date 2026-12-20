@@ -228,14 +228,21 @@ def title_png(path):
 
 
 def endcard_png(path):
-    im = Image.new("RGB", (W, H), (20, 18, 16))
+    """Typeset Andaaz Se wordmark on warm dark ground, matching the title."""
+    im = Image.new("RGB", (W, H), (26, 20, 16))
     dr = ImageDraw.Draw(im)
-    f1, f2 = font(FONT_TITLE, 140), font(FONT, 34)
-    w = dr.textlength("Andaaz Se", font=f1)
-    dr.text(((W - w) / 2, 410), "Andaaz Se", font=f1, fill=(240, 200, 120))
-    s = "Logo placeholder · replace with the approved logo"
-    w = dr.textlength(s, font=f2)
-    dr.text(((W - w) / 2, 640), s, font=f2, fill=(120, 120, 120))
+    gold, soft = (232, 192, 120), (176, 150, 118)
+    f1, f2 = font(FONT_TITLE, 150), font(FONT_TITLE, 46)
+    word = "Andaaz Se"
+    w = dr.textlength(word, font=f1)
+    dr.text(((W - w) / 2, 395), word, font=f1, fill=gold)
+    y = 590
+    dr.line([(W / 2 - 170, y), (W / 2 - 22, y)], fill=soft, width=2)
+    dr.line([(W / 2 + 22, y), (W / 2 + 170, y)], fill=soft, width=2)
+    dr.ellipse([W / 2 - 7, y - 7, W / 2 + 7, y + 7], fill=(173, 52, 34))
+    tag = "by feel"
+    w = dr.textlength(tag, font=f2)
+    dr.text(((W - w) / 2, 620), tag, font=f2, fill=soft)
     im.save(path)
 
 
@@ -333,6 +340,12 @@ def build_rough(root: Path, input_file: Path) -> Path:
         ains += ["-i", str(root / "voices" / f"{r['id']}.wav")]
         af.append(f"[{k}:a]adelay={int(round(r['cue_in'] / FPS * 1000))}:all=1[a{k}]")
         k += 1
+    for name in ("music", "room", "spoon"):
+        wav = root / "sound" / f"{name}.wav"
+        if wav.exists():
+            ains += ["-i", str(wav)]
+            af.append(f"[{k}:a]anull[a{k}]")
+            k += 1
     af.append("".join(f"[a{j}]" for j in range(k)) + f"amix=inputs={k}:normalize=0,apad=whole_dur=165,atrim=0:165[aout]")
     audio = tmp / "audio.wav"
     ff(*ains, "-filter_complex", ";".join(af), "-map", "[aout]", "-ar", "48000", "-ac", "2", str(audio))
