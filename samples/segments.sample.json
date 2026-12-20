@@ -1,0 +1,14 @@
+{
+  "_note": "Hand-written sample for building screens before AWS is ready. Times follow the planned 25 s input (I01-I06); real times come from Amazon Transcribe.",
+  "jobName": "andaaz-dadis-avakaya-1734612345",
+  "languagesDetected": ["en-IN", "te-IN"],
+  "durationSec": 25.0,
+  "segments": [
+    { "id": "s1", "start": 0.6, "end": 3.1, "lang": "en-IN", "text": "That's one kilo of mango." },
+    { "id": "s2", "start": 4.2, "end": 6.7, "lang": "te-IN", "text": "Idi aavapindi. Mustard powder." },
+    { "id": "s3", "start": 7.5, "end": 9.5, "lang": "en-IN", "text": "What if mine's hotter?" },
+    { "id": "s4", "start": 10.0, "end": 14.5, "lang": "te-IN", "text": "Okko kampenidi okkolaa untundi. Ghaatu ekkuvaite takkuva veyyi." },
+    { "id": "s5", "start": 17.2, "end": 21.7, "lang": "te-IN", "text": "Ippudu taati bellam. Kaaram vesina ventane, turimi veyyaali." },
+    { "id": "s6", "start": 22.2, "end": 24.7, "lang": "te-IN", "text": "Mukka mukkakee baagaa pattaali." }
+  ]
+}
