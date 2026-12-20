@@ -2,6 +2,10 @@ import { AnimatePresence, motion } from 'motion/react'
 import { Check, Circle, Loader2, X, MinusCircle } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import type { JobStage, StageKey } from '../lib/api/types'
+import { KitchenScene, type KitchenAction } from './KitchenScene'
+
+/** Each backend stage drawn as a kitchen action: the video goes in, her words simmer, steps get cut, cards get mixed, the recipe is jarred. */
+const STAGE_ACTION: Record<StageKey, KitchenAction> = { upload: 'pour', transcribe: 'boil', understand: 'chop', cards: 'mix', save: 'rest' }
 
 const STAGE_COPY: Record<StageKey, { running: string; done: string; pending: string }> = {
   upload: { pending: 'Upload the video', running: 'Uploading the video', done: 'Video stored' },
@@ -92,6 +96,11 @@ export function PipelineTimeline({ stages }: { stages: JobStage[] }) {
               )}
               {s.detail && <p className={`mt-1 text-sm ${s.status === 'failed' ? 'text-danger' : 'text-ink-muted'}`}>{s.detail}</p>}
             </div>
+            {STAGE_ACTION[s.key] && (
+              <div className={`hidden shrink-0 transition-opacity duration-500 sm:block ${s.status === 'running' ? 'opacity-100' : s.status === 'done' ? 'opacity-60' : 'opacity-25'}`}>
+                <KitchenScene action={STAGE_ACTION[s.key]} size={s.status === 'running' ? 84 : 56} still={s.status !== 'running'} />
+              </div>
+            )}
           </li>
         )
       })}

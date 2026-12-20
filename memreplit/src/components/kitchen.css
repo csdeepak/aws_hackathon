@@ -1,0 +1,90 @@
+/* Kitchen action animations. Colours follow the active palette. */
+.kitchen { color: var(--ink); overflow: visible; }
+.kitchen .k-board { fill: color-mix(in oklab, var(--glow) 45%, var(--surface-2)); }
+.kitchen .k-food { fill: color-mix(in oklab, var(--accent-2) 70%, var(--glow)); }
+.kitchen .k-jaggery { fill: color-mix(in oklab, var(--glow) 75%, var(--accent)); }
+.kitchen .k-blade { fill: color-mix(in oklab, var(--ink-muted) 35%, var(--surface)); stroke: var(--ink-muted); stroke-width: 1.5; }
+.kitchen .k-handle { fill: var(--ink); }
+.kitchen .k-metal { fill: color-mix(in oklab, var(--ink-muted) 25%, var(--surface)); stroke: var(--ink-muted); }
+.kitchen .k-bowl { fill: var(--accent); }
+.kitchen .k-pot, .kitchen .k-pan { fill: var(--ink); }
+.kitchen .k-glass { fill: color-mix(in oklab, var(--surface) 70%, transparent); stroke: var(--ink-muted); }
+.kitchen .k-liquid { fill: color-mix(in oklab, var(--glow) 80%, var(--accent)); }
+.kitchen .k-stream { stroke: color-mix(in oklab, var(--glow) 80%, var(--accent)); stroke-dasharray: 8 6; }
+.kitchen .k-oil { fill: var(--glow); }
+.kitchen .k-seed { fill: var(--ink); }
+.kitchen .k-leaf { stroke: var(--accent-2); }
+.kitchen .k-bubble { fill: color-mix(in oklab, var(--surface) 80%, var(--glow)); }
+.kitchen .k-spice { fill: var(--accent); }
+.kitchen .k-dough { fill: color-mix(in oklab, var(--glow) 30%, var(--surface)); stroke: var(--ink-muted); stroke-width: 1.5; }
+.kitchen .k-hand { fill: color-mix(in oklab, var(--glow) 45%, var(--accent)); }
+.kitchen .k-glow { fill: var(--glow); }
+.kitchen .k-steam { stroke: var(--ink-muted); opacity: 0.6; }
+.kitchen g, .kitchen path, .kitchen rect, .kitchen circle, .kitchen ellipse { transform-box: view-box; }
+
+.k-knife { animation: k-chop 0.7s var(--ease-move) infinite; }
+.k-loaf { animation: k-shrink 2.8s steps(4) infinite; transform-origin: 88px 66px; }
+.k-pieces { animation: k-slide 2.8s linear infinite; }
+.k-grate { animation: k-grate 0.8s ease-in-out infinite; }
+.k-pestle { animation: k-pound 0.9s var(--ease-move) infinite; }
+.k-swirl { animation: k-spin 0.6s linear infinite; }
+.k-whisk { animation: k-wobble 0.5s ease-in-out infinite alternate; }
+.k-spoon { animation: k-circle 2s linear infinite; }
+.k-sizzle { animation: k-flicker 0.4s steps(2) infinite; }
+.k-tilt { animation: k-tilt 3s ease-in-out infinite; }
+.k-stream { animation: k-flow 0.5s linear infinite; }
+.k-shake { animation: k-shake 0.45s ease-in-out infinite alternate; }
+.k-press { animation: k-press 1.1s var(--ease-move) infinite; }
+.k-squash { animation: k-squash 1.1s var(--ease-move) infinite; }
+.k-roll { animation: k-roll 1.6s ease-in-out infinite alternate; }
+.k-spread { animation: k-spread 1.6s ease-in-out infinite alternate; }
+.k-sun { animation: k-pulse 2.4s ease-in-out infinite; transform-origin: 96px 20px; }
+.k-tick { animation: k-spin 4s linear infinite; }
+.k-sparkle { animation: k-pulse 1.4s ease-in-out infinite; transform-origin: 99px 33px; }
+.k-steam path { animation: k-steam 2.2s ease-out infinite; }
+.k-pop { animation: k-pop 0.9s ease-in-out infinite; }
+.k-bubble { animation: k-bubble 1.4s ease-in infinite; }
+.k-fall { animation: k-fall 1.1s ease-in infinite; }
+.k-jump { animation: k-jump 0.7s ease-out infinite; }
+.k-d1 { animation-delay: 0.22s !important; } .k-d2 { animation-delay: 0.44s !important; } .k-d3 { animation-delay: 0.66s !important; }
+.k-j1 { animation-delay: 0.1s; } .k-j2 { animation-delay: 0.35s; } .k-j3 { animation-delay: 0.2s; } .k-j4 { animation-delay: 0.5s; } .k-j5 { animation-delay: 0.05s; }
+
+@keyframes k-chop { 0%, 100% { transform: translateY(0); } 45% { transform: translateY(14px); } }
+@keyframes k-shrink { 0% { transform: scaleX(1); } 100% { transform: scaleX(0.3); } }
+@keyframes k-slide { 0% { transform: translateX(6px); } 100% { transform: translateX(-4px); } }
+@keyframes k-grate { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-10px, 34px); } }
+@keyframes k-pound { 0%, 100% { transform: translateY(-6px) rotate(-6deg); } 50% { transform: translateY(8px) rotate(4deg); } }
+@keyframes k-spin { to { transform: rotate(360deg); } }
+@keyframes k-wobble { from { transform: rotate(-22deg); } to { transform: rotate(22deg); } }
+@keyframes k-circle { 0% { transform: rotate(0deg) translateX(10px) rotate(0deg); } 100% { transform: rotate(360deg) translateX(10px) rotate(-360deg); } }
+@keyframes k-flicker { 50% { opacity: 0.25; } }
+@keyframes k-tilt { 0%, 100% { transform: rotate(0deg); } 30%, 70% { transform: rotate(28deg); } }
+@keyframes k-flow { to { stroke-dashoffset: -14; } }
+@keyframes k-shake { from { transform: rotate(-14deg) translateY(-2px); } to { transform: rotate(14deg) translateY(2px); } }
+@keyframes k-press { 0%, 100% { transform: translateY(-6px); } 50% { transform: translateY(10px); } }
+@keyframes k-squash { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.18, 0.7); } }
+@keyframes k-roll { from { transform: translateX(-12px); } to { transform: translateX(12px); } }
+@keyframes k-spread { from { transform: scaleX(0.85); } to { transform: scaleX(1.1); } }
+@keyframes k-pulse { 0%, 100% { transform: scale(0.85); opacity: 0.7; } 50% { transform: scale(1.15); opacity: 1; } }
+@keyframes k-steam { 0% { transform: translateY(6px); opacity: 0; } 30% { opacity: 0.9; } 100% { transform: translateY(-12px); opacity: 0; } }
+@keyframes k-pop { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-6px) scale(1.25); } }
+@keyframes k-bubble { 0% { transform: translateY(14px) scale(0.4); opacity: 0; } 40% { opacity: 1; } 100% { transform: translateY(-10px) scale(1.1); opacity: 0; } }
+@keyframes k-fall { 0% { transform: translateY(-6px); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(26px); opacity: 0; } }
+@keyframes k-jump { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-16px); } }
+
+.kitchen-still *, .kitchen-still { animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .kitchen *, .kitchen { animation: none !important; }
+}
+
+/* The recipe flow line: a moving dash shows food travelling to the next step. */
+.flow-line {
+  background: repeating-linear-gradient(90deg, var(--accent) 0 10px, color-mix(in oklab, var(--accent) 55%, var(--glow)) 10px 20px);
+  background-size: 40px 100%;
+  animation: flow-move 0.9s linear infinite;
+}
+@keyframes flow-move { to { background-position: 40px 0; } }
+@media (prefers-reduced-motion: reduce) { .flow-line { animation: none; } }
+
+.kitchen .k-seed-roast { fill: color-mix(in oklab, var(--glow) 60%, var(--accent)); }
+.k-turn { animation: k-wobble 0.7s ease-in-out infinite alternate; }

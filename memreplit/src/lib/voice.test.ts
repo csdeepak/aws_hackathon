@@ -15,6 +15,8 @@ describe('parseCommand (whole commands only)', () => {
     ['pause', 'pause'],
     ['resume', 'resume'],
     ['aage', 'next'],
+    ['start the timer', 'timer'],
+    ['Okay, stop the timer.', 'stoptimer'],
   ])('"%s" → %s', (text, cmd) => {
     expect(parseCommand(text)).toBe(cmd)
   })

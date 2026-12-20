@@ -180,7 +180,7 @@ export function useDictation(lang: string) {
   return { supported: !!Ctor, status, interim, finalText, error, start, stop, reset: () => { setFinalText(''); setStatus('idle'); setError(null) } }
 }
 
-export type Command = 'next' | 'back' | 'repeat' | 'check' | 'why' | 'howmuch' | 'play' | 'pause' | 'resume' | 'stop'
+export type Command = 'next' | 'back' | 'repeat' | 'check' | 'why' | 'howmuch' | 'play' | 'pause' | 'resume' | 'stop' | 'timer' | 'stoptimer'
 
 /** Whole phrases only (after dropping fillers). "Don't go next" never matches "next". */
 const PHRASES: Record<Command, string[]> = {
@@ -194,6 +194,8 @@ const PHRASES: Record<Command, string[]> = {
   pause: ['pause', 'wait a moment', 'hold on', 'aagu', 'ruko'],
   resume: ['resume', 'carry on', 'start again'],
   stop: ['stop', 'quiet', 'be quiet'],
+  timer: ['timer', 'start timer', 'start the timer', 'set timer', 'set a timer', 'set the timer', 'timer pettu', 'timer lagao'],
+  stoptimer: ['stop timer', 'stop the timer', 'cancel timer', 'cancel the timer', 'timer off'],
 }
 const FILLERS = /\b(ok|okay|please|amma|dadi|hey|so|um|uh|now)\b/g
 

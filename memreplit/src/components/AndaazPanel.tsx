@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import type { Card } from '../lib/api/types'
+import { SenseCues } from './SenseCues'
 
 /** Andaaz: how she knows it is enough. A sign, where a cookbook would have a measurement. */
 export function AndaazPanel({ card, action, large }: { card: Card; action?: ReactNode; large?: boolean }) {
@@ -18,6 +19,7 @@ export function AndaazPanel({ card, action, large }: { card: Card; action?: Reac
           {a.wordsMeaning && !a.cue.includes(a.wordsMeaning) && <span className="block">“{a.wordsMeaning}”</span>}
         </p>
       )}
+      <SenseCues card={card} large={large} className="mt-3" />
       {action}
     </section>
   )

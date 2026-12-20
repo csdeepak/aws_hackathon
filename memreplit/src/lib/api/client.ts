@@ -14,6 +14,8 @@ import {
   type RecipeSummary,
   type Reply,
   type UploadInput,
+  type YoutubeInput,
+  type YoutubePreview,
 } from './types'
 
 export interface UploadProgress {
@@ -53,6 +55,10 @@ export interface ApiClient {
   health(signal?: AbortSignal): Promise<Health>
   /** Send the recording (and its live markers) and start processing. */
   uploadRecording(input: UploadInput, onProgress?: (p: UploadProgress) => void, signal?: AbortSignal): Promise<{ jobId: string; recipeId: string }>
+  /** Look up a YouTube link (title, channel, length) without importing it. */
+  previewYoutube(url: string, signal?: AbortSignal): Promise<YoutubePreview>
+  /** Import a YouTube video into the same pipeline as an upload. */
+  importYoutube(input: YoutubeInput, signal?: AbortSignal): Promise<{ jobId: string; recipeId: string }>
   getJob(jobId: string, signal?: AbortSignal): Promise<Job>
   listRecipes(signal?: AbortSignal): Promise<RecipeSummary[]>
   getRecipe(id: string, signal?: AbortSignal): Promise<Recipe>
@@ -190,28 +196,38 @@ export class ServerApiClient implements ApiClient {
         }
         const recipeId = body.id ?? body.recipe?.id
         if (!recipeId) return reject(new ApiError('The server accepted the video but returned no recipe id.', xhr.status, 'bad_response'))
-        try {
-          // F2: start Amazon Transcribe straight away.
-          const started = (await this.json(`/api/recipes/${encodeURIComponent(recipeId)}/process`, { method: 'POST', body: '{}', signal })) as { jobName?: string }
-          if (!started?.jobName) throw new ApiError('Processing did not start (no job name).', 200, 'bad_response')
-          const jobId = `${recipeId}|${started.jobName}`
-          const jobs = loadJobs()
-          jobs[jobId] = {
-            recipeId,
-            jobName: started.jobName,
-            title: input.title,
-            filename: input.filename,
-            uploadedAt: new Date().toISOString(),
-            transcribe: { startedAt: new Date().toISOString(), status: 'running' },
-          }
-          saveJobs(jobs)
-          resolve({ jobId, recipeId })
-        } catch (e) {
-          reject(e)
-        }
+        this.startJob(recipeId, input.title, input.filename, signal).then(resolve, reject)
       }
       xhr.send(form)
     })
+  }
+
+  /** F2: start Amazon Transcribe straight away, and remember the job in this browser. */
+  private async startJob(recipeId: string, title: string, filename: string, signal?: AbortSignal) {
+    const started = (await this.json(`/api/recipes/${encodeURIComponent(recipeId)}/process`, { method: 'POST', body: '{}', signal })) as { jobName?: string }
+    if (!started?.jobName) throw new ApiError('Processing did not start (no job name).', 200, 'bad_response')
+    const jobId = `${recipeId}|${started.jobName}`
+    const jobs = loadJobs()
+    jobs[jobId] = {
+      recipeId,
+      jobName: started.jobName,
+      title,
+      filename,
+      uploadedAt: new Date().toISOString(),
+      transcribe: { startedAt: new Date().toISOString(), status: 'running' },
+    }
+    saveJobs(jobs)
+    return { jobId, recipeId }
+  }
+
+  async previewYoutube(url: string, signal?: AbortSignal): Promise<YoutubePreview> {
+    return (await this.json('/api/youtube/preview', { method: 'POST', body: JSON.stringify({ url }), signal })) as YoutubePreview
+  }
+
+  async importYoutube(input: YoutubeInput, signal?: AbortSignal) {
+    const body = (await this.json('/api/recipes/from-youtube', { method: 'POST', body: JSON.stringify(input), signal })) as { id?: string; title?: string; fileName?: string }
+    if (!body?.id) throw new ApiError('The server imported the video but returned no recipe id.', 201, 'bad_response')
+    return this.startJob(body.id, body.title ?? input.title ?? 'YouTube recipe', body.fileName ?? 'youtube.mp4', signal)
   }
 
   /** Start → poll → build, driven from the page, as ARCHITECTURE.md describes. Survives a reload. */
