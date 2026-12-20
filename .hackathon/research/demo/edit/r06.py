@@ -24,7 +24,7 @@ INK = (38, 44, 66)
 TIP = (0.547, 0.51)            # pen tip in the approved R06, measured on the still
 
 
-def hand_layer(size):
+def hand_layer(size, secret=True):
     """Transparent layer with the handwriting, drawn at the still's size."""
     w, h = size
     lay = Image.new("RGBA", size, (0, 0, 0, 0))
@@ -56,6 +56,8 @@ def hand_layer(size):
     write("g", gap1 + 0.006, ty - 0.066, px, angle=-1.0)
     # "Aavapindi?" above
     write("Aavapindi?", 0.515, ty - 0.19, 0.052, angle=-2.5)
+    if not secret:
+        return lay.filter(ImageFilter.GaussianBlur(0.6))
     # the secret line: right of the pen, below the tight crop (y > 0.65),
     # small arrow toward the brown edge
     sp = 0.032
@@ -106,17 +108,32 @@ def main(src, out_dir):
     page = page.convert("RGB")
     page.save(out_dir / "r06-composite.png")
 
-    tight0 = (0.27, 0.05, 0.87, 0.65)
-    cx, cy = (0.57, 0.36)
-    s = 0.90
-    tight1 = (cx - 0.30 * s, cy - 0.30 * s, cx + 0.30 * s, cy + 0.30 * s)
-    full = (0.0, 0.0, 1.0, 1.0)
-    full_in = (0.01, 0.01, 0.99, 0.99)
+    # Codex round 3: the still's sparkle (bottom right, ~0.905, 0.84) must stay
+    # in frame. Every rect is anchored to the bottom-right corner. The first
+    # phase hides the secret line and the jaggery instead of cropping them:
+    # no secret line drawn, jaggery covered with wood from the left edge.
+    early = base.copy()
+    iw, ih = early.size
+    jx0, jy0, jy1 = int(0.878 * iw), int(0.48 * ih), int(0.815 * ih)
+    jx0 -= int(0.02 * iw)
+    hh = jy1 - jy0
+    wood = early.crop((jx0, jy0 - hh, iw, jy0)).transpose(Image.FLIP_TOP_BOTTOM)  # same light, just above
+    m = Image.new("L", wood.size, 0)
+    f = int(0.03 * iw)
+    ImageDraw.Draw(m).rectangle((f, f // 2, wood.size[0] + f, wood.size[1] - f // 2), fill=255)
+    early.paste(wood, (jx0, jy0), m.filter(ImageFilter.GaussianBlur(f / 2)))
+    early.alpha_composite(hand_layer(base.size, secret=False))
+    early = early.convert("RGB")
+    early.save(out_dir / "r06-early.png")
 
-    tight = [rect_lerp(tight0, tight1, ease(i / 119)) for i in range(120)] + [tight1] * 72
-    wide = [rect_lerp(tight1, full, ease(i / 119)) for i in range(120)] + \
+    full = (0.0, 0.0, 1.0, 1.0)
+    near = (0.16, 0.16, 1.0, 1.0)          # 1.19x push, bottom-right anchored
+    full_in = (0.01, 0.01, 1.0, 1.0)
+
+    tight = [rect_lerp(full, near, ease(i / 119)) for i in range(120)] + [near] * 72
+    wide = [rect_lerp(near, full, ease(i / 119)) for i in range(120)] + \
            [rect_lerp(full, full_in, i / 71) for i in range(72)]
-    render(page, tight, out_dir / "r06-tight.mp4")
+    render(early, tight, out_dir / "r06-tight.mp4")
     render(page, wide, out_dir / "r06-wide.mp4")
 
 

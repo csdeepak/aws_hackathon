@@ -57,7 +57,7 @@ LINES = [
     ("n05", "ANDREV", 3414, 3522, "This A W S job transcribed the video we uploaded.", "This AWS job transcribed|the video we uploaded."),
     ("n06", "ANDREV", 3528, 3624, "Here's when Dadi said to use less chilli.", "Here’s when Dadi said|to use less chilli."),
     ("n07", "ANDREV", 3696, 3804, "That's the moment her granddaughter played back in Mumbai.", "That’s the moment her granddaughter|played back in Mumbai."),
-    ("n08", "ANDREV", 3840, 3936, "Andaaz Say. Generations apart. One taste of home.", "Andaaz Se. Generations apart.|One taste of home."),
+    ("n08", "ANDREV", 3840, 3936, "Un-daahz Say. Generations apart. One taste of home.", "Andaaz Se. Generations apart.|One taste of home."),
 ]
 
 

@@ -37,8 +37,8 @@ INPUT_PICTURE = [
     ("I01-r1-t1.mp4", 12, 108),   # 0.0-4.0
     ("I02-r1-t1.mp4", 12, 84),    # 4.0-7.0
     ("I03-r3b.mp4", 0, 192),  # round 3: loaded spoon leaves by ~48, no fingers    # 7.0-15.0
-    ("I45a.mp4", 12, 180),  # round 2 interim: separate pours  # 15.0-22.0: [C-48,C) + [Fs,Fs+120), C = Fs = 60 (streams overlap ~3 frames)
-    ("I06-r1-t2.mp4", 48, 120),   # 22.0-25.0: [T-24,T+48), T = 72 target
+    ("I45-r3a-c.mp4", 2, 170),  # Codex round 3: r3 take a, crop 1088x612 at (192,108)  # 15.0-22.0: [C-48,C) + [Fs,Fs+120), C = Fs = 60 (streams overlap ~3 frames)
+    ("I06-r1-t2.mp4", 60, 132),   # 22.0-25.0: Codex round 3, spoon already moving down-left
 ]
 # voice id -> start second inside the input
 INPUT_VOICES = {"g08": 0.75, "d04": 4.25, "g09": 7.50, "d05": 10.00, "d06": 17.25, "d07": 22.25}
@@ -112,9 +112,9 @@ TIMELINE = [
     (2832, 2892, slate("APP", "Navigate to the chilli card · 2.5 s")),
     (2892, 3024, slate("APP", "Replay in the real player:\n“Okko kampenidi okkolaa untundi.\nGhaatu ekkuvaite takkuva veyyi.”")),
     (3024, 3072, clip("M02a.mp4", 85, 133)),          # Codex round 2: use     # S = 96 target
-    (3072, 3120, clip("M03-r2-t1.mp4", 18, 66)),      # F = 18 (first shavings enter)
-    (3120, 3144, clip("I06-r1-t2.mp4", 48, 72)),      # I06 match [T-24,T)
-    (3144, 3192, clip("M04-r2-t1.mp4", 72, 120)),     # M04 match [T',T'+48)
+    (3072, 3120, clip("M03-r3a.mp4", 16, 64)),        # Codex round 3: best fallback until the M03 retry
+    (3120, 3144, clip("I06-r1-t2.mp4", 60, 84)),      # Codex round 3 match: I06 [60,84)
+    (3144, 3192, clip("M04-r2-t1.mp4", 73, 121)),     # -> M04 [73,121), least reversal
     (3192, 3240, clip("M05-r1.mp4", 126, 174)),       # Codex: sealed lips, soft smile
     (3240, 3312, clip("M06-r1-t2.mp4", 12, 84)),
     (3312, 3408, slate("APP", "Actual saved title, steps\nand replay controls · 4 s")),
@@ -122,8 +122,8 @@ TIMELINE = [
     (3528, 3696, slate("AWS", "Same job’s hotter-chilli passage\nand real word times · 7 s, last 3 s quiet")),
     (3696, 3768, slate("AWS", "Verified link between the job\nand the saved clip · 3 s")),
     (3768, 3840, slate("APP", "Same chilli card and play control · 3 s")),
-    (3840, 3864, clip("I06-r1-t2.mp4", 48, 72)),
-    (3864, 3912, clip("M04-r2-t1.mp4", 72, 120)),
+    (3840, 3864, clip("I06-r1-t2.mp4", 60, 84)),
+    (3864, 3912, clip("M04-r2-t1.mp4", 73, 121)),
     (3912, 3960, ("endcard",)),
 ]
 
