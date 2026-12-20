@@ -52,7 +52,7 @@ function renderCard(card) {
       el('small', {}, `spoken: “${card.quantity.asSaid}”`)),
     card.said && el('div', { class: 'said', lang: 'te' }, card.said),
     card.meaning && el('div', { class: 'meaning' }, card.meaning),
-    card.condition && el('div', { class: 'condition' }, `If ${card.condition.if} → ${card.condition.then}`),
+    card.condition && el('div', { class: 'condition' }, `If ${card.condition.if.replace(/^if\s+/i, '')} → ${card.condition.then}`),
     card.terms?.length > 0 && el('div', { class: 'terms' }, card.terms.map((t) => el('div', {}, el('strong', {}, t.term), ` = ${t.meaning}`))),
     el('div', {}, el('button', { class: 'btn small', type: 'button', onclick: () => playClip(card), 'aria-label': `Play Dadi's clip for ${card.title}` },
       `▶ Play Dadi's clip`, el('span', { class: 'muted', style: 'color:inherit;opacity:.8;font-weight:500' }, ` ${secs(card.clip.end - card.clip.start)}`))));

@@ -22,6 +22,17 @@ Rules:
 5. "said": the cited words exactly as transcribed. "meaning": a short plain-English meaning (translate Telugu).
 6. "title": short English; you may add the native name in brackets.
 7. Keep the order in which things happen in the video. Do not repeat the same content in two cards.
+8. Advice that runs over several segments is ONE card. A condition card cites ALL of the cook's answer
+   (for example a general remark and then the if/then), never only its last sentence, and never the question.
+   Write condition.if without a leading "If".
+9. What a "hotter"/ghaatu remark is about comes from the cook's words and from the ingredient handled at
+   that moment, not from the previous card.
+
+Telugu kitchen words (use these meanings):
+కారం (kaaram) = red chilli powder. ఘాటు (ghaatu) = heat or pungency, as of chilli. ఆవపిండి (aavapindi) = mustard powder.
+తాటి బెల్లం (taati bellam) = palm jaggery. బెల్లం (bellam) = jaggery. తురిమి (turimi) = grated.
+వేసిన వెంటనే (vesina ventane) = right after adding. ఏలకులు (elakulu) = cardamom. ఉప్పు (uppu) = salt. నూనె (noone) = oil.
+ముక్క (mukka) = piece. పట్టాలి (pattaali) = should be coated / should stick.
 
 Reply by calling the tool. If you cannot, reply with JSON only, no other text:
 {"cards":[{"type":"ingredient","title":"...","said":"...","meaning":"...","quantity":{"asSaid":"...","display":"..."},"terms":[{"term":"...","meaning":"..."}],"condition":{"if":"...","then":"..."},"segmentIds":["s1"]}]}
@@ -84,7 +95,7 @@ export function parseDraft(json) {
         ? c.terms.filter((t) => t && str(t.term)).map((t) => ({ term: str(t.term), meaning: str(t.meaning) }))
         : [],
       condition: c.condition && str(c.condition.if) && str(c.condition.then)
-        ? { if: str(c.condition.if), then: str(c.condition.then) }
+        ? { if: str(c.condition.if).replace(/^if\s+/i, ''), then: str(c.condition.then) }
         : null,
       segmentIds: Array.isArray(c.segmentIds) ? c.segmentIds.map(String) : [],
     }))
@@ -140,6 +151,35 @@ export function computeClip(card, segmentsById, durationSec) {
   };
 }
 
+const isQuestion = (seg) => seg.text.trim().endsWith('?');
+
+// A condition card must replay the cook's whole answer. If the model cited only part of it,
+// add the earlier segments of the same answer: everything back to the question it answers,
+// as long as the speech is continuous (gaps under 1.5 s). Without a question before it, nothing is added.
+export function withWholeAnswer(segmentIds, segments) {
+  const index = new Map(segments.map((seg, i) => [seg.id, i]));
+  const cited = segmentIds.filter((id) => index.has(id) && !isQuestion(segments[index.get(id)]));
+  if (cited.length === 0) return segmentIds;
+  const first = Math.min(...cited.map((id) => index.get(id)));
+  const added = [];
+  for (let i = first - 1; i >= 0; i--) {
+    const seg = segments[i];
+    if (isQuestion(seg)) break;
+    if (segments[i + 1].start - seg.end > 1.5) return segmentIds;
+    added.unshift(seg.id);
+    if (i === 0) return segmentIds;
+  }
+  return [...new Set([...segmentIds, ...added])].sort((a, b) => index.get(a) - index.get(b));
+}
+
+// What a card shows as said is the transcript itself, not the model's copy of it.
+// The question a condition card answers is left out (it is G's line, not the advice).
+function saidFrom(card, byId) {
+  const segs = card.segmentIds.map((id) => byId.get(id)).sort((a, b) => a.start - b.start);
+  const answer = segs.filter((seg) => !isQuestion(seg));
+  return (answer.length ? answer : segs).map((seg) => seg.text).join(' ');
+}
+
 // Draft cards -> final ordered cards + gaps.
 export function assembleCards(draftCards, segments, durationSec) {
   const byId = new Map(segments.map((s) => [s.id, s]));
@@ -149,6 +189,10 @@ export function assembleCards(draftCards, segments, durationSec) {
     const { card, problems } = checkCard(draft, byId);
     for (const p of problems) gaps.push({ card: draft.title, ...p });
     if (card) kept.push(card);
+  }
+  for (const c of kept) {
+    if (c.type === 'condition') c.segmentIds = withWholeAnswer(c.segmentIds, segments);
+    c.said = saidFrom(c, byId);
   }
   const firstStart = (c) => Math.min(...c.segmentIds.map((id) => byId.get(id).start));
   kept.sort((a, b) => firstStart(a) - firstStart(b));

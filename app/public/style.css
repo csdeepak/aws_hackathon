@@ -73,7 +73,7 @@ video { width: 100%; border-radius: 12px; background: #000; aspect-ratio: 16 / 9
 .qty { font-size: 26px; font-weight: 800; color: var(--green); }
 .qty small { font-size: 14px; font-weight: 600; color: var(--muted); margin-left: 6px; }
 .said { font-size: 19px; }
-.said::before { content: "Dadi: "; font-weight: 700; color: var(--muted); }
+.said::before { content: "Heard: "; font-weight: 700; color: var(--muted); }
 .meaning { color: var(--muted); font-style: italic; }
 .condition { background: #fff4ec; border-left: 5px solid var(--accent); padding: 8px 12px; border-radius: 8px; font-weight: 600; }
 .terms { font-size: 17px; }
