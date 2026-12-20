@@ -228,21 +228,23 @@ def title_png(path):
 
 
 def endcard_png(path):
-    """Typeset Andaaz Se wordmark on warm dark ground, matching the title."""
+    """End card: the app's name, MemReplit, under the film's line Andaaz Se."""
     im = Image.new("RGB", (W, H), (26, 20, 16))
     dr = ImageDraw.Draw(im)
     gold, soft = (232, 192, 120), (176, 150, 118)
-    f1, f2 = font(FONT_TITLE, 150), font(FONT_TITLE, 46)
-    word = "Andaaz Se"
-    w = dr.textlength(word, font=f1)
-    dr.text(((W - w) / 2, 395), word, font=f1, fill=gold)
+    f1, f1i, f2 = font(FONT_TITLE, 140), font("C:/Windows/Fonts/georgiai.ttf", 140), font(FONT_TITLE, 46)
+    a, b = "Mem", "Replit"
+    wa, wb = dr.textlength(a, font=f1), dr.textlength(b, font=f1i)
+    x = (W - wa - wb) / 2
+    dr.text((x, 395), a, font=f1, fill=(240, 228, 210))
+    dr.text((x + wa, 395), b, font=f1i, fill=(205, 92, 70))
     y = 590
     dr.line([(W / 2 - 170, y), (W / 2 - 22, y)], fill=soft, width=2)
     dr.line([(W / 2 + 22, y), (W / 2 + 170, y)], fill=soft, width=2)
     dr.ellipse([W / 2 - 7, y - 7, W / 2 + 7, y + 7], fill=(173, 52, 34))
-    tag = "by feel"
+    tag = "Andaaz Se · by feel"
     w = dr.textlength(tag, font=f2)
-    dr.text(((W - w) / 2, 620), tag, font=f2, fill=soft)
+    dr.text(((W - w) / 2, 620), tag, font=f2, fill=gold)
     im.save(path)
 
 
