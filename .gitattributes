@@ -10,3 +10,7 @@
 *.ico binary
 *.pdf binary
 *.zip binary
+*.mp4 binary
+*.mov binary
+*.wav binary
+*.mp3 binary
