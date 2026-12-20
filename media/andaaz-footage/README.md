@@ -17,3 +17,22 @@ Media for the demo film (2:45, 24 fps). Rebuild everything with the scripts in
 | `screens/` | Drop the app and AWS screen recordings here |
 
 All footage and voices are AI-generated and labelled in the film. The Flow watermark is kept.
+
+## Regeneration rounds (20 Dec)
+
+Codex validated the footage (`.hackathon/research/demo/edit/VALIDATION-footage.md`, `VALIDATION-round2.md`). Flagged shots were regenerated in Google Flow (Veo 3.1 Lite, Frames, x2):
+
+- `regen/r2-*.mp4`: round 2, prompts in `REGEN-PROMPTS.md`.
+- `regen/r3/*.mp4`: round 3, Codex's sharper prompts from `VALIDATION-round2.md`.
+
+Now in the cut:
+
+| Shot | File | Note |
+|---|---|---|
+| S02 | `S02n.mp4` | Slow push-in on one closed-smile frame (`regen/S02-f48-still.png`); Veo kept showing teeth. Anchored bottom-right, so the Veo mark stays. |
+| S03 | `S03c.mp4` | Round-3 take a reframed: top-left cropped so G's chin never enters; her own hand eats. Bottom-right anchored. |
+| S04 | `S04n.mp4` | Round-2 take a frames 88–192 (no shoulder, no hand), last frame held 40 frames. |
+| I03 | `I03-r3b.mp4` | Round-3 take b, untouched. |
+| M01 | `M01b.mp4` | Round-2 take b, Codex pick. |
+| M02 | `M02a.mp4` | Round-2 take a, Codex pick. |
+| I04-05 | `I45a.mp4` | Round-2 take a, interim until Codex's round-3 pick. |

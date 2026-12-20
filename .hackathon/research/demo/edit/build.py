@@ -36,8 +36,8 @@ def ff(*args):
 INPUT_PICTURE = [
     ("I01-r1-t1.mp4", 12, 108),   # 0.0-4.0
     ("I02-r1-t1.mp4", 12, 84),    # 4.0-7.0
-    ("I03-r2-t1.mp4", 0, 192),    # 7.0-15.0
-    ("I04-05-r2-t2.mp4", 12, 180),  # 15.0-22.0: [C-48,C) + [Fs,Fs+120), C = Fs = 60 (streams overlap ~3 frames)
+    ("I03-r3b.mp4", 0, 192),  # round 3: loaded spoon leaves by ~48, no fingers    # 7.0-15.0
+    ("I45a.mp4", 12, 180),  # round 2 interim: separate pours  # 15.0-22.0: [C-48,C) + [Fs,Fs+120), C = Fs = 60 (streams overlap ~3 frames)
     ("I06-r1-t2.mp4", 48, 120),   # 22.0-25.0: [T-24,T+48), T = 72 target
 ]
 # voice id -> start second inside the input
@@ -87,9 +87,9 @@ def slate(kind, text):
 # (film in, film out, segment)
 TIMELINE = [
     (0, 96, clip("S01-r1.mp4", 0, 96)),           # Codex: lowered gaze first
-    (96, 168, clip("S02-r2-t1.mp4", 12, 84)),
-    (168, 288, clip("S03-r1-t2.mp4", 12, 132)),
-    (288, 432, clip("S04-r1-t2.mp4", 0, 144)),       # A = 132 (focus lands on the notebook)
+    (96, 168, clip("S02n.mp4", 0, 72)),            # round 2: closed-smile still push (both regens showed teeth)
+    (168, 288, clip("S03c.mp4", 12, 132)),          # round 3: S03a reframed (bottom-right anchored) so her chin never enters
+    (288, 432, clip("S04n.mp4", 0, 144)),       # A = 132 (focus lands on the notebook)
     (432, 504, clip("S05-r1-t1.mp4", 12, 84)),
     (504, 696, clip("r06/r06-tight.mp4", 0, 192)),      # R06 push 120 + freeze on 623 for 72 (r06.py)
     (696, 744, clip("S07-r1.mp4", 12, 60)),
@@ -105,13 +105,13 @@ TIMELINE = [
     (2064, 2136, slate("APP", "Replay in the real player:\nI02 · “Idi aavapindi. Mustard powder.”")),
     (2136, 2184, slate("APP", "Real secret card,\nright after chilli · 2 s")),
     (2184, 2328, slate("APP", "Replay in the real player:\nlast second of red, then all the gratings\n“Ippudu taati bellam…”")),
-    (2328, 2400, clip("M01-r1-t1.mp4", 12, 84)),
+    (2328, 2400, clip("M01b.mp4", 40, 112)),          # Codex round 2: use
     (2400, 2472, slate("APP", "Reopen the same saved recipe · 3 s")),
     (2472, 2616, slate("APP", "Real voice control and\nG’s stronger-chilli question · 6 s")),
     (2616, 2832, slate("APP", "Genuine wait and complete assistant reply\n9 s allowance, measure before lock")),
     (2832, 2892, slate("APP", "Navigate to the chilli card · 2.5 s")),
     (2892, 3024, slate("APP", "Replay in the real player:\n“Okko kampenidi okkolaa untundi.\nGhaatu ekkuvaite takkuva veyyi.”")),
-    (3024, 3072, clip("M02-r1-t2.mp4", 84, 132)),     # S = 96 target
+    (3024, 3072, clip("M02a.mp4", 85, 133)),          # Codex round 2: use     # S = 96 target
     (3072, 3120, clip("M03-r2-t1.mp4", 18, 66)),      # F = 18 (first shavings enter)
     (3120, 3144, clip("I06-r1-t2.mp4", 48, 72)),      # I06 match [T-24,T)
     (3144, 3192, clip("M04-r2-t1.mp4", 72, 120)),     # M04 match [T',T'+48)

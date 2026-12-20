@@ -66,9 +66,9 @@ Locked shot from behind the visitor at the left. The older woman in the doorway 
 ```
 
 ### 9 · S03 · tile "Shoulder leaning near ceramic jar"
-Problem: the diner turns into a short-haired man in profile.
+Problem: the diner turns into a short-haired man in profile, and leans over the plate with no hands, so the eating looks impossible. (Hand now allowed here, per the user.)
 ```
-Locked view of a steel plate of rice and pickle beside a cloth-tied ceramic jar on a teak table. At the left edge only a sliver of a young woman's indigo kurta shoulder is visible; her head, hair and hands never enter the frame. Between 1 and 4 seconds that shoulder leans in slightly, then settles back to where it started. Plate and jar stay still and sharp, knot left, flap right. Silent, text-free. No faces, heads or hands.
+Locked view of a steel plate of white rice and red mango pickle beside a cloth-tied ceramic jar on a teak table. At the left edge, a young woman seen only as a sliver of her indigo kurta shoulder and her right forearm; her head and face never enter the frame. Between 1 and 5 seconds her right hand, in the same indigo sleeve and connected to that shoulder, mixes a little rice with the red pickle using her fingertips, Andhra style, and lifts a small bite up and out of the top-left edge toward her unseen mouth. Then her hand returns to rest beside the plate. One person only. Plate and jar stay sharp, knot left, flap right. Silent, text-free. No faces.
 ```
 
 ### 10 · S04 · tile "Camera focusing on open notebook"
