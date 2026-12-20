@@ -36,3 +36,4 @@ Now in the cut:
 | M01 | `M01b.mp4` | Round-2 take b, Codex pick. |
 | M02 | `M02a.mp4` | Round-2 take a, Codex pick. |
 | I04-05 | `I45a.mp4` | Round-2 take a, interim until Codex's round-3 pick. |
+| M03 | `M03-r4b.mp4` | Round-4 retry, take b, frames 24–72 in the 2:45 film. Finer grated stream that lands on visible chilli; a few translucent cubes remain. Take a was rejected: its shavings coil into spirals that read as pasta. Replaces `M03-r3a` (amber cubes). demo-v2 (2:25) doesn't use M03. |

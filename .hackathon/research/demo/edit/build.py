@@ -112,7 +112,7 @@ TIMELINE = [
     (2832, 2892, slate("APP", "Navigate to the chilli card · 2.5 s")),
     (2892, 3024, slate("APP", "Replay in the real player:\n“Okko kampenidi okkolaa untundi.\nGhaatu ekkuvaite takkuva veyyi.”")),
     (3024, 3072, clip("M02a.mp4", 85, 133)),          # Codex round 2: use     # S = 96 target
-    (3072, 3120, clip("M03-r3a.mp4", 16, 64)),        # Codex round 3: best fallback until the M03 retry
+    (3072, 3120, clip("M03-r4b.mp4", 24, 72)),        # round 4 retry take b: finer grated stream, chilli stays visible; take a rejected (shavings read as pasta)
     (3120, 3144, clip("I06-r1-t2.mp4", 60, 84)),      # Codex round 3 match: I06 [60,84)
     (3144, 3192, clip("M04-r2-t1.mp4", 73, 121)),     # -> M04 [73,121), least reversal
     (3192, 3240, clip("M05-r1.mp4", 126, 174)),       # Codex: sealed lips, soft smile
