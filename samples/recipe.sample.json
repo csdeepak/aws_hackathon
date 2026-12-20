@@ -1,0 +1,62 @@
+{
+  "_note": "Hand-written sample for building screens before AWS is ready. Shape matches docs/ARCHITECTURE.md. Clip times = cited segments padded by 0.5 s.",
+  "id": "dadis-avakaya",
+  "title": "Dadi's Avakaya",
+  "status": "ready",
+  "revision": 1,
+  "createdAt": "2026-12-19T18:30:00Z",
+  "source": {
+    "videoKey": "recipes/dadis-avakaya/source.mp4",
+    "fileName": "andaaz-input-v1.mp4",
+    "durationSec": 25.0,
+    "transcribeJob": "andaaz-dadis-avakaya-1734612345",
+    "languagesDetected": ["en-IN", "te-IN"]
+  },
+  "cards": [
+    {
+      "id": "c1", "order": 1, "type": "ingredient",
+      "title": "Raw mango",
+      "said": "That's one kilo of mango.",
+      "meaning": "One kilo of mango.",
+      "quantity": { "asSaid": "one kilo", "display": "1 kg", "source": "spoken", "confirmed": false },
+      "segmentIds": ["s1"],
+      "clip": { "start": 0.1, "end": 3.6 }
+    },
+    {
+      "id": "c2", "order": 2, "type": "term",
+      "title": "Aavapindi = mustard powder",
+      "said": "Idi aavapindi. Mustard powder.",
+      "meaning": "This is aavapindi. Mustard powder.",
+      "terms": [{ "term": "aavapindi", "meaning": "mustard powder", "source": "spoken" }],
+      "segmentIds": ["s2"],
+      "clip": { "start": 3.7, "end": 7.2 }
+    },
+    {
+      "id": "c3", "order": 3, "type": "condition",
+      "title": "Chilli powder: adjust to its heat",
+      "said": "Okko kampenidi okkolaa untundi. Ghaatu ekkuvaite takkuva veyyi.",
+      "meaning": "Every brand is different. If yours is hotter, use less.",
+      "condition": { "if": "your chilli powder is hotter", "then": "use less" },
+      "segmentIds": ["s3", "s4"],
+      "clip": { "start": 7.0, "end": 15.0 }
+    },
+    {
+      "id": "c4", "order": 4, "type": "secret",
+      "title": "Grated taati bellam, right after the chilli",
+      "said": "Ippudu taati bellam. Kaaram vesina ventane, turimi veyyaali.",
+      "meaning": "Now, taati bellam: palm jaggery. Grated, right after the chilli.",
+      "terms": [{ "term": "taati bellam", "meaning": "palm jaggery", "source": "spoken" }],
+      "segmentIds": ["s5"],
+      "clip": { "start": 16.7, "end": 22.2 }
+    },
+    {
+      "id": "c5", "order": 5, "type": "step",
+      "title": "Mix until every piece is coated",
+      "said": "Mukka mukkakee baagaa pattaali.",
+      "meaning": "Every piece should be coated.",
+      "segmentIds": ["s6"],
+      "clip": { "start": 21.7, "end": 25.0 }
+    }
+  ],
+  "gaps": []
+}
