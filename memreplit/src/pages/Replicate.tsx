@@ -35,6 +35,9 @@ import { SenseCues } from '../components/SenseCues'
 import { AskDadiButton } from '../components/AskDadiButton'
 import { ACTION_LABEL, KitchenScene, actionFor } from '../components/KitchenScene'
 import { RecipeFlow } from '../components/RecipeFlow'
+import { HerTimer, TimerPill } from '../components/HerTimer'
+import { chime, suggestSec, useStepTimer } from '../lib/herTimer'
+import { senseCues, senseLine } from '../lib/senses'
 import { CAMERA_COPY, useCamera } from '../lib/camera'
 import { KIND_LABEL, fmtTime, quantityLabel, quantityText } from '../lib/format'
 import { haptic, useAsync, useWakeLock } from '../lib/hooks'
@@ -128,7 +131,7 @@ function Setup({ recipe, onStart }: { recipe: Recipe; onStart: (o: { camera: boo
           ))}
         </ol>
         <p className="mt-6 text-sm text-ink-muted">
-          {recipe.cards.length} steps{hasCheck ? ` · ${checkpoints} camera checkpoint${checkpoints === 1 ? '' : 's'}` : ''} · say “next”, “repeat”, {hasCheck ? '“check”, ' : ''}“why” or “how much”.
+          {recipe.cards.length} steps{hasCheck ? ` · ${checkpoints} camera checkpoint${checkpoints === 1 ? '' : 's'}` : ''} · say “next”, “repeat”, {hasCheck ? '“check”, ' : ''}“why”, “how much” or “timer”.
         </p>
       </div>
       <div className="card-surface space-y-3 rounded-[2rem] p-6">
@@ -250,6 +253,21 @@ function Kitchen({ recipe, initial }: { recipe: Recipe; initial: { camera: boole
     [readOn, speaker, armHold],
   )
 
+  /* Timer from her time: at the end, chime and point back to her sign. Never moves on by itself. */
+  const timerCtl = useStepTimer((t) => {
+    const c = cards.find((x) => x.id === t.cardId)
+    chime()
+    try {
+      navigator.vibrate?.([200, 100, 200])
+    } catch {
+      /* unsupported */
+    }
+    if (!c) return
+    flash(`Time for “${c.title}”. Check her sign.`)
+    const cues = senseLine(senseCues(c))
+    void say(`Time for ${c.title}. ${cues || (c.andaaz ? `Check her sign: ${c.andaaz.cue}` : 'Check the pan.')}`)
+  })
+
   const playClip = useCallback(
     (clip: { startSec: number; endSec: number } | undefined, tag: string) => {
       if (!clip || !recipe.video?.url) return
@@ -302,7 +320,7 @@ function Kitchen({ recipe, initial }: { recipe: Recipe; initial: { camera: boole
   /* One gentle nudge if you're well past her time (never a countdown, never automatic). */
   useEffect(() => {
     const d = card.herTime?.durationSec
-    if (!d || !herMinutes(card, recipe) || nudged.current.has(card.id) || resolved.current.has(card.id) || busy) return
+    if (!d || !herMinutes(card, recipe) || nudged.current.has(card.id) || resolved.current.has(card.id) || busy || timerCtl.timer?.cardId === card.id) return
     if (myMs / 1000 >= Math.max(d * 1.5, d + 60)) {
       nudged.current.add(card.id)
       void say(`${recipe.cookName ?? 'She'} usually finished around now.${hasCheck ? ' Shall we check the pan?' : ''}`)
@@ -460,6 +478,12 @@ function Kitchen({ recipe, initial }: { recipe: Recipe; initial: { camera: boole
   const onCommand = (c: Command, heard: string) => {
     haptic()
     flash(`Heard “${heard}”`)
+    if (c === 'stoptimer') return timerCtl.cancel()
+    if (c === 'timer') {
+      const sec = suggestSec(card)
+      if (sec == null) return flash('No time from her video for this step.')
+      return timerCtl.start(card.id, sec)
+    }
     if (c === 'pause') return (stopAll(), setPaused(true))
     if (c === 'resume') return setPaused(false)
     if (c === 'stop') return (gen.current++, cancelCheck(), stopAll())
@@ -577,6 +601,9 @@ function Kitchen({ recipe, initial }: { recipe: Recipe; initial: { camera: boole
       </header>
 
       <RecipeFlow cards={cards} index={i} onPick={(k) => (gen.current++, cancelCheck(), stopAll(), setDir(k > i ? 1 : -1), setI(k))} />
+      {timerCtl.timer && timerCtl.timer.cardId !== card.id && (
+        <TimerPill cards={cards} ctl={timerCtl} onJump={(k) => (gen.current++, cancelCheck(), stopAll(), setDir(k > i ? 1 : -1), setI(k))} />
+      )}
 
       {(cmd.error || (voiceOn && !cmd.supported)) && (
         <p role="alert" className="bg-warning/10 px-6 py-2 text-sm text-warning">
@@ -651,6 +678,7 @@ function Kitchen({ recipe, initial }: { recipe: Recipe; initial: { camera: boole
                 )}
                 <span>You: {fmtTime(myMs / 1000)} on this step</span>
               </div>
+              <HerTimer card={card} cook={recipe.cookName} ctl={timerCtl} />
             </motion.article>
           </AnimatePresence>
 
@@ -750,7 +778,7 @@ function Kitchen({ recipe, initial }: { recipe: Recipe; initial: { camera: boole
             <ArrowRight size={22} aria-hidden /> {i === cards.length - 1 ? 'Finish' : 'Next'}
           </button>
         </div>
-        <p className="mt-2 text-center text-xs text-ink-muted">Say “next”, “repeat”, {hasCheck ? '“check”, ' : ''}“why”, “how much”, “pause” · Keys: ← → R {hasCheck ? 'C ' : ''}W Space Esc</p>
+        <p className="mt-2 text-center text-xs text-ink-muted">Say “next”, “repeat”, {hasCheck ? '“check”, ' : ''}“why”, “how much”, “timer”, “pause” · Keys: ← → R {hasCheck ? 'C ' : ''}W Space Esc</p>
       </footer>
 
       <AnimatePresence>
