@@ -91,9 +91,9 @@ TIMELINE = [
     (168, 288, clip("S03-r1-t2.mp4", 12, 132)),
     (288, 432, clip("S04-r1-t2.mp4", 0, 144)),       # A = 132 (focus lands on the notebook)
     (432, 504, clip("S05-r1-t1.mp4", 12, 84)),
-    (504, 696, slate("STILL", "S06 · R06 notebook page\nTight push, then freeze on frame 623\n“Aavapindi?” above “Chilli ___ g”, composite in post")),
+    (504, 696, clip("r06/r06-tight.mp4", 0, 192)),      # R06 push 120 + freeze on 623 for 72 (r06.py)
     (696, 744, clip("S07-r1.mp4", 12, 60)),
-    (744, 936, slate("STILL", "S06 · R06 widens to reveal\n“Dadi’s secret — when?” and the brown edge,\nthen the page matches to the title")),
+    (744, 936, clip("r06/r06-wide.mp4", 0, 192)),       # R06 widens to reveal the secret line, then holds
     (936, 960, ("title",)),
     (960, 1056, clip("S08-r1-t2.mp4", 12, 108)),     # B = 96 target
     (1056, 1656, ("input",)),
@@ -202,9 +202,8 @@ $bmp.Save('{raw.as_posix()}', [System.Drawing.Imaging.ImageFormat]::Png)
 def slate_png(path, kind, text, fin, fout):
     im = Image.new("RGB", (W, H), (24, 26, 30))
     dr = ImageDraw.Draw(im)
-    tag = {"APP": "APP RECORDING · TO CAPTURE", "AWS": "AWS RECORDING · TO CAPTURE",
-           "STILL": "R06 STILL · TO COMPOSITE"}[kind]
-    col = {"APP": (90, 170, 255), "AWS": (255, 170, 60), "STILL": (160, 200, 120)}[kind]
+    tag = {"APP": "APP RECORDING · TO CAPTURE", "AWS": "AWS RECORDING · TO CAPTURE"}[kind]
+    col = {"APP": (90, 170, 255), "AWS": (255, 170, 60)}[kind]
     dr.rectangle([0, 0, W, 12], fill=col)
     f1, f2, f3 = font(FONT_B, 54), font(FONT, 46), font(FONT, 30)
     dr.text((140, 300), tag, font=f1, fill=col)
@@ -350,9 +349,27 @@ def build_rough(root: Path, input_file: Path) -> Path:
     return final
 
 
+# story-only cut: Dadi and G, no screen-recording slots
+STORY_CUT = [(0, 1656), (2328, 2400), (3024, 3312), (3840, 3960)]
+
+
+def build_story(rough: Path) -> Path:
+    out = rough.with_name("andaaz-story-v0.mp4")
+    fv, n = [], len(STORY_CUT)
+    for k, (a, b) in enumerate(STORY_CUT):
+        fv.append(f"[0:v]trim=start_frame={a}:end_frame={b},setpts=PTS-STARTPTS[v{k}]")
+        fv.append(f"[0:a]atrim={a / FPS}:{b / FPS},asetpts=PTS-STARTPTS[a{k}]")
+    fv.append("".join(f"[v{k}][a{k}]" for k in range(n)) + f"concat=n={n}:v=1:a=1[v][a]")
+    ff("-i", str(rough), "-filter_complex", ";".join(fv), "-map", "[v]", "-map", "[a]", "-c:v", "libx264",
+       "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", str(out))
+    return out
+
+
 if __name__ == "__main__":
     root = Path(sys.argv[1])
     existing = root / "input" / "andaaz-input-v1.mp4"
     inp = existing if "--rough-only" in sys.argv and existing.exists() else build_input(root)
     print("input:", inp)
-    print("rough:", build_rough(root, inp))
+    rough = build_rough(root, inp)
+    print("rough:", rough)
+    print("story:", build_story(rough))
