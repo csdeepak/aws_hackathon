@@ -86,7 +86,7 @@ def slate(kind, text):
 
 # (film in, film out, segment)
 TIMELINE = [
-    (0, 96, clip("S01-r1.mp4", 24, 120)),
+    (0, 96, clip("S01-r1.mp4", 0, 96)),           # Codex: lowered gaze first
     (96, 168, clip("S02-r2-t1.mp4", 12, 84)),
     (168, 288, clip("S03-r1-t2.mp4", 12, 132)),
     (288, 432, clip("S04-r1-t2.mp4", 0, 144)),       # A = 132 (focus lands on the notebook)
@@ -95,7 +95,7 @@ TIMELINE = [
     (696, 744, clip("S07-r1.mp4", 12, 60)),
     (744, 936, clip("r06/r06-wide.mp4", 0, 192)),       # R06 widens to reveal the secret line, then holds
     (936, 960, ("title",)),
-    (960, 1056, clip("S08-r1-t2.mp4", 12, 108)),     # B = 96 target
+    (960, 1056, clip("S08-r1-t2.mp4", 74, 170)),     # Codex: whole tripod foot, phone back only
     (1056, 1656, ("input",)),
     (1656, 1752, slate("APP", "Real file selection, submit\nand acknowledgement · 4 s")),
     (1752, 1824, slate("APP", "Actual saved title and open · 3 s\nMark “After processing”")),
@@ -115,7 +115,7 @@ TIMELINE = [
     (3072, 3120, clip("M03-r2-t1.mp4", 18, 66)),      # F = 18 (first shavings enter)
     (3120, 3144, clip("I06-r1-t2.mp4", 48, 72)),      # I06 match [T-24,T)
     (3144, 3192, clip("M04-r2-t1.mp4", 72, 120)),     # M04 match [T',T'+48)
-    (3192, 3240, clip("M05-r1.mp4", 12, 60)),         # E = 24 target
+    (3192, 3240, clip("M05-r1.mp4", 126, 174)),       # Codex: sealed lips, soft smile
     (3240, 3312, clip("M06-r1-t2.mp4", 12, 84)),
     (3312, 3408, slate("APP", "Actual saved title, steps\nand replay controls · 4 s")),
     (3408, 3528, slate("AWS", "Actual service, operation and input ID · 5 s")),
