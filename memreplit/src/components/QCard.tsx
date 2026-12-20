@@ -1,9 +1,10 @@
 import { motion, useReducedMotion } from 'motion/react'
-import { Eye, Hourglass, Pause, Play, Sparkles } from 'lucide-react'
+import { Eye, Hand, Hourglass, Pause, Play, Sparkles } from 'lucide-react'
 import { forwardRef } from 'react'
 import type { Card, Clip } from '../lib/api/types'
 import { KIND_LABEL, fmtClip, langName, quantityLabel, quantityText } from '../lib/format'
 import { EASE } from '../lib/motion'
+import { AndaazPanel } from './AndaazPanel'
 
 /** Decorative ribbon colour per kind. */
 const KIND_TONE: Record<Card['kind'], string> = {
@@ -57,6 +58,8 @@ export const QCard = forwardRef<HTMLElement, QCardProps>(function QCard({ card, 
   const qText = quantityText(card.quantity)
   const tone = KIND_TONE[card.kind]
   const isSecret = card.kind === 'secret'
+  // The ingredients card lists things; her long sentence about them would only repeat the list.
+  const isList = card.kind === 'ingredient' && (card.ingredients?.length ?? 0) > 1
   const dadiQuote = card.quotes?.find((x) => x.speaker === 'Dadi') ?? card.quotes?.[0]
   const otherQuotes = card.quotes?.filter((x) => x !== dadiQuote) ?? []
   // Credit a speaker only when the card has exactly one quote, so it's unambiguous who said the amount.
@@ -138,13 +141,36 @@ export const QCard = forwardRef<HTMLElement, QCardProps>(function QCard({ card, 
         card.body && <p className={`mt-3 leading-relaxed text-ink ${mini ? 'text-[0.98rem]' : 'text-[1.05rem]'}`}>{card.body}</p>
       )}
 
+      {!mini && card.ingredients && card.ingredients.length > 0 && (
+        <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Ingredients">
+          {card.ingredients.map((x) => (
+            <li key={x.name} className="chip !border-line-strong text-ink">
+              {x.name}
+              {x.native && (
+                <span lang="te" className="telugu ml-1 text-ink-muted">
+                  {x.native}
+                </span>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {!mini && card.andaaz && (
+        <AndaazPanel card={card} action={card.andaaz.clip && onPlay && (
+          <button className="btn btn-ghost mt-3" disabled={!canPlay} onClick={() => onPlay(card.andaaz!.clip!, card.id)} aria-label={`See the sign for ${card.title}, ${fmtClip(card.andaaz.clip)}`}>
+            <Hand size={16} aria-hidden /> See the sign <span className="text-xs opacity-70 tabular">{fmtClip(card.andaaz.clip)}</span>
+          </button>
+        )} />
+      )}
+
       {/* Her words */}
       {mini && dadiQuote && (
         <p className="quote mt-4 border-l-2 border-accent/50 pl-3 text-[1.1rem] leading-snug text-ink">
           “{dadiQuote.translation ?? dadiQuote.original}”<span className="not-italic text-sm text-ink-muted"> · {dadiQuote.speaker}</span>
         </p>
       )}
-      {!mini && dadiQuote && (
+      {!mini && !isList && dadiQuote && (
         <figure className="mt-5 rounded-2xl bg-surface-2/70 p-4">
           <blockquote>
             <p className="quote text-[1.15rem] leading-snug">
@@ -197,7 +223,7 @@ export const QCard = forwardRef<HTMLElement, QCardProps>(function QCard({ card, 
               aria-label={`${active && playing ? 'Pause' : 'Play'} ${card.quotes?.length ? 'her words' : 'the clip'} for ${card.title}, ${fmtClip(card.clip)}`}
             >
               {active && playing ? <ProgressRing value={progress} /> : <Play size={16} aria-hidden />}
-              {active && playing ? 'Playing' : card.quotes?.length ? `Hear ${dadiQuote?.speaker ?? 'her'}` : 'Watch'}
+              {active && playing ? 'Playing' : card.ingredients ? 'Watch this step' : card.quotes?.length ? `Hear ${dadiQuote?.speaker ?? 'her'}` : 'Watch'}
               {!(active && playing) && <span className="text-xs opacity-70 tabular">{fmtClip(card.clip)}</span>}
               {active && playing && <Pause size={14} aria-hidden className="opacity-70" />}
             </button>

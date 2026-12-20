@@ -30,6 +30,7 @@ import { LevelBars } from '../components/MicButton'
 import { ErrorState } from '../components/States'
 import { useApi } from '../lib/api'
 import type { Card, CheckResponse, Recipe, Reply } from '../lib/api/types'
+import { AndaazPanel } from '../components/AndaazPanel'
 import { CAMERA_COPY, useCamera } from '../lib/camera'
 import { KIND_LABEL, fmtTime, quantityLabel, quantityText } from '../lib/format'
 import { haptic, useAsync, useWakeLock } from '../lib/hooks'
@@ -37,6 +38,8 @@ import { EASE, SPRING } from '../lib/motion'
 import { SPEECH_LANGS, VOICE_ERROR_COPY, useCommandListener, useSpeaker, type Command } from '../lib/voice'
 
 type Verdict = CheckResponse['verdict']
+/** The camera check needs reviewed checkpoints. Without them every camera control stays hidden. */
+const canCheck = (r: Recipe) => r.cards.some((c) => c.checkpoint?.reviewed)
 type CheckState =
   | { status: 'idle' }
   | { status: 'capturing' | 'checking' }
@@ -97,7 +100,8 @@ function Toggle({ on, set, icon: Icon, label, hint }: { on: boolean; set: (v: bo
 }
 
 function Setup({ recipe, onStart }: { recipe: Recipe; onStart: (o: { camera: boolean; voice: boolean; read: boolean }) => void }) {
-  const [camera, setCamera] = useState(true)
+  const hasCheck = canCheck(recipe)
+  const [camera, setCamera] = useState(hasCheck)
   const [voice, setVoice] = useState(true)
   const [read, setRead] = useState(true)
   const checkpoints = recipe.cards.filter((c) => c.checkpoint?.reviewed).length
@@ -112,7 +116,7 @@ function Setup({ recipe, onStart }: { recipe: Recipe; onStart: (o: { camera: boo
           Set up like <em className="text-accent">{recipe.cookName ?? 'her'}</em>.
         </h1>
         <ol className="mt-6 space-y-3 text-[1.05rem]">
-          {['Put the phone on a tripod beside your stove, angled down at the pan, away from flame and steam.', 'Fit your pan inside the outline on screen.', 'Keep the volume up: her voice guides every step.'].map((t, i) => (
+          {[hasCheck ? 'Put the phone on a tripod beside your stove, angled down at the pan, away from flame and steam.' : 'Put this screen where you can see it, away from flame and steam.', hasCheck ? 'Fit your pan inside the outline on screen.' : 'Cook until you see her sign. She did not measure, so you don’t have to.', 'Keep the volume up: her voice guides every step.'].map((t, i) => (
             <li key={i} className="flex gap-3">
               <span className="grid size-7 shrink-0 place-items-center rounded-full bg-accent text-sm font-bold text-accent-ink">{i + 1}</span>
               <span className="text-ink-muted">{t}</span>
@@ -120,11 +124,11 @@ function Setup({ recipe, onStart }: { recipe: Recipe; onStart: (o: { camera: boo
           ))}
         </ol>
         <p className="mt-6 text-sm text-ink-muted">
-          {recipe.cards.length} steps · {checkpoints} camera checkpoint{checkpoints === 1 ? '' : 's'} · say “next”, “repeat”, “check”, “why” or “how much”.
+          {recipe.cards.length} steps{hasCheck ? ` · ${checkpoints} camera checkpoint${checkpoints === 1 ? '' : 's'}` : ''} · say “next”, “repeat”, {hasCheck ? '“check”, ' : ''}“why” or “how much”.
         </p>
       </div>
       <div className="card-surface space-y-3 rounded-[2rem] p-6">
-        <Toggle on={camera} set={setCamera} icon={Camera} label="Camera" hint="Watches your pan when you say “check”. A frame leaves the phone only then." />
+        {hasCheck && <Toggle on={camera} set={setCamera} icon={Camera} label="Camera" hint="Watches your pan when you say “check”. A frame leaves the phone only then." />}
         <Toggle on={voice} set={setVoice} icon={Mic} label="Voice assistant" hint="Hands-free: listens for your commands, pauses while it talks." />
         <Toggle on={read} set={setRead} icon={Volume2} label="Read each step aloud" hint="Then plays her own clip for that step." />
         <button className="btn btn-primary mt-3 !min-h-16 w-full text-lg" onClick={() => onStart({ camera, voice, read })}>
@@ -143,6 +147,7 @@ function Kitchen({ recipe, initial }: { recipe: Recipe; initial: { camera: boole
   const cards = useMemo(() => [...recipe.cards].sort((a, b) => a.order - b.order), [recipe.cards])
   const [i, setI] = useState(0)
   const [dir, setDir] = useState(1)
+  const hasCheck = canCheck(recipe)
   const [cameraOn, setCameraOn] = useState(initial.camera)
   const [voiceOn, setVoiceOn] = useState(initial.voice)
   const [readOn, setReadOn] = useState(initial.read)
@@ -275,7 +280,7 @@ function Kitchen({ recipe, initial }: { recipe: Recipe; initial: { camera: boole
       cancelCheck()
       const g = ++gen.current
       const q = quantityText(c.quantity)
-      await say(`Step ${idx + 1}. ${c.title}.${q ? ` ${q}.` : ''}`)
+      await say(`Step ${idx + 1}. ${c.title}.${q ? ` ${q}.` : ''}${c.andaaz?.from === 'said' ? ` ${c.andaaz.cue}` : ''}`)
       if (g !== gen.current) return
       playClip(c.clip, `${recipe.cookName ?? 'Her'} · original cook`)
     },
@@ -296,8 +301,8 @@ function Kitchen({ recipe, initial }: { recipe: Recipe; initial: { camera: boole
     if (!d || !herMinutes(card, recipe) || nudged.current.has(card.id) || resolved.current.has(card.id) || busy) return
     if (myMs / 1000 >= Math.max(d * 1.5, d + 60)) {
       nudged.current.add(card.id)
-      void say(`${recipe.cookName ?? 'She'} usually finished around now. Shall we check the pan?`)
-      flash('She usually finished around now. Check the pan?')
+      void say(`${recipe.cookName ?? 'She'} usually finished around now.${hasCheck ? ' Shall we check the pan?' : ''}`)
+      flash(`She usually finished around now.${hasCheck ? ' Check the pan?' : ''}`)
     }
   })
 
@@ -434,7 +439,11 @@ function Kitchen({ recipe, initial }: { recipe: Recipe; initial: { camera: boole
     const g = gen.current
     const q = card.quantity
     if (q?.value) await say(`${card.title}: ${quantityText(q)}, ${q.source === 'spoken' ? 'as she said' : q.status === 'confirmed' ? 'as the family confirmed' : 'a family estimate, not confirmed'}.`)
-    else if (card.kind === 'condition') await say(card.body)
+    else if (card.andaaz) {
+      await say(`Not measured. ${card.andaaz.from === 'said' ? card.andaaz.cue : `It should look like this: ${card.andaaz.cue}.`}`)
+      if (g === gen.current) playClip(card.andaaz.clip ?? card.clip, `${recipe.cookName ?? 'Her'} · the sign`)
+      return
+    } else if (card.kind === 'condition') await say(card.body)
     else await say(`${recipe.cookName ?? 'She'} didn’t say how much. Here’s what she said.`)
     if (g === gen.current) playClip(card.clip, `${recipe.cookName ?? 'Her'} · original cook`)
   }
@@ -454,7 +463,7 @@ function Kitchen({ recipe, initial }: { recipe: Recipe; initial: { camera: boole
     if (c === 'next') (i === cards.length - 1 ? finish() : go(1, confirmSkip))
     else if (c === 'back') go(-1)
     else if (c === 'repeat') void announce(i)
-    else if (c === 'check') void runCheck()
+    else if (c === 'check' && hasCheck) void runCheck()
     else if (c === 'why') void why()
     else if (c === 'howmuch') void howMuch()
     else if (c === 'play') playClip(card.clip, `${recipe.cookName ?? 'Her'} · original cook`)
@@ -470,7 +479,7 @@ function Kitchen({ recipe, initial }: { recipe: Recipe; initial: { camera: boole
       if (e.key === 'ArrowRight') (i === cards.length - 1 ? finish() : go(1, confirmSkip))
       else if (e.key === 'ArrowLeft') go(-1)
       else if (e.key.toLowerCase() === 'r') void announce(i)
-      else if (e.key.toLowerCase() === 'c') void runCheck()
+      else if (e.key.toLowerCase() === 'c' && hasCheck) void runCheck()
       else if (e.key.toLowerCase() === 'w') void why()
       else if (e.key === ' ') setPaused((p) => !p)
       else if (e.key === 'Escape') navigate(`/recipes/${recipe.id}`)
@@ -556,9 +565,11 @@ function Kitchen({ recipe, initial }: { recipe: Recipe; initial: { camera: boole
         <button className="grid size-11 place-items-center rounded-full hover:bg-surface-2" onClick={() => setReadOn((v) => !v)} aria-pressed={readOn} aria-label="Read steps aloud">
           {readOn ? <Volume2 size={19} /> : <VolumeX size={19} className="text-ink-muted" />}
         </button>
-        <button className="grid size-11 place-items-center rounded-full hover:bg-surface-2" onClick={() => setCameraOn((v) => !v)} aria-pressed={cameraOn} aria-label={cameraOn ? 'Stop camera' : 'Start camera'}>
-          {cameraOn ? <Camera size={19} /> : <CameraOff size={19} className="text-ink-muted" />}
-        </button>
+        {hasCheck && (
+          <button className="grid size-11 place-items-center rounded-full hover:bg-surface-2" onClick={() => setCameraOn((v) => !v)} aria-pressed={cameraOn} aria-label={cameraOn ? 'Stop camera' : 'Start camera'}>
+            {cameraOn ? <Camera size={19} /> : <CameraOff size={19} className="text-ink-muted" />}
+          </button>
+        )}
       </header>
 
       {(cmd.error || (voiceOn && !cmd.supported)) && (
@@ -608,7 +619,8 @@ function Kitchen({ recipe, initial }: { recipe: Recipe; initial: { camera: boole
                 </div>
               )}
               {card.body && <p className="mt-4 text-[1.3rem] leading-snug">{card.body}</p>}
-              {quote && (
+              <AndaazPanel card={card} large />
+              {quote && !(card.kind === 'ingredient' && card.ingredients) && (
                 <blockquote className="mt-4 rounded-2xl bg-surface-2/70 p-4">
                   <p className="quote text-[1.2rem] leading-snug">“{quote.original}”</p>
                   {quote.translation && <p className="mt-1 text-ink-muted">{quote.translation}</p>}
@@ -710,16 +722,16 @@ function Kitchen({ recipe, initial }: { recipe: Recipe; initial: { camera: boole
       )}
 
       <footer className="sticky bottom-0 z-30 border-t border-line bg-bg/90 px-4 py-4 backdrop-blur sm:px-6">
-        <div className="mx-auto grid max-w-4xl grid-cols-5 gap-2 sm:gap-3">
+        <div className={`mx-auto grid max-w-4xl ${hasCheck ? 'grid-cols-5' : 'grid-cols-4'} gap-2 sm:gap-3`}>
           <button className="btn btn-ghost !min-h-16 flex-col !gap-0.5 !rounded-2xl !px-2 text-sm" onClick={() => go(-1)} disabled={i === 0 || paused}>
             <ArrowLeft size={22} aria-hidden /> Back
           </button>
           <button className="btn btn-ghost !min-h-16 flex-col !gap-0.5 !rounded-2xl !px-2 text-sm" onClick={() => void announce(i)} disabled={paused}>
             <RotateCcw size={22} aria-hidden /> Repeat
           </button>
-          <button className="btn btn-primary !min-h-16 flex-col !gap-0.5 !rounded-2xl !px-2 text-sm" onClick={() => void runCheck()} disabled={paused || check.status === 'capturing' || check.status === 'checking'}>
+          {hasCheck && <button className="btn btn-primary !min-h-16 flex-col !gap-0.5 !rounded-2xl !px-2 text-sm" onClick={() => void runCheck()} disabled={paused || check.status === 'capturing' || check.status === 'checking'}>
             {check.status === 'capturing' || check.status === 'checking' ? <Loader2 size={22} className="animate-spin" aria-hidden /> : <ScanEye size={22} aria-hidden />} Check
-          </button>
+          </button>}
           <button className="btn btn-ghost !min-h-16 flex-col !gap-0.5 !rounded-2xl !px-2 text-sm" onClick={() => void why()} disabled={paused}>
             <CircleHelp size={22} aria-hidden /> Why
           </button>
@@ -727,7 +739,7 @@ function Kitchen({ recipe, initial }: { recipe: Recipe; initial: { camera: boole
             <ArrowRight size={22} aria-hidden /> {i === cards.length - 1 ? 'Finish' : 'Next'}
           </button>
         </div>
-        <p className="mt-2 text-center text-xs text-ink-muted">Say “next”, “repeat”, “check”, “why”, “how much”, “pause” · Keys: ← → R C W Space Esc</p>
+        <p className="mt-2 text-center text-xs text-ink-muted">Say “next”, “repeat”, {hasCheck ? '“check”, ' : ''}“why”, “how much”, “pause” · Keys: ← → R {hasCheck ? 'C ' : ''}W Space Esc</p>
       </footer>
 
       <AnimatePresence>

@@ -89,6 +89,8 @@ const GAP_TEXT = {
   unsupported_quantity: 'Amount left out: it was not said aloud in the recording',
   unknown_segment: 'Part of the draft did not match the recording and was dropped',
   no_valid_segments: 'A drafted card did not match the recording and was dropped',
+  step_not_described: 'A step was seen in the video but could not be described',
+  advice_not_said: 'Advice left out: it was not said aloud in the recording',
 };
 
 // Gaps as stored ({ card, code, detail }) -> plus a readable reason and the card's ID.

@@ -33,7 +33,9 @@ Rules:
    that moment, not from the previous card.
 
 Telugu kitchen words (use these meanings):
-కారం (kaaram) = red chilli powder. ఘాటు (ghaatu) = heat; in a pickle, "if it is hotter, use less" is about the red chilli powder (కారం).
+కారం (kaaram) = red chilli powder. ఘాటు (ghaatu) = heat or a sharp smell; in a pickle, "if it is hotter, use less" is about the red chilli powder (కారం).
+Write a condition card only when the cook really says an if/then or "use less / use more". A joke about a sharp smell (ఘాటు) is not advice.
+ధనియాలు = coriander seeds. శనిగ బేడలు = chana dal. ఉద్ది బేడలు = urad dal. మిరపకాయలు = dried red chillies. చెక్క = cinnamon. మొగ్గ = clove. రాతి పువ్వు = stone flower. కొబ్బరి = coconut.
 The transcriber may write English words in Telugu script: మస్టర్డ్ పౌడర్ = mustard powder, వన్ కిలో = one kilo, మ్యాంగో = mango, చిల్లీ = chilli. ఆవపిండి (aavapindi) = mustard powder.
 తాటి బెల్లం (taati bellam) = palm jaggery. బెల్లం (bellam) = jaggery. తురిమి (turimi) = grated.
 వేసిన వెంటనే (vesina ventane) = right after adding. ఏలకులు (elakulu) = cardamom. ఉప్పు (uppu) = salt. నూనె (noone) = oil.
@@ -143,10 +145,23 @@ export function checkCard(card, segmentsById) {
 // Clip times come from the segments' real timestamps, never from the model.
 // - A question asked before the answer is left out of the clip (the answer is what to replay).
 // - A secret card starts 1.5 s early so the moment just before it (the chilli stopping) is seen.
+// - If the model cites the same word said at two distant moments, the clip is one of them
+//   (the one with most cited speech, the first if equal), never the whole stretch between.
+export function oneMoment(segs, maxGap = 8) {
+  const groups = [];
+  for (const s of segs) {
+    const g = groups.at(-1);
+    if (g && s.start - g.at(-1).end <= maxGap) g.push(s);
+    else groups.push([s]);
+  }
+  return groups.reduce((best, g) => (g.length > best.length ? g : best));
+}
+
 export function computeClip(card, segmentsById, durationSec) {
   let segs = card.segmentIds.map((id) => segmentsById.get(id)).sort((a, b) => a.start - b.start);
   const answers = segs.filter((s) => !s.text.trim().endsWith('?'));
   if (answers.length) segs = answers;
+  segs = oneMoment(segs);
   const lead = card.type === 'secret' ? 1.5 : 0.5;
   const tail = 0.5;
   const max = Number.isFinite(durationSec) && durationSec > 0 ? durationSec : segs.at(-1).end + tail;
@@ -155,6 +170,9 @@ export function computeClip(card, segmentsById, durationSec) {
     end: round(Math.min(max, segs.at(-1).end + tail)),
   };
 }
+
+// Advice needs advice words in what was really said: an if, a more/less, or a "don't".
+const ADVICE = /తక్కువ|ఎక్కువ|ఉంటే|అయితే|లేకపో|కావాలంటే|వద్దు|\b(if|less|more|when|unless|otherwise|don't|adjust)\b/i;
 
 const isQuestion = (seg) => seg.text.trim().endsWith('?');
 
@@ -198,6 +216,10 @@ export function assembleCards(draftCards, segments, durationSec) {
   for (const c of kept) {
     if (c.type === 'condition') c.segmentIds = withWholeAnswer(c.segmentIds, segments);
     c.said = saidFrom(c, byId);
+  }
+  for (const c of kept.filter((x) => x.type === 'condition' && !ADVICE.test(x.said))) {
+    gaps.push({ card: c.title, code: 'advice_not_said', detail: c.said.slice(0, 120) });
+    kept.splice(kept.indexOf(c), 1);
   }
   const firstStart = (c) => Math.min(...c.segmentIds.map((id) => byId.get(id).start));
   kept.sort((a, b) => firstStart(a) - firstStart(b));

@@ -47,12 +47,16 @@ export function Timeline({ cards, activeId, onJump }: { cards: Card[]; activeId?
         })}
       </div>
       <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink-muted">
-        <span className="flex items-center gap-1.5">
-          <span className="size-2.5 rounded-sm bg-accent" /> Important step
-        </span>
-        <span className="flex items-center gap-1.5">
-          <span className="size-2.5 rounded-full bg-success" /> Camera checkpoint
-        </span>
+        {cards.some((c) => c.important) && (
+          <span className="flex items-center gap-1.5">
+            <span className="size-2.5 rounded-sm bg-accent" /> Important step
+          </span>
+        )}
+        {cards.some((c) => c.checkpoint) && (
+          <span className="flex items-center gap-1.5">
+            <span className="size-2.5 rounded-full bg-success" /> Camera checkpoint
+          </span>
+        )}
         <span>Lengths come from her recording (an edited video is shorter than real cooking); in your kitchen they’re only a guide.</span>
       </p>
     </section>
@@ -110,9 +114,12 @@ function Body({ recipe, reload, wiring }: { recipe: Recipe; reload: () => void; 
             <Link to={`/recipes/${recipe.id}/review`} className="btn btn-ghost">
               <PencilLine size={16} aria-hidden /> Review
             </Link>
-            <Link to={`/recipes/${recipe.id}/show-amma`} className="btn btn-ghost">
-              <MessageSquareHeart size={16} aria-hidden /> Show Amma
-            </Link>
+            {/* Attempts and replies are not built on the server yet, so only demo data shows this. */}
+            {api.mode === 'demo' && (
+              <Link to={`/recipes/${recipe.id}/show-amma`} className="btn btn-ghost">
+                <MessageSquareHeart size={16} aria-hidden /> Show Amma
+              </Link>
+            )}
             <button id="ask-open" className="btn btn-ghost" onClick={() => setAskOpen(true)}>
               <MessageCircleQuestion size={16} aria-hidden /> Ask
             </button>

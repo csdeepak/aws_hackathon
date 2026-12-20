@@ -10,6 +10,8 @@
     "test": "node --test tests/*.test.mjs",
     "build": "sam build --template-file infra/template.yaml",
     "deploy": "sam deploy",
+    "build:podi": "sam build --template-file infra/podi.yaml --build-dir .aws-sam/podi",
+    "deploy:podi": "sam deploy --template-file .aws-sam/podi/template.yaml --stack-name andaaz-se-podi --region ap-south-1 --resolve-s3 --capabilities CAPABILITY_IAM --parameter-overrides ModelId=global.amazon.nova-2-lite-v1:0",
     "start": "node --env-file-if-exists=.env app/server/index.js"
   },
   "dependencies": {

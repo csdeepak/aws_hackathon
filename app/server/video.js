@@ -1,7 +1,7 @@
 // ffmpeg helpers: convert phone videos to MP4, read durations, decode mic audio.
 import { spawn } from 'node:child_process';
 
-function run(cmd, args, input) {
+export function run(cmd, args, input) {
   return new Promise((resolve, reject) => {
     const child = spawn(cmd, args);
     const out = [];

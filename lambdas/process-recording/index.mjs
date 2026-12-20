@@ -11,6 +11,8 @@ import { startJob, getJob, jobNameFor } from './transcribe.mjs';
 import { toSegments, languagesIn } from './segments.mjs';
 import { converseJson } from './bedrock.mjs';
 import { DRAFT_SYSTEM, DRAFT_TOOL, draftUserMessage, parseDraft, assembleCards } from './cards.mjs';
+import { NAMES_SYSTEM, NAMES_TOOL, parseNames, LOOK_SYSTEM, lookTool, lookUserMessage, parseActions, agreedLook, stepsOf } from './look.mjs';
+import { JOIN_SYSTEM, JOIN_TOOL, joinUserMessage, isStep, assembleAndaazCards } from './andaaz-cards.mjs';
 
 const s3 = new S3Client({});
 const BUCKET = process.env.BUCKET;
@@ -75,6 +77,57 @@ async function draftCards(segments) {
   throw new Error(`draft_${lastError.message}`);
 }
 
+// Two tries at one model call, keeping a bad reply in CloudWatch so it can be diagnosed.
+async function twice(step, run) {
+  let lastError;
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    try {
+      return await run();
+    } catch (err) {
+      lastError = err;
+      console.log(JSON.stringify({ fn: 'process-recording', step, attempt, error: err.message, stopReason: err.stopReason, raw: err.raw }));
+    }
+  }
+  throw new Error(`${step}_${lastError.message}`);
+}
+
+// The small copies of the video made for looking, or null if this recipe has none.
+const lookPlan = (recipeId) => readJson(key(recipeId, 'look.json')).catch(() => null);
+
+// One look at one piece of video.
+async function lookAt(file, recipeId, names, piece, segments) {
+  return parseActions(await converseJson({
+    system: LOOK_SYSTEM, user: lookUserMessage(names, piece, segments), tool: lookTool(names), maxTokens: 4000,
+    videoUri: `s3://${BUCKET}/${key(recipeId, file)}`,
+  }), piece.to, names);
+}
+
+// 1. the ingredient names she says, 2. watch the video using only those names,
+// 3. join what was seen with what was said.
+async function lookAndJoin(recipeId, plan, segments, durationSec) {
+  const names = await twice('names', async () => {
+    const list = parseNames(await converseJson({ system: NAMES_SYSTEM, user: draftUserMessage(segments), tool: NAMES_TOOL }), segments);
+    if (!list.length) throw new Error('no_ingredients');
+    return list;
+  });
+  const looks = (await Promise.all(plan.pieces.map(async (p) => {
+    const tries = await Promise.allSettled([1, 2, 3].map(() => lookAt(p.file, recipeId, names, p, segments)));
+    const seen = tries.filter((t) => t.status === 'fulfilled').map((t) => t.value);
+    if (!seen.length) throw new Error(`look_failed: ${tries[0].reason?.message}`);
+    return agreedLook(seen);
+  }))).flat();
+  const actions = stepsOf(looks, segments, names);
+  if (!actions.length) throw new Error('nothing_seen');
+  await writeJson(key(recipeId, 'actions.json'), { recipeId, model: process.env.MODEL_ID, names, looks, actions });
+  // One call per step, so no step can be skipped or run together.
+  const drafts = new Map(await Promise.all(actions.filter(isStep).map(async (a) => [a.id, await twice('join', () => converseJson({
+    system: JOIN_SYSTEM, user: joinUserMessage(a, names, actions, segments, looks), tool: JOIN_TOOL, maxTokens: 1500,
+  })).catch(() => ({}))])));
+  const out = assembleAndaazCards(drafts, names, actions, segments, durationSec, looks);
+  if (out.cards.length < 2) throw new Error('no_cards');
+  return out;
+}
+
 async function build({ recipeId }, requestId) {
   const recipeKey = key(recipeId, 'recipe.json');
   const recipe = await readJson(recipeKey);
@@ -89,7 +142,18 @@ async function build({ recipeId }, requestId) {
       recipeId, jobName: recipe.source.transcribeJob, languagesDetected, durationSec, segments,
     });
 
-    const { cards, gaps } = assembleCards(await draftCards(segments), segments, durationSec);
+    // With the look copies the cards come from what is seen and said. Without it (or if the Look step
+    // fails) they come from the words alone, as before.
+    let result = null;
+    const plan = await lookPlan(recipeId);
+    if (plan) {
+      result = await lookAndJoin(recipeId, plan, segments, durationSec).catch((err) => {
+        console.log(JSON.stringify({ fn: 'process-recording', recipeId, lookFailed: err.message }));
+        return null;
+      });
+    }
+    const looked = !!result;
+    const { cards, gaps } = result ?? assembleCards(await draftCards(segments), segments, durationSec);
     if (cards.length === 0) throw new Error('no_cards');
 
     const ready = {
@@ -99,12 +163,13 @@ async function build({ recipeId }, requestId) {
       builtAt: new Date().toISOString(),
       buildRequestId: requestId,
       source: { ...recipe.source, languagesDetected },
+      looked,
       cards,
       gaps,
     };
     delete ready.error;
     await writeJson(recipeKey, ready);
-    return { status: 'ready', cardCount: cards.length, gapCount: gaps.length, segmentCount: segments.length };
+    return { status: 'ready', looked, cardCount: cards.length, gapCount: gaps.length, segmentCount: segments.length };
   } catch (err) {
     await writeJson(recipeKey, { ...recipe, status: 'failed', error: err.message, buildRequestId: requestId });
     throw err;

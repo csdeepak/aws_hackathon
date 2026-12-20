@@ -12,6 +12,7 @@ import { getJson, putJson, listRecipes, uploadFile, playbackLink, bucketReachabl
 import { parseMarkers, etagOf, mergeReviewSave, passageForCard, wordsBySegment, readableGaps } from './memreplit.js';
 import { invoke } from './lambda.js';
 import { durationOf, toMp4, fastStart } from './video.js';
+import { makeLook } from './look.js';
 import { transcribeQuestion } from './speech.js';
 import { RECIPE_ID, VIDEO_TYPES, slugify, cleanTitle } from './validate.js';
 
@@ -106,6 +107,8 @@ app.post('/api/recipes', upload.single('video'), async (req, res) => {
     }
     const durationSec = await durationOf(mp4);
     await uploadFile(`recipes/${id}/source.mp4`, mp4, 'video/mp4');
+    // Without the Look copies the cards are made from the words alone, so a failure here is not fatal.
+    await makeLook(id, mp4, durationSec).catch((err) => console.error(`Look copies not made: ${err.message}`));
     const started = await invoke(config.processFn, { action: 'start', recipeId: id, title, fileName, durationSec });
     if (started.error) throw fail(502, started.error, 'Could not start Amazon Transcribe.');
     if (markers.length || cookName) {

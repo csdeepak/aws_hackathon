@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { toSegments } from '../lambdas/process-recording/segments.mjs';
-import { parseDraft, checkCard, computeClip, assembleCards } from '../lambdas/process-recording/cards.mjs';
+import { parseDraft, checkCard, computeClip, assembleCards, oneMoment } from '../lambdas/process-recording/cards.mjs';
 import { extractJson } from '../lambdas/process-recording/bedrock.mjs';
 import { transcript } from './fixtures.mjs';
 
@@ -68,4 +68,17 @@ test('model output wrapped in prose or code fences is still read; garbage is rej
 
 test('unknown card types become steps', () => {
   assert.equal(parseDraft({ cards: [{ type: 'magic', title: 'x', segmentIds: ['s1'] }] })[0].type, 'step');
+});
+
+test('a clip is one moment, never the stretch between two distant mentions', () => {
+  const far = [{ id: 'a', start: 3, end: 6 }, { id: 'b', start: 92, end: 95 }, { id: 'c', start: 96, end: 101 }];
+  const clip = oneMoment(far);
+  assert.ok(clip.at(-1).end - clip[0].start < 15);
+});
+
+test('a condition card needs real advice in her words, not a joke', () => {
+  const joke = [{ id: 's1', start: 0, end: 4, text: 'పక్కన వాళ్ళు ఏం చేస్తున్నారు.' }];
+  const out = assembleCards([card({ type: 'condition', title: 'Chilli', condition: { if: 'the chillies are hot', then: 'use less' } })], joke, 10);
+  assert.equal(out.cards.length, 0);
+  assert.ok(out.gaps.some((g) => g.code === 'advice_not_said'));
 });

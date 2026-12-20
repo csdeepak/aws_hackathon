@@ -164,6 +164,24 @@ export interface Card {
   expect?: { readyCue?: string; notReadyCue?: string; mustSee?: string[] }
   /** Visual checkpoint (docs/design/memreplit-research.md §1). */
   checkpoint?: Checkpoint
+  /** What goes in at this step (or, on the first card, everything in the recipe). */
+  ingredients?: { name: string; native?: string }[]
+  /** How she knows it is enough or ready. */
+  andaaz?: Andaaz
+}
+
+/** Cooking by feel: a sign instead of a measurement. */
+export interface Andaaz {
+  /** "Stop when there is a small pool of oil in the pan." */
+  cue: string
+  /** said: from her words · seen: from how the food looks in the video. */
+  from: 'said' | 'seen'
+  /** The words that gave the sign, only when she said it. */
+  words?: string
+  wordsMeaning?: string
+  hand?: string
+  /** The seconds that show the sign. */
+  clip?: Clip
 }
 
 export interface CheckpointRef {

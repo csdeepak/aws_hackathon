@@ -33,11 +33,18 @@ export function readReply(out) {
 }
 
 // Asks the model for one JSON object that matches `tool.schema`.
-export async function converseJson({ system, user, tool, maxTokens = 2000 }) {
+// videoUri (optional): an s3:// MP4 the model watches before reading `user`.
+export async function converseJson({ system, user, tool, maxTokens = 2000, videoUri }) {
   const base = {
     modelId: process.env.MODEL_ID,
     system: [{ text: system }],
-    messages: [{ role: 'user', content: [{ text: user }] }],
+    messages: [{
+      role: 'user',
+      content: [
+        ...(videoUri ? [{ video: { format: 'mp4', source: { s3Location: { uri: videoUri } } } }] : []),
+        { text: user },
+      ],
+    }],
     inferenceConfig: { temperature: 0, maxTokens },
   };
   let out;

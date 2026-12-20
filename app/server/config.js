@@ -11,8 +11,9 @@ if (missing.length) {
 export const config = {
   region: process.env.AWS_REGION,
   bucket: process.env.BUCKET,
-  processFn: process.env.PROCESS_FN,
-  askFn: process.env.ASK_FN,
+  // v1_podi has its own functions (infra/podi.yaml). Other branches do not read these two names.
+  processFn: process.env.PROCESS_FN_V1 || process.env.PROCESS_FN,
+  askFn: process.env.ASK_FN_V1 || process.env.ASK_FN,
   port: Number(process.env.PORT) || 3000,
   maxUploadBytes: 500 * 1024 * 1024,
   linkSeconds: 60 * 60, // private playback links last one hour
