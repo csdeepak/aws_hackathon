@@ -32,11 +32,11 @@
 ## 🎬 Watch the film
 
 <p align="center">
-  <a href="media/andaaz-footage/demo-final/Andaaz-Se-MemReplit-submission.mp4">
+  <a href="https://github.com/csdeepak/aws_hackathon/raw/main/media/andaaz-footage/demo-final/Andaaz-Se-MemReplit-submission.mp4">
     <img src="media/andaaz-footage/demo-final/Andaaz-Se-thumbnail.jpg" alt="Watch the 2:55 Andaaz Se submission film" width="720">
   </a>
   <br>
-  <sub><b>▶ The 2:55 submission film</b> · <code>media/andaaz-footage/demo-final/Andaaz-Se-MemReplit-submission.mp4</code></sub>
+  <sub><b>▶ The 2:55 submission film</b> · MP4, 53 MB, downloads when clicked · <a href="media/andaaz-footage/demo-final"><code>media/andaaz-footage/demo-final/</code></a></sub>
 </p>
 
 <p align="center">
