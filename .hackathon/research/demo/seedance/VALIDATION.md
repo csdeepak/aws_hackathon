@@ -1,12 +1,28 @@
 # Validation of the Seedance pack
 
-**Current status:** final after three passes (Codex, Claude reviewer, Codex). Newest first.
+**Current status:** final after four passes (Codex, Claude reviewer, Codex, Codex Astra 6.3 Ultra audit). Newest first.
 
 *Sat 19 Dec 2026.*
 
 **Who checked it:**
 - **Codex** (Agent Hub job #22) began the frame-by-frame check and flagged two errors before it hit its usage limit.
 - **Claude** finished the check and applied every fix to [SEEDANCE-PACK.md](SEEDANCE-PACK.md).
+
+## Fourth pass · Codex Astra 6.3 Ultra full audit (job #23) · final
+
+Verdict: **safe after these fixes**. It changed 158 lines: 18 blocker, 88 major and 52 minor. Full audit, with a line-by-line replacement register and web sources: [AUDIT-codex-ultra.md](AUDIT-codex-ultra.md). The pack is now [SEEDANCE-PACK.md](SEEDANCE-PACK.md), with the same 637 lines.
+
+- **Reference tags (blocker).** Higgsfield's prompts name each uploaded image as `@Image 1`, `@Image 2`, and so on. All six prompts now use bound @Image tags instead of plain "Image 1". I confirmed this on the [Higgsfield Seedance help page](https://higgsfield.ai/creator-hub/help-center/ai-models/how-do-i-use-seedance).
+- **Images, not sheets (blocker).** Seedance 2.5 takes up to 30 images per generation, so attach 6 / 5 / 6 individual 16:9 stills. The two-panel sheets are dropped, because an 8:9 sheet can turn the video into a panel layout.
+- **Direct 1080p (blocker).** The public pages bill a draft and its final render separately, so render each video once at 1080p.
+- **Labelled shots.** Every shot is now "Shot N | time | … Hard cut." Shot 2 in Mumbai starts with the spoon already in the chilli, its handle leading to an unseen grip. The jaggery comes from an unseen tipped cup, so nothing falls from nowhere.
+- **Camera layout.** Some marks are fixed so each crop can physically fit its subjects: the notebook page with the tray, both cups in the I02/I03 crops, and the 30 mm bowl.
+- **Sides and the bible.** The mole, nose stud and pallu sides are written as screen sides. The jars, cups, spoons and light temperatures are now named the same way everywhere.
+- **Manual checklist.** A release checklist covers before any video, before the two story videos, and before delivery.
+
+**My additions from the same help page:** Seedance 2.5 needs a **Pro or Plus plan or above**. Higgsfield **Elements** can keep a character consistent across separate generations; this is optional, and only if it changes no @Image binding.
+
+**Still unconfirmed:** the prompt length limit (not published) and whether the web Seedance has a prompt-enhancer toggle. Check both in the box before pressing Generate.
 
 ## Third pass · Codex (Agent Hub job #22, run 24) · final
 
