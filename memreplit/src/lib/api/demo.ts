@@ -10,6 +10,7 @@ import { fromServerRecipe, toServerRecipe } from './server-recipe'
 import {
   ApiError,
   type AskRequest,
+  type YoutubePreview,
   type AskResponse,
   type Attempt,
   type CheckResponse,
@@ -124,6 +125,14 @@ export class DemoApiClient implements ApiClient {
   async health(): Promise<Health> {
     await wait(150)
     return { ok: true, version: 'demo', region: 'local', services: ['Amazon S3', 'Amazon Transcribe', 'Amazon Bedrock', 'AWS Lambda'].map((name) => ({ name, status: 'unknown', detail: 'Demo mode: not connected' })) }
+  }
+
+  async previewYoutube(): Promise<YoutubePreview> {
+    throw new ApiError('YouTube links need the live server. Connect to it from the status pill, top right.', 501, 'demo_mode')
+  }
+
+  async importYoutube(): Promise<{ jobId: string; recipeId: string }> {
+    throw new ApiError('YouTube links need the live server. Connect to it from the status pill, top right.', 501, 'demo_mode')
   }
 
   async uploadRecording(input: UploadInput, onProgress?: (p: UploadProgress) => void, signal?: AbortSignal) {

@@ -1,7 +1,7 @@
 // Andaaz Se local server. The browser talks only to this server; this server talks to AWS.
 // No AWS credentials ever reach the browser.
 import { randomBytes } from 'node:crypto';
-import { mkdirSync, rmSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { extname, join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -14,6 +14,7 @@ import { invoke } from './lambda.js';
 import { durationOf, toMp4, fastStart } from './video.js';
 import { makeLook } from './look.js';
 import { transcribeQuestion } from './speech.js';
+import { youtubeId, youtubeInfo, downloadYoutube } from './youtube.js';
 import { RECIPE_ID, VIDEO_TYPES, slugify, cleanTitle } from './validate.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -96,14 +97,22 @@ app.post('/api/recipes', upload.single('video'), async (req, res) => {
     throw fail(400, 'invalid_marker', 'The step markers sent with the video are not valid.');
   }
   const cookName = cleanTitle(req.body.cookName);
-  const id = slugify(title);
-  const fileName = req.file.originalname;
-  const mp4 = `${req.file.path}.mp4`;
+  try {
+    const out = await ingest({ path: req.file.path, fileName: req.file.originalname, id: slugify(title), title, cookName, markers });
+    res.status(201).json(out);
+  } finally {
+    rmSync(req.file.path, { force: true });
+  }
+});
+
+/** One video file on disk -> S3, Look copies, Transcribe job. Shared by upload and YouTube import. */
+async function ingest({ path, fileName, id, title, cookName, markers = [], origin }) {
+  const mp4 = `${path}.ingest.mp4`;
   try {
     if (extname(fileName).toLowerCase() === '.mp4') {
-      await fastStart(req.file.path, mp4).catch(() => toMp4(req.file.path, mp4));
+      await fastStart(path, mp4).catch(() => toMp4(path, mp4));
     } else {
-      await toMp4(req.file.path, mp4);
+      await toMp4(path, mp4);
     }
     const durationSec = await durationOf(mp4);
     await uploadFile(`recipes/${id}/source.mp4`, mp4, 'video/mp4');
@@ -116,10 +125,65 @@ app.post('/api/recipes', upload.single('video'), async (req, res) => {
       const recipe = await getJson(key);
       await putJson(key, { ...recipe, ...(cookName ? { cookName } : {}), ...(markers.length ? { markers } : {}) });
     }
-    res.status(201).json({ id, title, fileName, durationSec, jobName: started.jobName, lambdaRequestId: started.requestId });
+    if (origin) {
+      // Kept apart from recipe.source, which holds the Transcribe job.
+      const key = `recipes/${id}/recipe.json`;
+      await putJson(key, { ...(await getJson(key)), origin });
+    }
+    return { id, title, fileName, durationSec, jobName: started.jobName, lambdaRequestId: started.requestId };
   } finally {
-    rmSync(req.file.path, { force: true });
     rmSync(mp4, { force: true });
+  }
+}
+
+// ---- Make a recipe from a YouTube link ----
+/** A free recipe ID: never overwrite a recipe someone already has. */
+async function freeId(base) {
+  for (let n = 1; n < 50; n++) {
+    const id = n === 1 ? base : `${base.slice(0, 60)}-${n}`;
+    if (!(await getJson(`recipes/${id}/recipe.json`))) return id;
+  }
+  return `${base.slice(0, 50)}-${Date.now()}`;
+}
+
+const YT_ERRORS = {
+  ytdlp_not_found: [501, 'This server can’t read YouTube links yet: yt-dlp is not installed.'],
+  not_public: [400, 'That video is private, members-only or age-restricted. Use a public or unlisted video.'],
+  too_long: [400, `That video is longer than ${Math.round(config.maxYoutubeSec / 60)} minutes. Pick a shorter one or trim it first.`],
+  too_large: [400, 'That video is too large to import.'],
+  youtube_busy: [503, 'YouTube is asking us to slow down. Wait a minute and try again.'],
+  youtube_timeout: [504, 'YouTube took too long. Try again.'],
+  youtube_failed: [502, 'Could not fetch that video from YouTube.'],
+};
+const ytFail = (err) => {
+  const [status, message] = YT_ERRORS[err.code] ?? YT_ERRORS.youtube_failed;
+  return fail(status, err.code ?? 'youtube_failed', message);
+};
+
+app.post('/api/youtube/preview', async (req, res) => {
+  const vid = youtubeId(req.body?.url);
+  if (!vid) throw fail(400, 'bad_youtube_url', 'Paste a YouTube video link (youtube.com/watch, youtu.be or shorts).');
+  const info = await youtubeInfo(vid).catch((err) => { throw ytFail(err); });
+  res.json({ videoId: vid, ...info, thumbnail: `https://i.ytimg.com/vi/${vid}/hqdefault.jpg`, maxSec: config.maxYoutubeSec });
+});
+
+app.post('/api/recipes/from-youtube', async (req, res) => {
+  const vid = youtubeId(req.body?.url);
+  if (!vid) throw fail(400, 'bad_youtube_url', 'Paste a YouTube video link (youtube.com/watch, youtu.be or shorts).');
+  if (req.body?.rights !== true) throw fail(400, 'rights_required', 'Confirm the video is yours, or that you have permission to use it.');
+  const info = await youtubeInfo(vid).catch((err) => { throw ytFail(err); });
+  if (info.durationSec && info.durationSec > config.maxYoutubeSec) throw ytFail({ code: 'too_long' });
+  const title = cleanTitle(req.body.title) || cleanTitle(info.title) || 'Untitled recipe';
+  const cookName = cleanTitle(req.body.cookName);
+  const dir = mkdtempSync(join(uploadDir, 'yt-'));
+  try {
+    const path = await downloadYoutube(vid, dir, { maxSec: config.maxYoutubeSec, maxBytes: config.maxUploadBytes }).catch((err) => { throw ytFail(err); });
+    const id = await freeId(slugify(title));
+    const origin = { kind: 'youtube', videoId: vid, url: `https://youtu.be/${vid}`, channel: info.channel || undefined, title: info.title || undefined, importedAt: new Date().toISOString() };
+    const out = await ingest({ path, fileName: `${vid}.mp4`, id, title, cookName, origin });
+    res.status(201).json({ ...out, origin });
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
   }
 });
 

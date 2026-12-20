@@ -288,6 +288,23 @@ export interface Recipe extends RecipeSummary {
   raw?: unknown
 }
 
+export interface YoutubeInput {
+  url: string
+  title?: string
+  cookName?: string
+  /** The person confirms the video is theirs or that they may use it. */
+  rights: boolean
+}
+
+export interface YoutubePreview {
+  videoId: string
+  title: string
+  channel: string
+  durationSec: number | null
+  thumbnail: string
+  maxSec: number
+}
+
 export interface UploadInput {
   file: Blob
   filename: string

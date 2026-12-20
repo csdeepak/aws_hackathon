@@ -16,5 +16,6 @@ export const config = {
   askFn: process.env.ASK_FN_V1 || process.env.ASK_FN,
   port: Number(process.env.PORT) || 3000,
   maxUploadBytes: 500 * 1024 * 1024,
+  maxYoutubeSec: Number(process.env.MAX_YOUTUBE_SEC) || 20 * 60, // YouTube imports: up to 20 minutes
   linkSeconds: 60 * 60, // private playback links last one hour
 };

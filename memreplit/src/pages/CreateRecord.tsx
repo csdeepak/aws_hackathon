@@ -1,9 +1,9 @@
 import { AnimatePresence, motion } from 'motion/react'
-import { ArrowRight, Check, Circle, Eye, FileVideo, Flag, Hourglass, Loader2, Mic, RotateCcw, Square, Sun, Undo2, UploadCloud, Video, X } from 'lucide-react'
+import { ArrowRight, Check, Circle, Eye, FileVideo, Flag, Hourglass, Loader2, Mic, RotateCcw, Square, Sun, Undo2, UploadCloud, Video, X, MonitorPlay as Youtube, Link as LinkIcon } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState, type DragEvent, type FormEvent } from 'react'
 import { useNavigate } from 'react-router'
 import { useApi } from '../lib/api'
-import type { Marker } from '../lib/api/types'
+import type { Marker, YoutubePreview } from '../lib/api/types'
 import { fmtBytes, fmtTime } from '../lib/format'
 import { useWakeLock } from '../lib/hooks'
 import { EASE, fadeUpQuick, stagger } from '../lib/motion'
@@ -440,8 +440,164 @@ function UploadPicker({ onFile }: { onFile: (f: File) => void }) {
   )
 }
 
+const YT_STEPS = ['Fetching the video from YouTube', 'Saving it to Amazon S3', 'Starting Amazon Transcribe']
+
+function YoutubePicker() {
+  const { api } = useApi()
+  const navigate = useNavigate()
+  const [url, setUrl] = useState('')
+  const [preview, setPreview] = useState<YoutubePreview | null>(null)
+  const [title, setTitle] = useState('')
+  const [cook, setCook] = useState('Dadi')
+  const [rights, setRights] = useState(false)
+  const [phase, setPhase] = useState<'idle' | 'looking' | 'importing'>('idle')
+  const [tick, setTick] = useState(0)
+  const [error, setError] = useState<string | null>(null)
+  const abortRef = useRef<AbortController | null>(null)
+  useEffect(() => () => abortRef.current?.abort(), [])
+  useEffect(() => {
+    if (phase !== 'importing') return
+    const t = setInterval(() => setTick((n) => Math.min(n + 1, YT_STEPS.length - 1)), 6000)
+    return () => clearInterval(t)
+  }, [phase])
+
+  const lookUp = async (e: FormEvent) => {
+    e.preventDefault()
+    if (!url.trim()) return
+    setError(null)
+    setPreview(null)
+    setPhase('looking')
+    const ctrl = new AbortController()
+    abortRef.current = ctrl
+    try {
+      const p = await api.previewYoutube(url.trim(), ctrl.signal)
+      setPreview(p)
+      setTitle((t) => t || p.title.slice(0, 80))
+    } catch (err) {
+      if ((err as Error).name !== 'AbortError') setError((err as Error).message)
+    } finally {
+      setPhase('idle')
+    }
+  }
+
+  const make = async () => {
+    if (!preview || !rights || !title.trim()) return
+    setError(null)
+    setTick(0)
+    setPhase('importing')
+    const ctrl = new AbortController()
+    abortRef.current = ctrl
+    try {
+      const { jobId } = await api.importYoutube({ url: url.trim(), title: title.trim(), cookName: cook.trim() || undefined, rights }, ctrl.signal)
+      abortRef.current = null
+      navigate(`/create/${encodeURIComponent(jobId)}`)
+    } catch (err) {
+      if ((err as Error).name !== 'AbortError') setError((err as Error).message)
+      setPhase('idle')
+    }
+  }
+
+  const tooLong = !!preview?.durationSec && preview.durationSec > preview.maxSec
+  return (
+    <div className="grid gap-6 lg:grid-cols-[1fr_1.1fr]">
+      <div className="card-surface relative flex aspect-video w-full flex-col items-center justify-center overflow-hidden rounded-[2rem] bg-surface-2">
+        {preview ? (
+          <>
+            <img src={preview.thumbnail} alt="" className="absolute inset-0 size-full object-cover" />
+            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-5 text-white">
+              <p className="font-display text-2xl leading-tight">{preview.title}</p>
+              <p className="mt-1 text-sm opacity-85">
+                {preview.channel}
+                {preview.durationSec ? ` · ${fmtTime(preview.durationSec)}` : ''}
+              </p>
+            </div>
+          </>
+        ) : (
+          <>
+            <Youtube size={44} className="text-accent" aria-hidden />
+            <p className="font-display mt-3 text-3xl">Paste her YouTube video</p>
+            <p className="mt-2 max-w-sm text-center text-ink-muted">A family channel, an unlisted upload, a Short. We fetch it and make the same cards as an upload.</p>
+          </>
+        )}
+        {phase === 'importing' && (
+          <div className="absolute inset-0 grid place-items-center bg-bg/85 backdrop-blur-sm">
+            <div className="text-center">
+              <Loader2 size={30} className="mx-auto animate-spin text-accent" aria-hidden />
+              <ol className="mt-4 space-y-1.5 text-left text-sm">
+                {YT_STEPS.map((s, k) => (
+                  <li key={s} className={`flex items-center gap-2 ${k < tick ? 'text-success' : k === tick ? 'font-semibold' : 'text-ink-muted'}`}>
+                    {k < tick ? <Check size={14} aria-hidden /> : <Circle size={10} aria-hidden />} {s}
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+        )}
+      </div>
+
+      <div className="card-surface rounded-[2rem] p-6 sm:p-8">
+        <form onSubmit={lookUp}>
+          <label className="text-sm font-semibold" htmlFor="yt-url">
+            YouTube link
+          </label>
+          <div className="mt-2 flex gap-2">
+            <input
+              id="yt-url"
+              type="url"
+              inputMode="url"
+              value={url}
+              onChange={(e) => (setUrl(e.target.value), setPreview(null))}
+              placeholder="https://youtu.be/…"
+              className="min-w-0 flex-1 rounded-2xl border border-line-strong bg-surface px-4 py-3"
+              disabled={phase !== 'idle'}
+              required
+            />
+            <button className="btn btn-ghost" disabled={phase !== 'idle' || !url.trim()}>
+              {phase === 'looking' ? <Loader2 size={16} className="animate-spin" aria-hidden /> : <LinkIcon size={16} aria-hidden />} Look up
+            </button>
+          </div>
+        </form>
+
+        {preview && (
+          <div className="mt-6 space-y-4">
+            {tooLong && (
+              <p role="alert" className="rounded-2xl bg-warning/10 p-3 text-sm text-warning">
+                This video is {fmtTime(preview.durationSec ?? 0)} long. The limit is {Math.round(preview.maxSec / 60)} minutes.
+              </p>
+            )}
+            <div>
+              <label className="text-sm font-semibold" htmlFor="yt-title">
+                Recipe name
+              </label>
+              <input id="yt-title" value={title} onChange={(e) => setTitle(e.target.value)} maxLength={80} className="mt-2 w-full rounded-2xl border border-line-strong bg-surface px-4 py-3" required />
+            </div>
+            <div>
+              <label className="text-sm font-semibold" htmlFor="yt-cook">
+                Whose recipe is it?
+              </label>
+              <input id="yt-cook" value={cook} onChange={(e) => setCook(e.target.value)} maxLength={80} className="mt-2 w-full rounded-2xl border border-line-strong bg-surface px-4 py-3" />
+            </div>
+            <label className="flex items-start gap-3 text-sm">
+              <input type="checkbox" checked={rights} onChange={(e) => setRights(e.target.checked)} className="mt-1 size-4 accent-[var(--accent)]" />
+              <span>This is our family’s video, or I have permission to use it. MemReplit keeps a private copy to make the cards.</span>
+            </label>
+            <button type="button" onClick={make} className="btn btn-primary w-full" disabled={phase !== 'idle' || !rights || !title.trim() || tooLong}>
+              {phase === 'importing' ? <Loader2 size={16} className="animate-spin" aria-hidden /> : <ArrowRight size={16} aria-hidden />} Make the recipe
+            </button>
+          </div>
+        )}
+        {error && (
+          <p role="alert" className="mt-4 text-sm text-danger">
+            {error}
+          </p>
+        )}
+      </div>
+    </div>
+  )
+}
+
 export default function CreateRecord() {
-  const [mode, setMode] = useState<'record' | 'upload'>('record')
+  const [mode, setMode] = useState<'record' | 'upload' | 'youtube'>('record')
   const [take, setTake] = useState<Take | null>(null)
   const [file, setFile] = useState<File | null>(null)
   const [stage, setStage] = useState<'capture' | 'review' | 'details'>('capture')
@@ -470,7 +626,7 @@ export default function CreateRecord() {
         </div>
         {stage === 'capture' && (
           <motion.div variants={fadeUpQuick} role="tablist" aria-label="How to add the cook" className="flex gap-1 rounded-full bg-surface-2 p-1">
-            {(['record', 'upload'] as const).map((m) => (
+            {(['record', 'upload', 'youtube'] as const).map((m) => (
               <button
                 key={m}
                 role="tab"
@@ -478,7 +634,7 @@ export default function CreateRecord() {
                 onClick={() => setMode(m)}
                 className={`rounded-full px-5 py-2 text-sm font-semibold transition-colors ${mode === m ? 'bg-surface text-ink shadow' : 'text-ink-muted hover:text-ink'}`}
               >
-                {m === 'record' ? 'Record with camera' : 'Upload a video'}
+                {m === 'record' ? 'Record with camera' : m === 'upload' ? 'Upload a video' : 'YouTube link'}
               </button>
             ))}
           </motion.div>
@@ -495,6 +651,7 @@ export default function CreateRecord() {
               }}
             />
           )}
+          {stage === 'capture' && mode === 'youtube' && <YoutubePicker />}
           {stage === 'capture' && mode === 'upload' && (
             <UploadPicker
               onFile={(f) => {

@@ -31,6 +31,8 @@ import { ErrorState } from '../components/States'
 import { useApi } from '../lib/api'
 import type { Card, CheckResponse, Recipe, Reply } from '../lib/api/types'
 import { AndaazPanel } from '../components/AndaazPanel'
+import { ACTION_LABEL, KitchenScene, actionFor } from '../components/KitchenScene'
+import { RecipeFlow } from '../components/RecipeFlow'
 import { CAMERA_COPY, useCamera } from '../lib/camera'
 import { KIND_LABEL, fmtTime, quantityLabel, quantityText } from '../lib/format'
 import { haptic, useAsync, useWakeLock } from '../lib/hooks'
@@ -572,6 +574,8 @@ function Kitchen({ recipe, initial }: { recipe: Recipe; initial: { camera: boole
         )}
       </header>
 
+      <RecipeFlow cards={cards} index={i} onPick={(k) => (gen.current++, cancelCheck(), stopAll(), setDir(k > i ? 1 : -1), setI(k))} />
+
       {(cmd.error || (voiceOn && !cmd.supported)) && (
         <p role="alert" className="bg-warning/10 px-6 py-2 text-sm text-warning">
           {cmd.error === 'denied' ? 'Microphone access is off. Use the big buttons below, or the arrow keys.' : cmd.error ? VOICE_ERROR_COPY[cmd.error] : 'This browser can’t listen for commands. Use the big buttons below.'}
@@ -589,9 +593,12 @@ function Kitchen({ recipe, initial }: { recipe: Recipe; initial: { camera: boole
               exit={{ opacity: 0, x: dir * -50, transition: { duration: 0.16 } }}
               className="card-surface grain relative overflow-hidden rounded-[2rem] p-6 sm:p-8"
             >
+              <div aria-hidden className="pointer-events-none absolute -right-4 -top-2 opacity-[0.16] sm:opacity-25">
+                <KitchenScene action={actionFor(card)} size={220} />
+              </div>
               <div className="flex flex-wrap items-center gap-2">
                 <p className="eyebrow">
-                  Step {i + 1} of {cards.length} · {KIND_LABEL[card.kind]}
+                  Step {i + 1} of {cards.length} · {KIND_LABEL[card.kind]} · {ACTION_LABEL[actionFor(card)]}
                 </p>
                 {card.important && (
                   <span className="chip text-accent">
