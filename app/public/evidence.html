@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Andaaz Se · How AWS made this recipe</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="bar">
+    <a class="brand" href="/">Andaaz Se<small>by feel</small></a>
+    <span class="spacer"></span>
+    <a id="back" class="btn secondary small" href="/">Back to recipe</a>
+  </header>
+  <main id="main">
+    <h1>How AWS made this card</h1>
+    <div id="error"></div>
+    <label class="field" style="max-width:640px">Card
+      <select id="card" style="min-height:52px;font-size:18px;border-radius:12px;padding:0 12px"></select>
+    </label>
+    <section id="chain" class="chain" style="margin-top:18px" aria-live="polite"></section>
+    <h2 style="margin-top:28px">Everything Amazon Transcribe heard</h2>
+    <div class="panel"><table id="segments"><thead><tr><th>Segment</th><th>Start</th><th>End</th><th>Language</th><th>Words</th></tr></thead><tbody></tbody></table></div>
+  </main>
+  <script type="module" src="evidence.js"></script>
+</body>
+</html>
