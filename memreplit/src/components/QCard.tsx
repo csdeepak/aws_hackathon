@@ -5,6 +5,7 @@ import type { Card, Clip } from '../lib/api/types'
 import { KIND_LABEL, fmtClip, langName, quantityLabel, quantityText } from '../lib/format'
 import { EASE } from '../lib/motion'
 import { AndaazPanel } from './AndaazPanel'
+import { AskDadiButton } from './AskDadiButton'
 
 /** Decorative ribbon colour per kind. */
 const KIND_TONE: Record<Card['kind'], string> = {
@@ -39,6 +40,8 @@ interface QCardProps {
   mini?: boolean
   /** False when there is no playable video yet: replay buttons are disabled, not broken. */
   canPlay?: boolean
+  /** Recipe title and cook, for the Ask on WhatsApp button. Without it the button is hidden. */
+  ask?: { recipe: string; cook?: string }
 }
 
 function ProgressRing({ value }: { value: number }) {
@@ -52,7 +55,7 @@ function ProgressRing({ value }: { value: number }) {
   )
 }
 
-export const QCard = forwardRef<HTMLElement, QCardProps>(function QCard({ card, index, active, playing, progress = 0, onPlay, onPause, compact, mini, canPlay = true }, ref) {
+export const QCard = forwardRef<HTMLElement, QCardProps>(function QCard({ card, index, active, playing, progress = 0, onPlay, onPause, compact, mini, canPlay = true, ask }, ref) {
   const reduce = useReducedMotion()
   const q = quantityLabel(card.quantity)
   const qText = quantityText(card.quantity)
@@ -131,6 +134,7 @@ export const QCard = forwardRef<HTMLElement, QCardProps>(function QCard({ card, 
             <span aria-hidden>{q.mark}</span> {q.label}
             {card.quantity.source === 'spoken' && q.tone === 'success' ? ` · said aloud${spokenBy ? ` by ${spokenBy}` : ''}` : ''}
           </span>
+          {!mini && ask && !card.andaaz && <AskDadiButton card={card} recipe={ask.recipe} cook={ask.cook} className="!min-h-9 !px-3 !py-1.5 text-sm" />}
         </div>
       )}
 
@@ -157,11 +161,16 @@ export const QCard = forwardRef<HTMLElement, QCardProps>(function QCard({ card, 
       )}
 
       {!mini && card.andaaz && (
-        <AndaazPanel card={card} action={card.andaaz.clip && onPlay && (
-          <button className="btn btn-ghost mt-3" disabled={!canPlay} onClick={() => onPlay(card.andaaz!.clip!, card.id)} aria-label={`See the sign for ${card.title}, ${fmtClip(card.andaaz.clip)}`}>
-            <Hand size={16} aria-hidden /> See the sign <span className="text-xs opacity-70 tabular">{fmtClip(card.andaaz.clip)}</span>
-          </button>
-        )} />
+        <AndaazPanel card={card} action={(card.andaaz.clip && onPlay) || ask ? (
+          <div className="mt-3 flex flex-wrap gap-2">
+            {card.andaaz.clip && onPlay && (
+              <button className="btn btn-ghost" disabled={!canPlay} onClick={() => onPlay(card.andaaz!.clip!, card.id)} aria-label={`See the sign for ${card.title}, ${fmtClip(card.andaaz.clip)}`}>
+                <Hand size={16} aria-hidden /> See the sign <span className="text-xs opacity-70 tabular">{fmtClip(card.andaaz.clip)}</span>
+              </button>
+            )}
+            {ask && <AskDadiButton card={card} recipe={ask.recipe} cook={ask.cook} />}
+          </div>
+        ) : undefined} />
       )}
 
       {/* Her words */}

@@ -170,6 +170,7 @@ function Body({ recipe, reload, wiring }: { recipe: Recipe; reload: () => void; 
                 onPlay={(clip, id) => player.playClip(clip, id)}
                 onPause={player.pause}
                 canPlay={player.hasVideo}
+                ask={{ recipe: recipe.title, cook: recipe.cookName }}
               />
             </li>
           ))}

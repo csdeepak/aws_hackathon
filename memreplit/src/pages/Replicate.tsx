@@ -31,6 +31,7 @@ import { ErrorState } from '../components/States'
 import { useApi } from '../lib/api'
 import type { Card, CheckResponse, Recipe, Reply } from '../lib/api/types'
 import { AndaazPanel } from '../components/AndaazPanel'
+import { AskDadiButton } from '../components/AskDadiButton'
 import { ACTION_LABEL, KitchenScene, actionFor } from '../components/KitchenScene'
 import { RecipeFlow } from '../components/RecipeFlow'
 import { CAMERA_COPY, useCamera } from '../lib/camera'
@@ -626,7 +627,8 @@ function Kitchen({ recipe, initial }: { recipe: Recipe; initial: { camera: boole
                 </div>
               )}
               {card.body && <p className="mt-4 text-[1.3rem] leading-snug">{card.body}</p>}
-              <AndaazPanel card={card} large />
+              <AndaazPanel card={card} large action={<AskDadiButton card={card} recipe={recipe.title} cook={recipe.cookName} className="mt-3" />} />
+              {!card.andaaz && <AskDadiButton card={card} recipe={recipe.title} cook={recipe.cookName} className="mt-3" />}
               {quote && !(card.kind === 'ingredient' && card.ingredients) && (
                 <blockquote className="mt-4 rounded-2xl bg-surface-2/70 p-4">
                   <p className="quote text-[1.2rem] leading-snug">“{quote.original}”</p>
