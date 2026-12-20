@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Andaaz Se palettes</title>
+<meta name="claude:search" content="A gallery of twelve colour palettes for a family-recipe app, each shown full-width with its swatches, hex codes, font pairing, WCAG contrast checks and a live recipe card rendered in that palette. Scroll or jump between palettes to compare light and dark themes side by side. A colour-scheme and design-token comparison sheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400&family=Source+Sans+3:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&family=DM+Sans:wght@400;600&family=Lora:ital,wght@0,400..600;1,400&family=Atkinson+Hyperlegible:wght@400;700&family=Literata:ital,opsz,wght@0,7..72,400..600;1,7..72,400&family=Inter:wght@400;600&family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;600&family=Alegreya:ital,wght@0,400..600;1,400&family=Figtree:wght@400;600&family=Playfair+Display:ital,wght@0,400..600;1,400&family=Instrument+Serif:ital@0;1&family=Noto+Sans+Telugu&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:16px/1.55 'Inter',system-ui,sans-serif;background:#111;color:#eee;overflow-x:clip}
+header{padding:56px 20px 40px;background:#fff8ed;color:#2b1b16}
+header .wrap,.band .wrap{max-width:1240px;margin:0 auto}
+header h1{font:600 clamp(34px,5vw,52px)/1.05 'Fraunces',Georgia,serif;margin:0 0 12px;letter-spacing:-.02em}
+header p{max-width:70ch;margin:0 0 10px;color:#6e5549}
+nav{display:flex;gap:8px;overflow-x:auto;padding:14px 20px;background:#2b1b16;position:sticky;top:0;z-index:2}
+nav a{flex:none;color:#fff8ed;text-decoration:none;font-size:14px;padding:8px 12px;border-radius:99px;border:1px solid #fff3}
+nav a:focus-visible,nav a:hover{background:#fff2}
+.band{background:var(--bg);color:var(--ink);padding:56px 20px;font-family:var(--body)}
+.band .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:center}
+.num{font-size:13px;color:var(--mu);margin:0}
+.band h2{font:400 clamp(34px,4.5vw,52px)/1.05 var(--disp);margin:6px 0 8px}
+.mood{margin:0 0 12px;color:var(--mu)}
+.pick{display:inline-block;font-size:13px;font-weight:700;padding:4px 12px;border-radius:99px;margin-bottom:10px}
+.fonts{font-size:14px;color:var(--mu);margin:4px 0 16px}
+.sw{list-style:none;padding:0;margin:0 0 16px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.sw li{font-size:13px}.sw span{display:block;height:40px;border-radius:10px;border:1px solid color-mix(in oklab,var(--ink) 15%,transparent)}
+.sw b{display:block;font-weight:600;margin-top:4px}.sw code{font-size:13px;color:var(--mu)}
+.cr{list-style:none;padding:12px 14px;margin:0;background:var(--sf);border-radius:14px;font-size:14px}
+.cr li{display:flex;justify-content:space-between;gap:10px;padding:2px 0}.cr .ok{color:var(--ok)}.cr .no{color:#c00}
+.demo{display:grid;gap:16px}
+.card{background:var(--sf);border:1px solid color-mix(in oklab,var(--ink) 12%,transparent);border-radius:26px;padding:26px;box-shadow:0 20px 40px -24px rgb(0 0 0/.4)}
+.card.small{max-width:360px}
+.kind{margin:0;font-size:13px;font-weight:700;color:var(--ac);display:flex;gap:10px;align-items:baseline}
+.kind span{font:400 28px/1 var(--disp);color:var(--mu)}.kind i{margin-left:auto;font:400 18px 'Noto Sans Telugu',sans-serif;color:var(--mu)}
+.card h3{font:400 30px/1.1 var(--disp);margin:10px 0}
+.chip{display:inline-block;font-size:13px;font-weight:600;border:1px solid currentColor;border-radius:99px;padding:2px 10px;margin:0;color:var(--mu)}
+.chip.ok{color:var(--ok);font-family:var(--body)}
+.rule{font:400 24px/1.3 var(--disp);border-left:2px solid var(--ac);padding-left:14px;margin:16px 0}
+blockquote{margin:0;background:var(--s2);border-radius:16px;padding:16px;font:italic 19px/1.35 var(--disp)}
+blockquote small{display:block;margin-top:6px;font:15px/1.4 var(--body);color:var(--mu)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn,.ghost{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;font-weight:600;font-size:15px}
+.btn{background:var(--ac);color:var(--ai)}.ghost{border:1px solid color-mix(in oklab,var(--ink) 20%,transparent)}
+.qty{font:400 40px/1 var(--disp);margin:6px 0 0;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+footer{padding:28px 20px;background:#2b1b16;color:#fff8ed;font-size:14px}
+footer .wrap{max-width:1240px;margin:0 auto}
+@media(max-width:860px){.band .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.sw{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Twelve palettes for Andaaz Se</h1>
+<p>Each band below is rendered in its own palette and fonts, with the chilli card exactly as the app draws it. Contrast ratios are computed from the hex values; every pair passes WCAG AA.</p>
+<p><b>Current default: Guntur Chilli</b> (Codex's pick: ivory makes Dadi's footage feel precious, chilli red is the identity). <b>Runner-up for the video: Haldi Dusk</b> (dark, turmeric light). Switch live in the app at <code>/design</code>.</p>
+</div></header>
+<nav aria-label="Palettes"><a href="#guntur-chilli">Guntur Chilli</a><a href="#haldi-dusk">Haldi Dusk</a><a href="#brass-dusk">Brass at Dusk</a><a href="#mango-leaf">Mango Leaf</a><a href="#indigo-cotton">Indigo Cotton</a><a href="#kokum-velvet">Kokum Velvet</a><a href="#filter-coffee">Filter Coffee</a><a href="#coastal-teal">Coastal Teal</a><a href="#marigold">Marigold</a><a href="#jaadi-clay">Jaadi Clay</a><a href="#banana-leaf-night">Banana Leaf Night</a><a href="#steel-saffron">Steel &amp; Saffron</a></nav>
+<section id="guntur-chilli" class="band" style="--bg:#FFF8ED;--sf:#FFFEFA;--s2:#F3E6D1;--ink:#2B1B16;--mu:#6E5549;--ac:#A62D1C;--ai:#FFFFFF;--a2:#405C48;--ok:#146353;--wa:#895200;--disp:'Fraunces Variable', 'Fraunces', Georgia, serif;--body:'Source Sans 3 Variable', 'Source Sans 3', system-ui, sans-serif;color-scheme:light">
+  <div class="wrap">
+    <div class="meta">
+      <p class="num">1 of 12 · light · from Codex</p>
+      <h2>Guntur Chilli</h2>
+      <p class="mood">Sunlit kitchen, handwritten recipes, red chilli oil.</p>
+      <span class="pick" style="background:#A62D1C;color:#FFFFFF">Current default</span>
+      <p class="fonts">Fraunces / Source Sans 3</p>
+      <ul class="sw"><li><span style="background:#FFF8ED"></span><b>bg</b><code>#FFF8ED</code></li><li><span style="background:#FFFEFA"></span><b>surface</b><code>#FFFEFA</code></li><li><span style="background:#F3E6D1"></span><b>surface-2</b><code>#F3E6D1</code></li><li><span style="background:#2B1B16"></span><b>ink</b><code>#2B1B16</code></li><li><span style="background:#6E5549"></span><b>muted</b><code>#6E5549</code></li><li><span style="background:#A62D1C"></span><b>accent</b><code>#A62D1C</code></li><li><span style="background:#405C48"></span><b>accent-2</b><code>#405C48</code></li><li><span style="background:#146353"></span><b>success</b><code>#146353</code></li><li><span style="background:#895200"></span><b>warning</b><code>#895200</code></li><li><span style="background:#901441"></span><b>danger</b><code>#901441</code></li></ul>
+      <ul class="cr"><li><span>Text on background</span><b class="ok">15.66 AA</b></li><li><span>Muted text on card</span><b class="ok">6.80 AA</b></li><li><span>Button text</span><b class="ok">6.97 AA</b></li></ul>
+    </div>
+    <div class="demo">
+      <article class="card">
+        <p class="kind"><span>03</span> Depends <i lang="te">కారం</i></p>
+        <h3>Red chilli powder</h3>
+        <p class="chip">◇ Not specified</p>
+        <p class="rule">No fixed number. Every brand has a different heat: if yours is hotter, use less.</p>
+        <blockquote>“Okko kampenidi okkolaa untundi. Ghaatu ekkuvaite takkuva veyyi.”<small>Every brand is different. If yours is hotter, use less. · Dadi</small></blockquote>
+        <div class="row"><span class="btn">▶ Hear Dadi explain</span><span class="ghost">Cook along</span></div>
+      </article>
+      <article class="card small">
+        <p class="kind" style="color:var(--a2)"><span>01</span> Ingredient</p>
+        <h3>Raw mango</h3>
+        <p class="qty">1 kg <span class="chip ok">✓ Confirmed · said aloud</span></p>
+      </article>
+    </div>
+  </div>
+</section>
+<section id="haldi-dusk" class="band" style="--bg:#140E0B;--sf:#1E1612;--s2:#2B201A;--ink:#F6ECDD;--mu:#C2B09B;--ac:#F0B44C;--ai:#1A0F08;--a2:#E8664A;--ok:#9BD29A;--wa:#F5C46B;--disp:'Fraunces Variable', 'Fraunces', Georgia, serif;--body:'Manrope Variable', 'Manrope', system-ui, sans-serif;color-scheme:dark">
+  <div class="wrap">
+    <div class="meta">
+      <p class="num">2 of 12 · dark · from Claude</p>
+      <h2>Haldi Dusk</h2>
+      <p class="mood">Tamarind-dark kitchen at night, turmeric light, chilli embers.</p>
+      <span class="pick" style="background:#F0B44C;color:#1A0F08">Runner-up for the video</span>
+      <p class="fonts">Fraunces / Manrope</p>
+      <ul class="sw"><li><span style="background:#140E0B"></span><b>bg</b><code>#140E0B</code></li><li><span style="background:#1E1612"></span><b>surface</b><code>#1E1612</code></li><li><span style="background:#2B201A"></span><b>surface-2</b><code>#2B201A</code></li><li><span style="background:#F6ECDD"></span><b>ink</b><code>#F6ECDD</code></li><li><span style="background:#C2B09B"></span><b>muted</b><code>#C2B09B</code></li><li><span style="background:#F0B44C"></span><b>accent</b><code>#F0B44C</code></li><li><span style="background:#E8664A"></span><b>accent-2</b><code>#E8664A</code></li><li><span style="background:#9BD29A"></span><b>success</b><code>#9BD29A</code></li><li><span style="background:#F5C46B"></span><b>warning</b><code>#F5C46B</code></li><li><span style="background:#FF8A7A"></span><b>danger</b><code>#FF8A7A</code></li></ul>
+      <ul class="cr"><li><span>Text on background</span><b class="ok">16.37 AA</b></li><li><span>Muted text on card</span><b class="ok">8.46 AA</b></li><li><span>Button text</span><b class="ok">10.16 AA</b></li></ul>
+    </div>
+    <div class="demo">
+      <article class="card">
+        <p class="kind"><span>03</span> Depends <i lang="te">కారం</i></p>
+        <h3>Red chilli powder</h3>
+        <p class="chip">◇ Not specified</p>
+        <p class="rule">No fixed number. Every brand has a different heat: if yours is hotter, use less.</p>
+        <blockquote>“Okko kampenidi okkolaa untundi. Ghaatu ekkuvaite takkuva veyyi.”<small>Every brand is different. If yours is hotter, use less. · Dadi</small></blockquote>
+        <div class="row"><span class="btn">▶ Hear Dadi explain</span><span class="ghost">Cook along</span></div>
+      </article>
+      <article class="card small">
+        <p class="kind" style="color:var(--a2)"><span>01</span> Ingredient</p>
+        <h3>Raw mango</h3>
+        <p class="qty">1 kg <span class="chip ok">✓ Confirmed · said aloud</span></p>
+      </article>
+    </div>
+  </div>
+</section>
+<section id="brass-dusk" class="band" style="--bg:#191E1B;--sf:#222B26;--s2:#303B33;--ink:#FCF3DE;--mu:#C1C8BC;--ac:#F2BE64;--ai:#191E1B;--a2:#94C8AC;--ok:#9CD8A6;--wa:#FFD793;--disp:'Newsreader Variable', 'Newsreader', Georgia, serif;--body:'DM Sans Variable', 'DM Sans', system-ui, sans-serif;color-scheme:dark">
+  <div class="wrap">
+    <div class="meta">
+      <p class="num">3 of 12 · dark · from Codex</p>
+      <h2>Brass at Dusk</h2>
+      <p class="mood">An evening kitchen lit by a single warm lamp.</p>
+      
+      <p class="fonts">Newsreader / DM Sans</p>
+      <ul class="sw"><li><span style="background:#191E1B"></span><b>bg</b><code>#191E1B</code></li><li><span style="background:#222B26"></span><b>surface</b><code>#222B26</code></li><li><span style="background:#303B33"></span><b>surface-2</b><code>#303B33</code></li><li><span style="background:#FCF3DE"></span><b>ink</b><code>#FCF3DE</code></li><li><span style="background:#C1C8BC"></span><b>muted</b><code>#C1C8BC</code></li><li><span style="background:#F2BE64"></span><b>accent</b><code>#F2BE64</code></li><li><span style="background:#94C8AC"></span><b>accent-2</b><code>#94C8AC</code></li><li><span style="background:#9CD8A6"></span><b>success</b><code>#9CD8A6</code></li><li><span style="background:#FFD793"></span><b>warning</b><code>#FFD793</code></li><li><span style="background:#FFA49B"></span><b>danger</b><code>#FFA49B</code></li></ul>
+      <ul class="cr"><li><span>Text on background</span><b class="ok">15.30 AA</b></li><li><span>Muted text on card</span><b class="ok">8.50 AA</b></li><li><span>Button text</span><b class="ok">9.92 AA</b></li></ul>
+    </div>
+    <div class="demo">
+      <article class="card">
+        <p class="kind"><span>03</span> Depends <i lang="te">కారం</i></p>
+        <h3>Red chilli powder</h3>
+        <p class="chip">◇ Not specified</p>
+        <p class="rule">No fixed number. Every brand has a different heat: if yours is hotter, use less.</p>
+        <blockquote>“Okko kampenidi okkolaa untundi. Ghaatu ekkuvaite takkuva veyyi.”<small>Every brand is different. If yours is hotter, use less. · Dadi</small></blockquote>
+        <div class="row"><span class="btn">▶ Hear Dadi explain</span><span class="ghost">Cook along</span></div>
+      </article>
+      <article class="card small">
+        <p class="kind" style="color:var(--a2)"><span>01</span> Ingredient</p>
+        <h3>Raw mango</h3>
+        <p class="qty">1 kg <span class="chip ok">✓ Confirmed · said aloud</span></p>
+      </article>
+    </div>
+  </div>
+</section>
+<section id="mango-leaf" class="band" style="--bg:#F2F6E9;--sf:#FDFEF9;--s2:#E2EBD5;--ink:#192E23;--mu:#4E6353;--ac:#225B42;--ai:#FFFFFF;--a2:#A24624;--ok:#326344;--wa:#835009;--disp:'Lora Variable', 'Lora', Georgia, serif;--body:'Atkinson Hyperlegible', system-ui, sans-serif;color-scheme:light">
+  <div class="wrap">
+    <div class="meta">
+      <p class="num">4 of 12 · light · from Codex</p>
+      <h2>Mango Leaf</h2>
+      <p class="mood">Fresh, botanical, quietly reassuring.</p>
+      
+      <p class="fonts">Lora / Atkinson Hyperlegible</p>
+      <ul class="sw"><li><span style="background:#F2F6E9"></span><b>bg</b><code>#F2F6E9</code></li><li><span style="background:#FDFEF9"></span><b>surface</b><code>#FDFEF9</code></li><li><span style="background:#E2EBD5"></span><b>surface-2</b><code>#E2EBD5</code></li><li><span style="background:#192E23"></span><b>ink</b><code>#192E23</code></li><li><span style="background:#4E6353"></span><b>muted</b><code>#4E6353</code></li><li><span style="background:#225B42"></span><b>accent</b><code>#225B42</code></li><li><span style="background:#A24624"></span><b>accent-2</b><code>#A24624</code></li><li><span style="background:#326344"></span><b>success</b><code>#326344</code></li><li><span style="background:#835009"></span><b>warning</b><code>#835009</code></li><li><span style="background:#AA3038"></span><b>danger</b><code>#AA3038</code></li></ul>
+      <ul class="cr"><li><span>Text on background</span><b class="ok">13.14 AA</b></li><li><span>Muted text on card</span><b class="ok">6.41 AA</b></li><li><span>Button text</span><b class="ok">7.95 AA</b></li></ul>
+    </div>
+    <div class="demo">
+      <article class="card">
+        <p class="kind"><span>03</span> Depends <i lang="te">కారం</i></p>
+        <h3>Red chilli powder</h3>
+        <p class="chip">◇ Not specified</p>
+        <p class="rule">No fixed number. Every brand has a different heat: if yours is hotter, use less.</p>
+        <blockquote>“Okko kampenidi okkolaa untundi. Ghaatu ekkuvaite takkuva veyyi.”<small>Every brand is different. If yours is hotter, use less. · Dadi</small></blockquote>
+        <div class="row"><span class="btn">▶ Hear Dadi explain</span><span class="ghost">Cook along</span></div>
+      </article>
+      <article class="card small">
+        <p class="kind" style="color:var(--a2)"><span>01</span> Ingredient</p>
+        <h3>Raw mango</h3>
+        <p class="qty">1 kg <span class="chip ok">✓ Confirmed · said aloud</span></p>
+      </article>
+    </div>
+  </div>
+</section>
+<section id="indigo-cotton" class="band" style="--bg:#F3F5FC;--sf:#FFFFFF;--s2:#E2E7F4;--ink:#172242;--mu:#50607C;--ac:#303F85;--ai:#FFFFFF;--a2:#A5453F;--ok:#21664D;--wa:#83520D;--disp:'Literata Variable', 'Literata', Georgia, serif;--body:'Inter Variable', 'Inter', system-ui, sans-serif;color-scheme:light">
+  <div class="wrap">
+    <div class="meta">
+      <p class="num">5 of 12 · light · from Codex</p>
+      <h2>Indigo Cotton</h2>
+      <p class="mood">An heirloom textile translated into editorial design.</p>
+      
+      <p class="fonts">Literata / Inter</p>
+      <ul class="sw"><li><span style="background:#F3F5FC"></span><b>bg</b><code>#F3F5FC</code></li><li><span style="background:#FFFFFF"></span><b>surface</b><code>#FFFFFF</code></li><li><span style="background:#E2E7F4"></span><b>surface-2</b><code>#E2E7F4</code></li><li><span style="background:#172242"></span><b>ink</b><code>#172242</code></li><li><span style="background:#50607C"></span><b>muted</b><code>#50607C</code></li><li><span style="background:#303F85"></span><b>accent</b><code>#303F85</code></li><li><span style="background:#A5453F"></span><b>accent-2</b><code>#A5453F</code></li><li><span style="background:#21664D"></span><b>success</b><code>#21664D</code></li><li><span style="background:#83520D"></span><b>warning</b><code>#83520D</code></li><li><span style="background:#AC2539"></span><b>danger</b><code>#AC2539</code></li></ul>
+      <ul class="cr"><li><span>Text on background</span><b class="ok">14.34 AA</b></li><li><span>Muted text on card</span><b class="ok">6.35 AA</b></li><li><span>Button text</span><b class="ok">9.65 AA</b></li></ul>
+    </div>
+    <div class="demo">
+      <article class="card">
+        <p class="kind"><span>03</span> Depends <i lang="te">కారం</i></p>
+        <h3>Red chilli powder</h3>
+        <p class="chip">◇ Not specified</p>
+        <p class="rule">No fixed number. Every brand has a different heat: if yours is hotter, use less.</p>
+        <blockquote>“Okko kampenidi okkolaa untundi. Ghaatu ekkuvaite takkuva veyyi.”<small>Every brand is different. If yours is hotter, use less. · Dadi</small></blockquote>
+        <div class="row"><span class="btn">▶ Hear Dadi explain</span><span class="ghost">Cook along</span></div>
+      </article>
+      <article class="card small">
+        <p class="kind" style="color:var(--a2)"><span>01</span> Ingredient</p>
+        <h3>Raw mango</h3>
+        <p class="qty">1 kg <span class="chip ok">✓ Confirmed · said aloud</span></p>
+      </article>
+    </div>
+  </div>
+</section>
+<section id="kokum-velvet" class="band" style="--bg:#24131F;--sf:#321D2C;--s2:#45273B;--ink:#FFF0E9;--mu:#D8BCCD;--ac:#FFA3AD;--ai:#24131F;--a2:#EBC37B;--ok:#93D8BC;--wa:#FFCE82;--disp:'DM Serif Display', Georgia, serif;--body:'Manrope Variable', 'Manrope', system-ui, sans-serif;color-scheme:dark">
+  <div class="wrap">
+    <div class="meta">
+      <p class="num">6 of 12 · dark · from Codex</p>
+      <h2>Kokum Velvet</h2>
+      <p class="mood">Intimate, cinematic, almost a family documentary.</p>
+      
+      <p class="fonts">DM Serif Display / Manrope</p>
+      <ul class="sw"><li><span style="background:#24131F"></span><b>bg</b><code>#24131F</code></li><li><span style="background:#321D2C"></span><b>surface</b><code>#321D2C</code></li><li><span style="background:#45273B"></span><b>surface-2</b><code>#45273B</code></li><li><span style="background:#FFF0E9"></span><b>ink</b><code>#FFF0E9</code></li><li><span style="background:#D8BCCD"></span><b>muted</b><code>#D8BCCD</code></li><li><span style="background:#FFA3AD"></span><b>accent</b><code>#FFA3AD</code></li><li><span style="background:#EBC37B"></span><b>accent-2</b><code>#EBC37B</code></li><li><span style="background:#93D8BC"></span><b>success</b><code>#93D8BC</code></li><li><span style="background:#FFCE82"></span><b>warning</b><code>#FFCE82</code></li><li><span style="background:#FF927F"></span><b>danger</b><code>#FF927F</code></li></ul>
+      <ul class="cr"><li><span>Text on background</span><b class="ok">15.90 AA</b></li><li><span>Muted text on card</span><b class="ok">8.90 AA</b></li><li><span>Button text</span><b class="ok">9.34 AA</b></li></ul>
+    </div>
+    <div class="demo">
+      <article class="card">
+        <p class="kind"><span>03</span> Depends <i lang="te">కారం</i></p>
+        <h3>Red chilli powder</h3>
+        <p class="chip">◇ Not specified</p>
+        <p class="rule">No fixed number. Every brand has a different heat: if yours is hotter, use less.</p>
+        <blockquote>“Okko kampenidi okkolaa untundi. Ghaatu ekkuvaite takkuva veyyi.”<small>Every brand is different. If yours is hotter, use less. · Dadi</small></blockquote>
+        <div class="row"><span class="btn">▶ Hear Dadi explain</span><span class="ghost">Cook along</span></div>
+      </article>
+      <article class="card small">
+        <p class="kind" style="color:var(--a2)"><span>01</span> Ingredient</p>
+        <h3>Raw mango</h3>
+        <p class="qty">1 kg <span class="chip ok">✓ Confirmed · said aloud</span></p>
+      </article>
+    </div>
+  </div>
+</section>
+<section id="filter-coffee" class="band" style="--bg:#F4E7D6;--sf:#FFF8F0;--s2:#E8D5BE;--ink:#312218;--mu:#715849;--ac:#633B29;--ai:#FFFFFF;--a2:#1C6363;--ok:#336548;--wa:#82500A;--disp:'Fraunces Variable', 'Fraunces', Georgia, serif;--body:'DM Sans Variable', 'DM Sans', system-ui, sans-serif;color-scheme:light">
+  <div class="wrap">
+    <div class="meta">
+      <p class="num">7 of 12 · light · from Codex</p>
+      <h2>Filter Coffee</h2>
+      <p class="mood">A well-thumbed cookbook with softened edges.</p>
+      
+      <p class="fonts">Fraunces / DM Sans</p>
+      <ul class="sw"><li><span style="background:#F4E7D6"></span><b>bg</b><code>#F4E7D6</code></li><li><span style="background:#FFF8F0"></span><b>surface</b><code>#FFF8F0</code></li><li><span style="background:#E8D5BE"></span><b>surface-2</b><code>#E8D5BE</code></li><li><span style="background:#312218"></span><b>ink</b><code>#312218</code></li><li><span style="background:#715849"></span><b>muted</b><code>#715849</code></li><li><span style="background:#633B29"></span><b>accent</b><code>#633B29</code></li><li><span style="background:#1C6363"></span><b>accent-2</b><code>#1C6363</code></li><li><span style="background:#336548"></span><b>success</b><code>#336548</code></li><li><span style="background:#82500A"></span><b>warning</b><code>#82500A</code></li><li><span style="background:#A32D2A"></span><b>danger</b><code>#A32D2A</code></li></ul>
+      <ul class="cr"><li><span>Text on background</span><b class="ok">12.57 AA</b></li><li><span>Muted text on card</span><b class="ok">6.24 AA</b></li><li><span>Button text</span><b class="ok">9.60 AA</b></li></ul>
+    </div>
+    <div class="demo">
+      <article class="card">
+        <p class="kind"><span>03</span> Depends <i lang="te">కారం</i></p>
+        <h3>Red chilli powder</h3>
+        <p class="chip">◇ Not specified</p>
+        <p class="rule">No fixed number. Every brand has a different heat: if yours is hotter, use less.</p>
+        <blockquote>“Okko kampenidi okkolaa untundi. Ghaatu ekkuvaite takkuva veyyi.”<small>Every brand is different. If yours is hotter, use less. · Dadi</small></blockquote>
+        <div class="row"><span class="btn">▶ Hear Dadi explain</span><span class="ghost">Cook along</span></div>
+      </article>
+      <article class="card small">
+        <p class="kind" style="color:var(--a2)"><span>01</span> Ingredient</p>
+        <h3>Raw mango</h3>
+        <p class="qty">1 kg <span class="chip ok">✓ Confirmed · said aloud</span></p>
+      </article>
+    </div>
+  </div>
+</section>
+<section id="coastal-teal" class="band" style="--bg:#0E262B;--sf:#15343A;--s2:#20444B;--ink:#EBFAF6;--mu:#B1CFCE;--ac:#7EDAD0;--ai:#0E262B;--a2:#FFAB7F;--ok:#A4DC97;--wa:#FFCC77;--disp:'Alegreya Variable', 'Alegreya', Georgia, serif;--body:'Figtree Variable', 'Figtree', system-ui, sans-serif;color-scheme:dark">
+  <div class="wrap">
+    <div class="meta">
+      <p class="num">8 of 12 · dark · from Codex</p>
+      <h2>Coastal Teal</h2>
+      <p class="mood">Contemporary, atmospheric, excellent for video.</p>
+      
+      <p class="fonts">Alegreya / Figtree</p>
+      <ul class="sw"><li><span style="background:#0E262B"></span><b>bg</b><code>#0E262B</code></li><li><span style="background:#15343A"></span><b>surface</b><code>#15343A</code></li><li><span style="background:#20444B"></span><b>surface-2</b><code>#20444B</code></li><li><span style="background:#EBFAF6"></span><b>ink</b><code>#EBFAF6</code></li><li><span style="background:#B1CFCE"></span><b>muted</b><code>#B1CFCE</code></li><li><span style="background:#7EDAD0"></span><b>accent</b><code>#7EDAD0</code></li><li><span style="background:#FFAB7F"></span><b>accent-2</b><code>#FFAB7F</code></li><li><span style="background:#A4DC97"></span><b>success</b><code>#A4DC97</code></li><li><span style="background:#FFCC77"></span><b>warning</b><code>#FFCC77</code></li><li><span style="background:#FF9990"></span><b>danger</b><code>#FF9990</code></li></ul>
+      <ul class="cr"><li><span>Text on background</span><b class="ok">14.68 AA</b></li><li><span>Muted text on card</span><b class="ok">8.01 AA</b></li><li><span>Button text</span><b class="ok">9.64 AA</b></li></ul>
+    </div>
+    <div class="demo">
+      <article class="card">
+        <p class="kind"><span>03</span> Depends <i lang="te">కారం</i></p>
+        <h3>Red chilli powder</h3>
+        <p class="chip">◇ Not specified</p>
+        <p class="rule">No fixed number. Every brand has a different heat: if yours is hotter, use less.</p>
+        <blockquote>“Okko kampenidi okkolaa untundi. Ghaatu ekkuvaite takkuva veyyi.”<small>Every brand is different. If yours is hotter, use less. · Dadi</small></blockquote>
+        <div class="row"><span class="btn">▶ Hear Dadi explain</span><span class="ghost">Cook along</span></div>
+      </article>
+      <article class="card small">
+        <p class="kind" style="color:var(--a2)"><span>01</span> Ingredient</p>
+        <h3>Raw mango</h3>
+        <p class="qty">1 kg <span class="chip ok">✓ Confirmed · said aloud</span></p>
+      </article>
+    </div>
+  </div>
+</section>
+<section id="marigold" class="band" style="--bg:#FFF4CF;--sf:#FFFBEF;--s2:#F6E5AC;--ink:#321D39;--mu:#6E5662;--ac:#692E60;--ai:#FFFFFF;--a2:#865507;--ok:#29624A;--wa:#89480B;--disp:'Newsreader Variable', 'Newsreader', Georgia, serif;--body:'Inter Variable', 'Inter', system-ui, sans-serif;color-scheme:light">
+  <div class="wrap">
+    <div class="meta">
+      <p class="num">9 of 12 · light · from Codex</p>
+      <h2>Marigold</h2>
+      <p class="mood">Optimistic, celebratory, slightly more playful.</p>
+      
+      <p class="fonts">Newsreader / Inter</p>
+      <ul class="sw"><li><span style="background:#FFF4CF"></span><b>bg</b><code>#FFF4CF</code></li><li><span style="background:#FFFBEF"></span><b>surface</b><code>#FFFBEF</code></li><li><span style="background:#F6E5AC"></span><b>surface-2</b><code>#F6E5AC</code></li><li><span style="background:#321D39"></span><b>ink</b><code>#321D39</code></li><li><span style="background:#6E5662"></span><b>muted</b><code>#6E5662</code></li><li><span style="background:#692E60"></span><b>accent</b><code>#692E60</code></li><li><span style="background:#865507"></span><b>accent-2</b><code>#865507</code></li><li><span style="background:#29624A"></span><b>success</b><code>#29624A</code></li><li><span style="background:#89480B"></span><b>warning</b><code>#89480B</code></li><li><span style="background:#A91C3B"></span><b>danger</b><code>#A91C3B</code></li></ul>
+      <ul class="cr"><li><span>Text on background</span><b class="ok">13.93 AA</b></li><li><span>Muted text on card</span><b class="ok">6.40 AA</b></li><li><span>Button text</span><b class="ok">9.72 AA</b></li></ul>
+    </div>
+    <div class="demo">
+      <article class="card">
+        <p class="kind"><span>03</span> Depends <i lang="te">కారం</i></p>
+        <h3>Red chilli powder</h3>
+        <p class="chip">◇ Not specified</p>
+        <p class="rule">No fixed number. Every brand has a different heat: if yours is hotter, use less.</p>
+        <blockquote>“Okko kampenidi okkolaa untundi. Ghaatu ekkuvaite takkuva veyyi.”<small>Every brand is different. If yours is hotter, use less. · Dadi</small></blockquote>
+        <div class="row"><span class="btn">▶ Hear Dadi explain</span><span class="ghost">Cook along</span></div>
+      </article>
+      <article class="card small">
+        <p class="kind" style="color:var(--a2)"><span>01</span> Ingredient</p>
+        <h3>Raw mango</h3>
+        <p class="qty">1 kg <span class="chip ok">✓ Confirmed · said aloud</span></p>
+      </article>
+    </div>
+  </div>
+</section>
+<section id="jaadi-clay" class="band" style="--bg:#F7EEE6;--sf:#FFFAF5;--s2:#EBDACB;--ink:#2E1A12;--mu:#6B5040;--ac:#9C3D1F;--ai:#FFFFFF;--a2:#2F5D62;--ok:#2E6A45;--wa:#7F5100;--disp:'Playfair Display Variable', 'Playfair Display', Georgia, serif;--body:'DM Sans Variable', 'DM Sans', system-ui, sans-serif;color-scheme:light">
+  <div class="wrap">
+    <div class="meta">
+      <p class="num">10 of 12 · light · from Claude</p>
+      <h2>Jaadi Clay</h2>
+      <p class="mood">Glazed pickle jar, terracotta, cotton-tied lids.</p>
+      
+      <p class="fonts">Playfair Display / DM Sans</p>
+      <ul class="sw"><li><span style="background:#F7EEE6"></span><b>bg</b><code>#F7EEE6</code></li><li><span style="background:#FFFAF5"></span><b>surface</b><code>#FFFAF5</code></li><li><span style="background:#EBDACB"></span><b>surface-2</b><code>#EBDACB</code></li><li><span style="background:#2E1A12"></span><b>ink</b><code>#2E1A12</code></li><li><span style="background:#6B5040"></span><b>muted</b><code>#6B5040</code></li><li><span style="background:#9C3D1F"></span><b>accent</b><code>#9C3D1F</code></li><li><span style="background:#2F5D62"></span><b>accent-2</b><code>#2F5D62</code></li><li><span style="background:#2E6A45"></span><b>success</b><code>#2E6A45</code></li><li><span style="background:#7F5100"></span><b>warning</b><code>#7F5100</code></li><li><span style="background:#9E1F33"></span><b>danger</b><code>#9E1F33</code></li></ul>
+      <ul class="cr"><li><span>Text on background</span><b class="ok">14.40 AA</b></li><li><span>Muted text on card</span><b class="ok">7.11 AA</b></li><li><span>Button text</span><b class="ok">6.77 AA</b></li></ul>
+    </div>
+    <div class="demo">
+      <article class="card">
+        <p class="kind"><span>03</span> Depends <i lang="te">కారం</i></p>
+        <h3>Red chilli powder</h3>
+        <p class="chip">◇ Not specified</p>
+        <p class="rule">No fixed number. Every brand has a different heat: if yours is hotter, use less.</p>
+        <blockquote>“Okko kampenidi okkolaa untundi. Ghaatu ekkuvaite takkuva veyyi.”<small>Every brand is different. If yours is hotter, use less. · Dadi</small></blockquote>
+        <div class="row"><span class="btn">▶ Hear Dadi explain</span><span class="ghost">Cook along</span></div>
+      </article>
+      <article class="card small">
+        <p class="kind" style="color:var(--a2)"><span>01</span> Ingredient</p>
+        <h3>Raw mango</h3>
+        <p class="qty">1 kg <span class="chip ok">✓ Confirmed · said aloud</span></p>
+      </article>
+    </div>
+  </div>
+</section>
+<section id="banana-leaf-night" class="band" style="--bg:#0D1A12;--sf:#14251A;--s2:#1E3426;--ink:#EEF5E6;--mu:#AFC2A9;--ac:#E9C46A;--ai:#0D1A12;--a2:#F28B66;--ok:#9DDB8A;--wa:#F2CF7A;--disp:'Instrument Serif', Georgia, serif;--body:'Figtree Variable', 'Figtree', system-ui, sans-serif;color-scheme:dark">
+  <div class="wrap">
+    <div class="meta">
+      <p class="num">11 of 12 · dark · from Claude</p>
+      <h2>Banana Leaf Night</h2>
+      <p class="mood">A meal served on a leaf, lamplight on deep green.</p>
+      
+      <p class="fonts">Instrument Serif / Figtree</p>
+      <ul class="sw"><li><span style="background:#0D1A12"></span><b>bg</b><code>#0D1A12</code></li><li><span style="background:#14251A"></span><b>surface</b><code>#14251A</code></li><li><span style="background:#1E3426"></span><b>surface-2</b><code>#1E3426</code></li><li><span style="background:#EEF5E6"></span><b>ink</b><code>#EEF5E6</code></li><li><span style="background:#AFC2A9"></span><b>muted</b><code>#AFC2A9</code></li><li><span style="background:#E9C46A"></span><b>accent</b><code>#E9C46A</code></li><li><span style="background:#F28B66"></span><b>accent-2</b><code>#F28B66</code></li><li><span style="background:#9DDB8A"></span><b>success</b><code>#9DDB8A</code></li><li><span style="background:#F2CF7A"></span><b>warning</b><code>#F2CF7A</code></li><li><span style="background:#FF9A8A"></span><b>danger</b><code>#FF9A8A</code></li></ul>
+      <ul class="cr"><li><span>Text on background</span><b class="ok">16.05 AA</b></li><li><span>Muted text on card</span><b class="ok">8.49 AA</b></li><li><span>Button text</span><b class="ok">10.71 AA</b></li></ul>
+    </div>
+    <div class="demo">
+      <article class="card">
+        <p class="kind"><span>03</span> Depends <i lang="te">కారం</i></p>
+        <h3>Red chilli powder</h3>
+        <p class="chip">◇ Not specified</p>
+        <p class="rule">No fixed number. Every brand has a different heat: if yours is hotter, use less.</p>
+        <blockquote>“Okko kampenidi okkolaa untundi. Ghaatu ekkuvaite takkuva veyyi.”<small>Every brand is different. If yours is hotter, use less. · Dadi</small></blockquote>
+        <div class="row"><span class="btn">▶ Hear Dadi explain</span><span class="ghost">Cook along</span></div>
+      </article>
+      <article class="card small">
+        <p class="kind" style="color:var(--a2)"><span>01</span> Ingredient</p>
+        <h3>Raw mango</h3>
+        <p class="qty">1 kg <span class="chip ok">✓ Confirmed · said aloud</span></p>
+      </article>
+    </div>
+  </div>
+</section>
+<section id="steel-saffron" class="band" style="--bg:#F4F4F2;--sf:#FFFFFF;--s2:#E6E6E2;--ink:#1B1C1E;--mu:#55585E;--ac:#B4400F;--ai:#FFFFFF;--a2:#2B4C7E;--ok:#1F6B45;--wa:#7E5300;--disp:'Instrument Serif', Georgia, serif;--body:'Inter Variable', 'Inter', system-ui, sans-serif;color-scheme:light">
+  <div class="wrap">
+    <div class="meta">
+      <p class="num">12 of 12 · light · from Claude</p>
+      <h2>Steel &amp; Saffron</h2>
+      <p class="mood">Steel tiffin, saffron thread: modern and minimal.</p>
+      
+      <p class="fonts">Instrument Serif / Inter</p>
+      <ul class="sw"><li><span style="background:#F4F4F2"></span><b>bg</b><code>#F4F4F2</code></li><li><span style="background:#FFFFFF"></span><b>surface</b><code>#FFFFFF</code></li><li><span style="background:#E6E6E2"></span><b>surface-2</b><code>#E6E6E2</code></li><li><span style="background:#1B1C1E"></span><b>ink</b><code>#1B1C1E</code></li><li><span style="background:#55585E"></span><b>muted</b><code>#55585E</code></li><li><span style="background:#B4400F"></span><b>accent</b><code>#B4400F</code></li><li><span style="background:#2B4C7E"></span><b>accent-2</b><code>#2B4C7E</code></li><li><span style="background:#1F6B45"></span><b>success</b><code>#1F6B45</code></li><li><span style="background:#7E5300"></span><b>warning</b><code>#7E5300</code></li><li><span style="background:#A31E2E"></span><b>danger</b><code>#A31E2E</code></li></ul>
+      <ul class="cr"><li><span>Text on background</span><b class="ok">15.49 AA</b></li><li><span>Muted text on card</span><b class="ok">7.13 AA</b></li><li><span>Button text</span><b class="ok">5.71 AA</b></li></ul>
+    </div>
+    <div class="demo">
+      <article class="card">
+        <p class="kind"><span>03</span> Depends <i lang="te">కారం</i></p>
+        <h3>Red chilli powder</h3>
+        <p class="chip">◇ Not specified</p>
+        <p class="rule">No fixed number. Every brand has a different heat: if yours is hotter, use less.</p>
+        <blockquote>“Okko kampenidi okkolaa untundi. Ghaatu ekkuvaite takkuva veyyi.”<small>Every brand is different. If yours is hotter, use less. · Dadi</small></blockquote>
+        <div class="row"><span class="btn">▶ Hear Dadi explain</span><span class="ghost">Cook along</span></div>
+      </article>
+      <article class="card small">
+        <p class="kind" style="color:var(--a2)"><span>01</span> Ingredient</p>
+        <h3>Raw mango</h3>
+        <p class="qty">1 kg <span class="chip ok">✓ Confirmed · said aloud</span></p>
+      </article>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap">8 palettes from the Codex (GPT-6.3-Astra) design review, 4 by Claude. Source of truth: frontend/src/lib/palettes.ts.</div></footer>
+</body>
+</html>

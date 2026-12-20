@@ -1,0 +1,352 @@
+[
+ {
+  "id": "g01",
+  "speaker": "G",
+  "cue_in": 174,
+  "cue_out": 258,
+  "slot_s": 3.5,
+  "voice_s": 3.31,
+  "fits": true,
+  "caption": "Dadi, whenever I eat Andhra food in Mumbai,"
+ },
+ {
+  "id": "g02",
+  "speaker": "G",
+  "cue_in": 258,
+  "cue_out": 306,
+  "slot_s": 2.0,
+  "voice_s": 1.11,
+  "fits": true,
+  "caption": "I miss your Avakaya."
+ },
+ {
+  "id": "g03",
+  "speaker": "G",
+  "cue_in": 306,
+  "cue_out": 378,
+  "slot_s": 3.0,
+  "voice_s": 2.01,
+  "fits": true,
+  "caption": "No bottle I buy tastes like yours."
+ },
+ {
+  "id": "g04",
+  "speaker": "G",
+  "cue_in": 378,
+  "cue_out": 426,
+  "slot_s": 2.0,
+  "voice_s": 1.15,
+  "fits": true,
+  "caption": "Teach me your recipe."
+ },
+ {
+  "id": "g05",
+  "speaker": "G",
+  "cue_in": 438,
+  "cue_out": 498,
+  "slot_s": 2.5,
+  "voice_s": 2.06,
+  "fits": true,
+  "caption": "Aavapindi… which one’s that?"
+ },
+ {
+  "id": "g06",
+  "speaker": "G",
+  "cue_in": 516,
+  "cue_out": 552,
+  "slot_s": 1.5,
+  "voice_s": 0.88,
+  "fits": true,
+  "caption": "How much chilli?"
+ },
+ {
+  "id": "d01",
+  "speaker": "DADI",
+  "cue_in": 570,
+  "cue_out": 606,
+  "slot_s": 1.5,
+  "voice_s": 0.87,
+  "fits": true,
+  "caption": "Depends on the heat."
+ },
+ {
+  "id": "d02",
+  "speaker": "DADI",
+  "cue_in": 648,
+  "cue_out": 684,
+  "slot_s": 1.5,
+  "voice_s": 1.38,
+  "fits": true,
+  "caption": "By feel, dear."
+ },
+ {
+  "id": "n01",
+  "speaker": "ANDREV",
+  "cue_in": 744,
+  "cue_out": 798,
+  "slot_s": 2.25,
+  "voice_s": 1.85,
+  "fits": true,
+  "caption": "Some recipes aren’t written in grams."
+ },
+ {
+  "id": "n02",
+  "speaker": "ANDREV",
+  "cue_in": 798,
+  "cue_out": 840,
+  "slot_s": 1.75,
+  "voice_s": 1.59,
+  "fits": true,
+  "caption": "Introducing MemReplit."
+ },
+ {
+  "id": "n03",
+  "speaker": "ANDREV",
+  "cue_in": 840,
+  "cue_out": 936,
+  "slot_s": 4.0,
+  "voice_s": 3.29,
+  "fits": true,
+  "caption": "A cooking video becomes|recipe cards with matching clips."
+ },
+ {
+  "id": "d03",
+  "speaker": "DADI",
+  "cue_in": 966,
+  "cue_out": 1010,
+  "slot_s": 1.83,
+  "voice_s": 1.72,
+  "fits": true,
+  "caption": "What’s this, a film shoot?"
+ },
+ {
+  "id": "g07",
+  "speaker": "G",
+  "cue_in": 1014,
+  "cue_out": 1050,
+  "slot_s": 1.5,
+  "voice_s": 1.41,
+  "fits": true,
+  "caption": "Keep talking, Dadi."
+ },
+ {
+  "id": "g08",
+  "speaker": "G",
+  "cue_in": 1074,
+  "cue_out": 1134,
+  "slot_s": 2.5,
+  "voice_s": 1.77,
+  "fits": true,
+  "caption": "That’s one kilo of mango."
+ },
+ {
+  "id": "d04",
+  "speaker": "DADI",
+  "cue_in": 1158,
+  "cue_out": 1218,
+  "slot_s": 2.5,
+  "voice_s": 2.21,
+  "fits": true,
+  "caption": "This is aavapindi. Mustard powder."
+ },
+ {
+  "id": "g09",
+  "speaker": "G",
+  "cue_in": 1236,
+  "cue_out": 1284,
+  "slot_s": 2.0,
+  "voice_s": 1.12,
+  "fits": true,
+  "caption": "What if mine’s hotter?"
+ },
+ {
+  "id": "d05",
+  "speaker": "DADI",
+  "cue_in": 1296,
+  "cue_out": 1404,
+  "slot_s": 4.5,
+  "voice_s": 4.18,
+  "fits": true,
+  "caption": "Every brand is different.|If yours is hotter, use less."
+ },
+ {
+  "id": "d06",
+  "speaker": "DADI",
+  "cue_in": 1470,
+  "cue_out": 1578,
+  "slot_s": 4.5,
+  "voice_s": 3.68,
+  "fits": true,
+  "caption": "Now, taati bellam: palm jaggery.|Grated, right after the chilli."
+ },
+ {
+  "id": "d07",
+  "speaker": "DADI",
+  "cue_in": 1590,
+  "cue_out": 1650,
+  "slot_s": 2.5,
+  "voice_s": 1.68,
+  "fits": true,
+  "caption": "Every piece should be coated."
+ },
+ {
+  "id": "a01",
+  "speaker": "ANDREV",
+  "cue_in": 1662,
+  "cue_out": 1746,
+  "slot_s": 3.5,
+  "voice_s": 2.43,
+  "fits": true,
+  "caption": "She uploads the cooking video to MemReplit."
+ },
+ {
+  "id": "a02",
+  "speaker": "ANDREV",
+  "cue_in": 1752,
+  "cue_out": 1820,
+  "slot_s": 2.83,
+  "voice_s": 2.77,
+  "fits": true,
+  "caption": "Amazon Transcribe hears|the Telugu and the English."
+ },
+ {
+  "id": "a03",
+  "speaker": "ANDREV",
+  "cue_in": 1826,
+  "cue_out": 1914,
+  "slot_s": 3.67,
+  "voice_s": 3.02,
+  "fits": true,
+  "caption": "Amazon Bedrock turns her words|into recipe cards."
+ },
+ {
+  "id": "a04",
+  "speaker": "ANDREV",
+  "cue_in": 1922,
+  "cue_out": 2010,
+  "slot_s": 3.67,
+  "voice_s": 1.94,
+  "fits": true,
+  "caption": "An amount appears|only if someone said it."
+ },
+ {
+  "id": "a05",
+  "speaker": "ANDREV",
+  "cue_in": 2016,
+  "cue_out": 2062,
+  "slot_s": 1.92,
+  "voice_s": 1.54,
+  "fits": true,
+  "caption": "Each card keeps her own clip."
+ },
+ {
+  "id": "a06",
+  "speaker": "ANDREV",
+  "cue_in": 2138,
+  "cue_out": 2182,
+  "slot_s": 1.83,
+  "voice_s": 1.11,
+  "fits": true,
+  "caption": "Even her secret step."
+ },
+ {
+  "id": "a07",
+  "speaker": "ANDREV",
+  "cue_in": 2402,
+  "cue_out": 2470,
+  "slot_s": 2.83,
+  "voice_s": 2.29,
+  "fits": true,
+  "caption": "Months later,|she opens the same recipe."
+ },
+ {
+  "id": "g10",
+  "speaker": "G",
+  "cue_in": 2478,
+  "cue_out": 2532,
+  "slot_s": 2.25,
+  "voice_s": 1.82,
+  "fits": true,
+  "caption": "My chilli powder is stronger."
+ },
+ {
+  "id": "g11",
+  "speaker": "G",
+  "cue_in": 2532,
+  "cue_out": 2610,
+  "slot_s": 3.25,
+  "voice_s": 2.37,
+  "fits": true,
+  "caption": "What did Dadi say about adjusting it?"
+ },
+ {
+  "id": "a08",
+  "speaker": "ANDREV",
+  "cue_in": 2834,
+  "cue_out": 2890,
+  "slot_s": 2.33,
+  "voice_s": 1.79,
+  "fits": true,
+  "caption": "Then she plays Dadi’s own words."
+ },
+ {
+  "id": "g12",
+  "speaker": "G",
+  "cue_in": 3240,
+  "cue_out": 3312,
+  "slot_s": 3.0,
+  "voice_s": 2.8,
+  "fits": true,
+  "caption": "I did it. Just like Dadi’s."
+ },
+ {
+  "id": "n04",
+  "speaker": "ANDREV",
+  "cue_in": 3312,
+  "cue_out": 3408,
+  "slot_s": 4.0,
+  "voice_s": 2.59,
+  "fits": true,
+  "caption": "A cooking session becomes|a recipe you can revisit."
+ },
+ {
+  "id": "n05",
+  "speaker": "ANDREV",
+  "cue_in": 3414,
+  "cue_out": 3522,
+  "slot_s": 4.5,
+  "voice_s": 3.26,
+  "fits": true,
+  "caption": "This AWS job transcribed|the video we uploaded."
+ },
+ {
+  "id": "n06",
+  "speaker": "ANDREV",
+  "cue_in": 3528,
+  "cue_out": 3624,
+  "slot_s": 4.0,
+  "voice_s": 1.86,
+  "fits": true,
+  "caption": "Here’s when Dadi said|to use less chilli."
+ },
+ {
+  "id": "n07",
+  "speaker": "ANDREV",
+  "cue_in": 3696,
+  "cue_out": 3804,
+  "slot_s": 4.5,
+  "voice_s": 2.64,
+  "fits": true,
+  "caption": "That’s the moment her granddaughter|played back in Mumbai."
+ },
+ {
+  "id": "n08",
+  "speaker": "ANDREV",
+  "cue_in": 3840,
+  "cue_out": 3936,
+  "slot_s": 4.0,
+  "voice_s": 3.6,
+  "fits": true,
+  "caption": "Andaaz Se. Generations apart.|One taste of home."
+ }
+]

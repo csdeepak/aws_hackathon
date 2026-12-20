@@ -86,7 +86,7 @@ def slate(kind, text):
 
 # (film in, film out, segment)
 TIMELINE = [
-    (0, 96, clip("S01-r1.mp4", 24, 120)),
+    (0, 96, clip("S01-r1.mp4", 0, 96)),           # Codex: lowered gaze first
     (96, 168, clip("S02-r2-t1.mp4", 12, 84)),
     (168, 288, clip("S03-r1-t2.mp4", 12, 132)),
     (288, 432, clip("S04-r1-t2.mp4", 0, 144)),       # A = 132 (focus lands on the notebook)
@@ -95,7 +95,7 @@ TIMELINE = [
     (696, 744, clip("S07-r1.mp4", 12, 60)),
     (744, 936, clip("r06/r06-wide.mp4", 0, 192)),       # R06 widens to reveal the secret line, then holds
     (936, 960, ("title",)),
-    (960, 1056, clip("S08-r1-t2.mp4", 12, 108)),     # B = 96 target
+    (960, 1056, clip("S08-r1-t2.mp4", 74, 170)),     # Codex: whole tripod foot, phone back only
     (1056, 1656, ("input",)),
     (1656, 1752, slate("APP", "Real file selection, submit\nand acknowledgement · 4 s")),
     (1752, 1824, slate("APP", "Actual saved title and open · 3 s\nMark “After processing”")),
@@ -115,7 +115,7 @@ TIMELINE = [
     (3072, 3120, clip("M03-r2-t1.mp4", 18, 66)),      # F = 18 (first shavings enter)
     (3120, 3144, clip("I06-r1-t2.mp4", 48, 72)),      # I06 match [T-24,T)
     (3144, 3192, clip("M04-r2-t1.mp4", 72, 120)),     # M04 match [T',T'+48)
-    (3192, 3240, clip("M05-r1.mp4", 12, 60)),         # E = 24 target
+    (3192, 3240, clip("M05-r1.mp4", 126, 174)),       # Codex: sealed lips, soft smile
     (3240, 3312, clip("M06-r1-t2.mp4", 12, 84)),
     (3312, 3408, slate("APP", "Actual saved title, steps\nand replay controls · 4 s")),
     (3408, 3528, slate("AWS", "Actual service, operation and input ID · 5 s")),
@@ -141,6 +141,17 @@ LABELS = [
     (1464, 1584, "తాటి బెల్లం", "card_te"),
     (2328, 2400, "A few months later · Mumbai", "card"),
     (3192, 3240, "Later", "card"),
+]
+# App replays: the player plays the uploaded input, so the replay sound is
+# that file's own audio. (film frame in, input second in, input second out)
+REPLAYS = [(2064, 4.0, 7.0), (2184, 16.0, 22.0), (2892, 9.5, 15.0)]
+# replay subtitles from the pack's cue sheet (film frames)
+REPLAY_CAPS = [
+    (2070, 2130, "This is aavapindi. Mustard powder."),
+    (2214, 2268, "Now, taati bellam: palm jaggery."),
+    (2268, 2322, "Grated, right after the chilli."),
+    (2904, 2952, "Every brand is different."),
+    (2952, 3012, "If yours is hotter, use less."),
 ]
 # lines voiced inside the input file, or spoken into the real app later
 FROM_INPUT = set(INPUT_VOICES)
@@ -228,21 +239,23 @@ def title_png(path):
 
 
 def endcard_png(path):
-    """Typeset Andaaz Se wordmark on warm dark ground, matching the title."""
+    """End card: the app's name, MemReplit, under the film's line Andaaz Se."""
     im = Image.new("RGB", (W, H), (26, 20, 16))
     dr = ImageDraw.Draw(im)
     gold, soft = (232, 192, 120), (176, 150, 118)
-    f1, f2 = font(FONT_TITLE, 150), font(FONT_TITLE, 46)
-    word = "Andaaz Se"
-    w = dr.textlength(word, font=f1)
-    dr.text(((W - w) / 2, 395), word, font=f1, fill=gold)
+    f1, f1i, f2 = font(FONT_TITLE, 140), font("C:/Windows/Fonts/georgiai.ttf", 140), font(FONT_TITLE, 46)
+    a, b = "Mem", "Replit"
+    wa, wb = dr.textlength(a, font=f1), dr.textlength(b, font=f1i)
+    x = (W - wa - wb) / 2
+    dr.text((x, 395), a, font=f1, fill=(240, 228, 210))
+    dr.text((x + wa, 395), b, font=f1i, fill=(205, 92, 70))
     y = 590
     dr.line([(W / 2 - 170, y), (W / 2 - 22, y)], fill=soft, width=2)
     dr.line([(W / 2 + 22, y), (W / 2 + 170, y)], fill=soft, width=2)
     dr.ellipse([W / 2 - 7, y - 7, W / 2 + 7, y + 7], fill=(173, 52, 34))
-    tag = "by feel"
+    tag = "Andaaz Se · by feel"
     w = dr.textlength(tag, font=f2)
-    dr.text(((W - w) / 2, 620), tag, font=f2, fill=soft)
+    dr.text(((W - w) / 2, 620), tag, font=f2, fill=gold)
     im.save(path)
 
 
@@ -306,6 +319,12 @@ def build_rough(root: Path, input_file: Path) -> Path:
         w, h = text_png(png, cap, 44, pad=14)
         ovl.append((png, (W - w) // 2, H - h - 60, r["cue_in"], r["cue_out"]))
         srt.append((r["cue_in"], r["cue_out"], cap))
+    for k, (a, b, cap) in enumerate(REPLAY_CAPS):
+        png = tmp / f"rcap{k:02d}.png"
+        w, h = text_png(png, cap, 44, pad=14)
+        ovl.append((png, (W - w) // 2, H - h - 60, a, b))
+        srt.append((a, b, cap))
+    srt.sort()
     # Merge every overlay into one transparent track: one full-frame RGBA
     # image per interval where the set of visible overlays doesn't change.
     cuts = sorted({0, 3960, *[o[3] for o in ovl], *[o[4] for o in ovl]})
@@ -339,6 +358,10 @@ def build_rough(root: Path, input_file: Path) -> Path:
             continue
         ains += ["-i", str(root / "voices" / f"{r['id']}.wav")]
         af.append(f"[{k}:a]adelay={int(round(r['cue_in'] / FPS * 1000))}:all=1[a{k}]")
+        k += 1
+    for fin, a, b in REPLAYS:
+        ains += ["-i", str(input_file)]
+        af.append(f"[{k}:a]atrim={a}:{b},asetpts=PTS-STARTPTS,adelay={int(round(fin / FPS * 1000))}:all=1[a{k}]")
         k += 1
     for name in ("music", "room", "spoon"):
         wav = root / "sound" / f"{name}.wav"

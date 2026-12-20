@@ -1,5 +1,7 @@
 # Andaaz Se · Dadi's Avakaya · demo script and app clip list
 
+**Film:** *Andaaz Se* (the story and title). **App on screen:** **MemReplit** (`memreplit/` on branch `ui/andaaz-se-frontend`). Andrev introduces the app by name; the end card shows MemReplit under "Andaaz Se · by feel".
+
 **Film:** 2:45 (165 s, 3,960 frames at 24 fps), under the 3:00 limit. Story first, product second, AWS last.
 
 **Voices (AI):**
@@ -18,6 +20,8 @@
 
 ## Part A · The full script
 
+Every replay's sound is the uploaded clip's own audio, exactly what the app's player plays. The assistant's answer is the one slot left for the real recording.
+
 `→` gives the English subtitle for a Telugu line. `/` is a caption break.
 
 ### 1 · The blank in the notebook · 0:00–0:40
@@ -30,7 +34,7 @@
 | 0:18–0:21 | G's view: focus shifts between two spice bowls. | **G** (to herself): "Aavapindi… which one's that?" |
 | 0:21–0:26 | The notebook page: *Aavapindi?* and below it *Chilli ___ g*. Her pen waits at the gap. | **G:** "How much chilli?" **Dadi:** "Kaaraanni batti." → *Depends on the heat.* |
 | 0:26–0:31 | Hold on the page. A beat of silence. Cut to Dadi's small smile. | **Dadi:** "Andaaz se, beta." → *By feel, dear.* |
-| 0:31–0:40 | The page widens: *Dadi's secret — when?* points at a rough brown edge of jaggery. The page becomes the title **ANDAAZ SE · by feel**, which holds alone for the last second. | **Andrev:** "Some recipes aren't written in grams. / Introducing Andaaz Se. / A cooking video becomes / recipe cards with matching clips." |
+| 0:31–0:40 | The page widens: *Dadi's secret — when?* points at a rough brown edge of jaggery. The page becomes the title **ANDAAZ SE · by feel**, which holds alone for the last second. | **Andrev:** "Some recipes aren't written in grams. / Introducing MemReplit. / A cooking video becomes / recipe cards with matching clips." |
 
 ### 2 · Keep talking, Dadi · 0:40–1:09 (this is the video uploaded to the app)
 
@@ -48,22 +52,22 @@
 
 | Time | What we see | What we hear |
 |---|---|---|
-| 1:09–1:13 | The cooking video is selected and submitted, and the app acknowledges it. | App sound |
-| 1:13–1:16 | *After processing.* The saved recipe title; open it. | — |
-| 1:16–1:20 | The recipe cards in order: ingredients, chilli, clip controls. | — |
-| 1:20–1:24 | The mango card holds on **1 kg**, the weight G said aloud. | — |
-| 1:24–1:29 | Open the mustard card's clip. It replays in the app. | **Dadi (replay in the app):** "Idi aavapindi. Mustard powder." |
-| 1:29–1:37 | The secret step card, then its clip: the chilli stops and the jaggery falls. | **Dadi (replay in the app):** "Ippudu taati bellam. / Kaaram vesina ventane, turimi veyyaali." |
+| 1:09–1:13 | The cooking video is selected and submitted, and the app acknowledges it. | **Andrev:** "She uploads the cooking video to MemReplit." |
+| 1:13–1:16 | *After processing.* The saved recipe title; open it. | **Andrev:** "Amazon Transcribe hears the Telugu and the English." |
+| 1:16–1:20 | The recipe cards in order: ingredients, chilli, clip controls. | **Andrev:** "Amazon Bedrock turns her words into recipe cards." |
+| 1:20–1:24 | The mango card holds on **1 kg**, the weight G said aloud. | **Andrev:** "An amount appears only if someone said it." |
+| 1:24–1:29 | Open the mustard card's clip (**Andrev:** "Each card keeps her own clip."). It replays in the app. | **Dadi (replay in the app):** "Idi aavapindi. Mustard powder." |
+| 1:29–1:37 | The secret step card (**Andrev:** "Even her secret step."), then its clip: the chilli stops and the jaggery falls. | **Dadi (replay in the app):** "Ippudu taati bellam. / Kaaram vesina ventane, turimi veyyaali." |
 
 ### 4 · The decision in Mumbai · 1:37–2:18
 
 | Time | What we see | What we hear |
 |---|---|---|
 | 1:37–1:40 | **A few months later · Mumbai.** G's own kitchen, phone mounted, checking her chilli. | — |
-| 1:40–1:43 | *App:* G reopens the same saved recipe. | — |
+| 1:40–1:43 | *App:* G reopens the same saved recipe. | **Andrev:** "Months later, she opens the same recipe." |
 | 1:43–1:49 | *App:* she taps the voice button and asks. | **G:** "My chilli powder is stronger. / What did Dadi say about adjusting it?" |
 | 1:49–1:58 | *App:* the real wait and the real answer. | **The app's assistant:** its genuine answer, captioned word for word |
-| 1:58–2:06 | *App:* G goes to the chilli card and plays Dadi's clip. | **Dadi (replay in the app):** "Okko kampenidi okkolaa untundi. / Ghaatu ekkuvaite takkuva veyyi." |
+| 1:58–2:06 | *App:* G goes to the chilli card (**Andrev:** "Then she plays Dadi's own words.") and plays Dadi's clip. | **Dadi (replay in the app):** "Okko kampenidi okkolaa untundi. / Ghaatu ekkuvaite takkuva veyyi." |
 | 2:06–2:08 | G stops pouring early. Chilli is left in her cup. Music returns. | — |
 | 2:08–2:10 | Grated taati bellam falls straight onto the chilli. | — |
 | 2:10–2:13 | Dadi's spoon starts a turn and G's spoon finishes it: one movement across two kitchens. | One spoon sound across the cut |
@@ -78,13 +82,15 @@
 | 2:22–2:27 | *AWS:* the transcription job, with service, job name and input file. | **Andrev:** "This AWS job transcribed the video we uploaded." |
 | 2:27–2:34 | *AWS:* the same job's transcript, highlighting Dadi's use-less-chilli words and their real timings. The last 3 s are quiet. | **Andrev:** "Here's when Dadi said to use less chilli." |
 | 2:34–2:40 | *AWS → App:* the link from the job to the saved clip, then the same chilli card and its play button. | **Andrev:** "That's the moment her granddaughter played back in Mumbai." |
-| 2:40–2:45 | Dadi's spoon turn → G's spoon turn, then the **Andaaz Se** logo. Music out. | **Andrev:** "Andaaz Se. Generations apart. / One taste of home." |
+| 2:40–2:45 | Dadi's spoon turn → G's spoon turn, then the **MemReplit** end card ("Andaaz Se · by feel" beneath). Music out. | **Andrev:** "Andaaz Se. Generations apart. / One taste of home." |
 
 ---
 
 ## Part B · Clips needed from the app
 
 About 80 s of real screen recording in 18 clips: 14 app, 3 AWS and 1 more app.
+
+**Before recording:** connect the real backend (the **Demo data** badge → backend URL). Demo screens are stamped *Demo data* / *Simulated* / *not an AWS record* and must not go in the film. MemReplit's family **Review** step after processing isn't in the film; do it off camera.
 
 **How to record:**
 - 1920×1080, app sound on, normal speed.
@@ -98,36 +104,36 @@ About 80 s of real screen recording in 18 clips: 14 app, 3 AWS and 1 more app.
 
 ### Story pass: upload in Dadi's kitchen
 
-| # | Film time | Length | Record this |
-|---|---|---|---|
-| 1 | 1:09–1:13 | 4 s | Choosing the cooking video (file name visible), submitting it, and the app's acknowledgement |
-| 2 | 1:13–1:16 | 3 s | After processing: the saved recipe appears with its title, and you open it |
-| 3 | 1:16–1:20 | 4 s | All recipe cards in order, with their controls visible, held still |
-| 4 | 1:20–1:24 | 4 s | The mango card showing **1 kg**, taken from G's line, not typed in |
-| 5 | 1:24–1:26 | 2 s | Opening the mustard card's clip |
-| 6 | 1:26–1:29 | 3 s | The app's player replaying "Idi aavapindi. Mustard powder." |
-| 7 | 1:29–1:31 | 2 s | The "secret" card: taati bellam goes in right after the chilli |
-| 8 | 1:31–1:37 | 6 s | The player replaying the chilli stopping, then the jaggery falling, in one continuous take |
+| # | Film time | Length | MemReplit screen | Record this |
+|---|---|---|---|---|
+| 1 | 1:09–1:13 | 4 s | `/create` → upload | Choosing the cooking video (file name visible), submitting it, and the app's acknowledgement |
+| 2 | 1:13–1:16 | 3 s | `/create/:jobId` → `/recipes/:id` | After processing: the saved recipe appears with its title, and you open it |
+| 3 | 1:16–1:20 | 4 s | `/recipes/:id` | All recipe cards in order, with their controls visible, held still |
+| 4 | 1:20–1:24 | 4 s | `/recipes/:id`, mango card | The mango card showing **1 kg**, taken from G's line, not typed in |
+| 5 | 1:24–1:26 | 2 s | `/recipes/:id`, mustard card | Opening the mustard card's clip |
+| 6 | 1:26–1:29 | 3 s | `/recipes/:id`, clip player | The app's player replaying "Idi aavapindi. Mustard powder." |
+| 7 | 1:29–1:31 | 2 s | `/recipes/:id`, secret card | The "secret" card: taati bellam goes in right after the chilli |
+| 8 | 1:31–1:37 | 6 s | `/recipes/:id`, clip player | The player replaying the chilli stopping, then the jaggery falling, in one continuous take |
 
 ### Mumbai pass: months later
 
-| # | Film time | Length | Record this |
-|---|---|---|---|
-| 9 | 1:40–1:43 | 3 s | Reopening the same saved recipe |
-| 10 | 1:43–1:49 | 6 s | Tapping the voice button and asking: "My chilli powder is stronger. What did Dadi say about adjusting it?" For G's voice, play `voices\g10.wav` and then `voices\g11.wav` aloud into the mic |
-| 11 | 1:49–1:58 | up to 9 s | The assistant's real answer, including the wait. Don't cut or script it |
-| 12 | 1:58–2:00.5 | 2.5 s | Going to the chilli card |
-| 13 | 2:00.5–2:06 | 5.5 s | The player replaying "Okko kampenidi okkolaa untundi. Ghaatu ekkuvaite takkuva veyyi.", with a moment of quiet before and after |
-| 14 | 2:18–2:22 | 4 s | The saved recipe with its title, steps and replay controls |
+| # | Film time | Length | MemReplit screen | Record this |
+|---|---|---|---|---|
+| 9 | 1:40–1:43 | 3 s | `/recipes` → `/recipes/:id` | Reopening the same saved recipe |
+| 10 | 1:43–1:49 | 6 s | `/recipes/:id`, **Ask** (mic) | Tapping the voice button and asking: "My chilli powder is stronger. What did Dadi say about adjusting it?" For G's voice, play `voices\g10.wav` and then `voices\g11.wav` aloud into the mic |
+| 11 | 1:49–1:58 | up to 9 s | **Ask** panel | The assistant's real answer, including the wait. Don't cut or script it |
+| 12 | 1:58–2:00.5 | 2.5 s | `/recipes/:id`, chilli card | Going to the chilli card |
+| 13 | 2:00.5–2:06 | 5.5 s | `/recipes/:id`, clip player | The player replaying "Okko kampenidi okkolaa untundi. Ghaatu ekkuvaite takkuva veyyi.", with a moment of quiet before and after |
+| 14 | 2:18–2:22 | 4 s | `/recipes/:id` | The saved recipe with its title, steps and replay controls |
 
 ### AWS proof
 
-| # | Film time | Length | Record this |
-|---|---|---|---|
-| 15 | 2:22–2:27 | 5 s | The AWS console: the Transcribe job, showing the service name, the job name and the input file, all readable together |
-| 16 | 2:27–2:34 | 7 s | The same job's transcript around "Ghaatu ekkuvaite takkuva veyyi", with the real word timestamps |
-| 17 | 2:34–2:37 | 3 s | What links that job to the saved clip, such as the database record or the file key naming both |
-| 18 | 2:37–2:40 | 3 s | Back in the app: the same chilli card and its play button |
+| # | Film time | Length | MemReplit screen | Record this |
+|---|---|---|---|---|
+| 15 | 2:22–2:27 | 5 s | `/recipes/:id/evidence` receipt (or the AWS console) | The AWS console: the Transcribe job, showing the service name, the job name and the input file, all readable together |
+| 16 | 2:27–2:34 | 7 s | `/recipes/:id/evidence` transcript (or the AWS console) | The same job's transcript around "Ghaatu ekkuvaite takkuva veyyi", with the real word timestamps |
+| 17 | 2:34–2:37 | 3 s | `/recipes/:id/evidence` mapping | What links that job to the saved clip, such as the database record or the file key naming both |
+| 18 | 2:37–2:40 | 3 s | `/recipes/:id`, chilli card | Back in the app: the same chilli card and its play button |
 
 **If something isn't built in time:**
 - If the assistant's answer runs long, it keeps its full length and the edit trims dead waiting time instead.

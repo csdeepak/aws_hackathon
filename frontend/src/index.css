@@ -1,0 +1,290 @@
+@import 'tailwindcss';
+
+/* Palette tokens are injected per [data-theme] by src/lib/theme.tsx from src/lib/palettes.ts.
+   :root carries the default (Guntur Chilli) so the first paint is never unstyled. */
+:root {
+  --bg: #fff8ed;
+  --surface: #fffefa;
+  --surface-2: #f3e6d1;
+  --ink: #2b1b16;
+  --ink-muted: #6e5549;
+  --accent: #a62d1c;
+  --accent-ink: #ffffff;
+  --accent-2: #405c48;
+  --success: #146353;
+  --warning: #895200;
+  --danger: #901441;
+  --glow: #e9a23b;
+  --font-display: 'Fraunces Variable', Georgia, serif;
+  --font-body: 'Source Sans 3 Variable', system-ui, sans-serif;
+  --font-telugu: 'Noto Sans Telugu', 'Nirmala UI', sans-serif;
+
+  /* Motion tokens (Codex review): touch 100, quick 160, settle 240, travel 380, story 650 */
+  --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --ease-move: cubic-bezier(0.65, 0, 0.35, 1);
+
+  color-scheme: light;
+}
+
+:root[data-scheme='dark'] {
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-2: var(--accent-2);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-glow: var(--glow);
+  --color-line: color-mix(in oklab, var(--ink) 12%, transparent);
+  --color-line-strong: color-mix(in oklab, var(--ink) 22%, transparent);
+  --font-display: var(--font-display);
+  --font-sans: var(--font-body);
+  --font-telugu: var(--font-telugu);
+  --ease-enter: var(--ease-enter);
+  --ease-exit: var(--ease-exit);
+  --ease-move: var(--ease-move);
+}
+
+@layer base {
+  html {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 17px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    transition:
+      background-color 400ms var(--ease-move),
+      color 400ms var(--ease-move);
+  }
+  @media (min-width: 768px) {
+    html {
+      font-size: 18px;
+    }
+  }
+  html,
+  body {
+    /* clip, not hidden: hidden can still be scrolled sideways by scrollIntoView. */
+    overflow-x: clip;
+  }
+  body {
+    min-height: 100dvh;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--glow) 45%, transparent);
+    color: var(--ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 10px;
+  }
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+    font-optical-sizing: auto;
+  }
+  [lang='te'],
+  .telugu {
+    font-family: var(--font-telugu);
+    letter-spacing: 0;
+  }
+  button {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+@layer components {
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Paper grain: an SVG noise layer, very faint, gives surfaces a tactile feel. */
+  .grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.05;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    border-radius: inherit;
+  }
+  :root[data-scheme='dark'] .grain::after {
+    mix-blend-mode: screen;
+    opacity: 0.04;
+    filter: invert(1);
+  }
+
+  .card-surface {
+    background: var(--surface);
+    border: 1px solid var(--color-line);
+    box-shadow:
+      0 1px 0 color-mix(in oklab, white 50%, transparent) inset,
+      0 1px 2px color-mix(in oklab, var(--ink) 6%, transparent),
+      0 12px 32px -12px color-mix(in oklab, var(--ink) 18%, transparent);
+  }
+  :root[data-scheme='dark'] .card-surface {
+    box-shadow:
+      0 1px 0 color-mix(in oklab, white 6%, transparent) inset,
+      0 20px 40px -20px rgb(0 0 0 / 0.6);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    padding: 0 1.25rem;
+    border-radius: 999px;
+    font-weight: 600;
+    letter-spacing: 0.005em;
+    transition:
+      transform 100ms var(--ease-enter),
+      box-shadow 160ms var(--ease-enter),
+      background-color 160ms var(--ease-enter),
+      color 160ms var(--ease-enter),
+      opacity 160ms;
+    user-select: none;
+  }
+  .btn:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+  .btn:disabled {
+    opacity: 0.5;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: var(--accent-ink);
+    box-shadow:
+      0 1px 0 color-mix(in oklab, white 25%, transparent) inset,
+      0 8px 24px -8px color-mix(in oklab, var(--accent) 70%, transparent);
+  }
+  .btn-primary:hover:not(:disabled) {
+    box-shadow:
+      0 1px 0 color-mix(in oklab, white 25%, transparent) inset,
+      0 12px 32px -8px color-mix(in oklab, var(--accent) 80%, transparent);
+  }
+  .btn-ghost {
+    background: color-mix(in oklab, var(--ink) 5%, transparent);
+    color: var(--ink);
+    border: 1px solid var(--color-line);
+  }
+  .btn-ghost:hover:not(:disabled) {
+    background: color-mix(in oklab, var(--ink) 9%, transparent);
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    border: 1px solid currentColor;
+    line-height: 1.6;
+  }
+  .eyebrow {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+  .quote {
+    font-family: var(--font-display);
+    font-style: italic;
+  }
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 240ms var(--ease-enter);
+  }
+  .link-underline:hover {
+    background-size: 100% 1px;
+  }
+  .turmeric-underline {
+    background-image: linear-gradient(
+      color-mix(in oklab, var(--glow) 55%, transparent),
+      color-mix(in oklab, var(--glow) 55%, transparent)
+    );
+    background-size: 100% 0.35em;
+    background-position: 0 88%;
+    background-repeat: no-repeat;
+  }
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 100;
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--accent-ink);
+    transition: top 160ms var(--ease-enter);
+  }
+  .skip-link:focus {
+    top: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    color-mix(in oklab, var(--ink) 6%, transparent) 25%,
+    color-mix(in oklab, var(--ink) 11%, transparent) 50%,
+    color-mix(in oklab, var(--ink) 6%, transparent) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s linear infinite;
+  border-radius: 12px;
+}

@@ -1,0 +1,171 @@
+1
+00:00:07,250 --> 00:00:10,750
+Dadi, whenever I eat Andhra food in Mumbai,
+
+2
+00:00:10,750 --> 00:00:12,750
+I miss your Avakaya.
+
+3
+00:00:12,750 --> 00:00:15,750
+No bottle I buy tastes like yours.
+
+4
+00:00:15,750 --> 00:00:17,750
+Teach me your recipe.
+
+5
+00:00:18,250 --> 00:00:20,750
+Aavapindi… which one’s that?
+
+6
+00:00:21,500 --> 00:00:23,000
+How much chilli?
+
+7
+00:00:23,750 --> 00:00:25,250
+Depends on the heat.
+
+8
+00:00:27,000 --> 00:00:28,500
+By feel, dear.
+
+9
+00:00:31,000 --> 00:00:33,250
+Some recipes aren’t written in grams.
+
+10
+00:00:33,250 --> 00:00:35,000
+Introducing MemReplit.
+
+11
+00:00:35,000 --> 00:00:39,000
+A cooking video becomes
+recipe cards with matching clips.
+
+12
+00:00:40,250 --> 00:00:42,083
+What’s this, a film shoot?
+
+13
+00:00:42,250 --> 00:00:43,750
+Keep talking, Dadi.
+
+14
+00:00:44,750 --> 00:00:47,250
+That’s one kilo of mango.
+
+15
+00:00:48,250 --> 00:00:50,750
+This is aavapindi. Mustard powder.
+
+16
+00:00:51,500 --> 00:00:53,500
+What if mine’s hotter?
+
+17
+00:00:54,000 --> 00:00:58,500
+Every brand is different.
+If yours is hotter, use less.
+
+18
+00:01:01,250 --> 00:01:05,750
+Now, taati bellam: palm jaggery.
+Grated, right after the chilli.
+
+19
+00:01:06,250 --> 00:01:08,750
+Every piece should be coated.
+
+20
+00:01:09,250 --> 00:01:12,750
+She uploads the cooking video to MemReplit.
+
+21
+00:01:13,000 --> 00:01:15,833
+Amazon Transcribe hears
+the Telugu and the English.
+
+22
+00:01:16,083 --> 00:01:19,750
+Amazon Bedrock turns her words
+into recipe cards.
+
+23
+00:01:20,083 --> 00:01:23,750
+An amount appears
+only if someone said it.
+
+24
+00:01:24,000 --> 00:01:25,917
+Each card keeps her own clip.
+
+25
+00:01:26,250 --> 00:01:28,750
+This is aavapindi. Mustard powder.
+
+26
+00:01:29,083 --> 00:01:30,917
+Even her secret step.
+
+27
+00:01:32,250 --> 00:01:34,500
+Now, taati bellam: palm jaggery.
+
+28
+00:01:34,500 --> 00:01:36,750
+Grated, right after the chilli.
+
+29
+00:01:40,083 --> 00:01:42,917
+Months later,
+she opens the same recipe.
+
+30
+00:01:43,250 --> 00:01:45,500
+My chilli powder is stronger.
+
+31
+00:01:45,500 --> 00:01:48,750
+What did Dadi say about adjusting it?
+
+32
+00:01:58,083 --> 00:02:00,417
+Then she plays Dadi’s own words.
+
+33
+00:02:01,000 --> 00:02:03,000
+Every brand is different.
+
+34
+00:02:03,000 --> 00:02:05,500
+If yours is hotter, use less.
+
+35
+00:02:15,000 --> 00:02:18,000
+I did it. Just like Dadi’s.
+
+36
+00:02:18,000 --> 00:02:22,000
+A cooking session becomes
+a recipe you can revisit.
+
+37
+00:02:22,250 --> 00:02:26,750
+This AWS job transcribed
+the video we uploaded.
+
+38
+00:02:27,000 --> 00:02:31,000
+Here’s when Dadi said
+to use less chilli.
+
+39
+00:02:34,000 --> 00:02:38,500
+That’s the moment her granddaughter
+played back in Mumbai.
+
+40
+00:02:40,000 --> 00:02:44,000
+Andaaz Se. Generations apart.
+One taste of home.
